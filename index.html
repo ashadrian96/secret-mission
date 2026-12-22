@@ -55,7 +55,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:5px soli
 .mystery{position:absolute;left:631px;top:236px;width:350px;height:300px}
 .mystery .pic{font-size:170px;transition:filter .5s}.mystery .blur{filter:blur(8px)}
 .mystery b{font-size:44px;margin-top:0;min-height:58px}
-.tag{position:absolute;left:110px;top:584px;width:330px;text-align:center;font-size:26px;font-weight:800;color:#ffd34d}
+.tag{position:absolute;left:275px;top:576px;transform:translateX(-50%);padding:2px 22px 4px;border-radius:20px;background:#241d4f;white-space:nowrap;font-size:26px;font-weight:800;color:#ffd34d}
 .hop{animation:hop .9s}.spin{animation:spin .9s}.wiggle{animation:wiggle .9s}.grow{animation:grow .9s}.oops{animation:oops .6s}
 @keyframes hop{25%,75%{transform:translateY(-46px)}50%{transform:none}}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -105,12 +105,46 @@ input,textarea,select{width:100%;font-family:inherit;font-size:19px;padding:10px
 small{font-weight:400;font-size:16px}input[type=checkbox]{width:26px;height:26px;margin:0 12px 0 0;vertical-align:-6px}details{margin-top:18px}summary{font-weight:700;font-size:18px;padding:8px 0;cursor:pointer}fieldset{border:2px solid #ddd5fa;border-radius:10px;padding:4px 14px 12px;margin-top:10px}legend{font-weight:700;padding:0 6px}
 .acts{display:flex;gap:14px;margin-top:20px;position:sticky;bottom:0;background:#fff8ea;padding:16px 0 20px}.acts button{font-size:20px;font-weight:700;min-height:56px;padding:0 30px;border-radius:28px;background:#ddd5fa}.acts .save{background:#ffd34d}
 #err{color:#a81d1d;font-weight:600;margin-top:10px}
+/* Painted places (art/ep1 to ep6). The old hill stays underneath in case a picture is missing. */
+#bg .place{position:absolute;left:0;top:0;width:1280px;height:720px}
+#bg .place img.paint{position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover}
+#bg .shade{position:absolute;inset:0;background:#120c30;opacity:0;transition:opacity .6s}
+#bg .top{position:absolute;left:0;right:0;top:0;height:150px;background:linear-gradient(rgba(23,18,51,.8),rgba(23,18,51,.55) 60%,transparent)}
+#bg.quiet .shade{opacity:.42}#bg.night .shade{opacity:.86}
+.glow{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,214,120,.5),rgba(255,190,90,.18) 45%,transparent 70%);opacity:.45;animation:glow 3.4s ease-in-out infinite alternate}
+@keyframes glow{from{opacity:.25;transform:scale(.94)}to{opacity:.75;transform:scale(1.05)}}
+.fly{position:absolute;width:8px;height:8px;border-radius:50%;background:#ffe9a0;opacity:.7;animation:fly 7s ease-in-out infinite alternate}
+@keyframes fly{from{transform:translate(0,0);opacity:.2}50%{opacity:.95}to{transform:translate(46px,-58px);opacity:.3}}
+#bg.quiet .glow,#bg.quiet .fly,#bg.night .glow,#bg.night .fly{animation-play-state:paused;opacity:.2}
+#bg .flash{position:absolute;inset:0;opacity:0;background:radial-gradient(circle at 50% 100%,rgba(255,220,130,.75),transparent 65%)}
+#bg.flare .flash{animation:flare 1.3s ease-out}
+@keyframes flare{20%{opacity:.8}100%{opacity:0}}
+.big,.yay,.num,.team,.ep,.namebox{text-shadow:0 0 5px #171233,0 2px 0 #171233,2px 0 0 #171233,-2px 0 0 #171233,0 -2px 0 #171233,0 0 14px #171233}
+.namebox input{text-shadow:none}
+/* The travelling sock */
+.sock1{position:absolute;left:1146px;top:184px;width:44px;height:61px;transform-origin:50% 4px;animation:sway 3s ease-in-out infinite alternate}
+.sock1.new{animation:sockout 3.4s ease-in-out both}
+@keyframes sway{from{transform:rotate(-7deg)}to{transform:rotate(9deg)}}
+@keyframes sockout{0%{transform:translate(-36px,440px) scale(1.7)}14%{transform:translate(-36px,362px) scale(1.7) rotate(-10deg)}24%{transform:translate(-36px,408px) scale(1.7)}38%{transform:translate(-36px,350px) scale(1.7) rotate(12deg)}50%{transform:translate(-36px,360px) scale(1.9) rotate(-14deg)}58%{transform:translate(-36px,376px) scale(2,1.4)}80%{transform:translate(20px,-60px) scale(1.4) rotate(330deg)}92%{transform:translate(0,8px) rotate(372deg)}100%{transform:rotate(353deg)}}
+.zhand{position:absolute;left:510px;top:478px;width:262px;z-index:1;pointer-events:none!important}
+.sign{z-index:2}.nut{position:absolute;left:1030px;top:520px;width:62px;height:62px;z-index:1;pointer-events:none!important}
+.zhand.on{animation:zhand 2.6s ease-in-out .9s both}.nut.on{animation:nut 2.6s ease-in .9s both}
+@keyframes zhand{0%{transform:none}30%{transform:translateX(120px)}38%{transform:translateX(96px)}58%,66%{transform:translateX(268px)}72%{transform:translateX(268px) rotate(-5deg)}82%,100%{transform:none}}
+@keyframes nut{0%,56%{opacity:0;transform:translate(-14px,-26px)}58%{opacity:1;transform:translate(-14px,-26px)}72%{opacity:1;transform:translate(0,0) rotate(80deg)}80%{transform:translate(10px,-8px) rotate(120deg)}88%,100%{opacity:1;transform:translate(14px,0) rotate(180deg)}}
+.puff{position:absolute;width:110px;height:110px;border-radius:50%;background:#fff3e2;opacity:0;animation:puff 2.6s ease-out both}
+@keyframes puff{0%{opacity:0;transform:scale(.2)}25%{opacity:.9}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1.9)}}
+.flag{animation:flap .28s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:100% 20%}
+@keyframes flap{from{transform:rotate(64deg)}to{transform:rotate(86deg)}}
+/* Lined up with the painting behind it, so the room joins up when the lights come on */
+.room>img{position:absolute;left:-380px;top:-236px;width:1280px;height:720px;max-width:none}
+.box:not(.shut) svg,.launch svg{overflow:visible}.guest.pic,.sign.pic{text-shadow:0 0 14px rgba(255,255,255,.75)}
+.room button span{text-shadow:0 0 7px #fff,0 0 3px #fff}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <div id="stage">
  <div id="bg"><svg width="1280" height="720" viewBox="0 0 1280 720" aria-hidden="true">
   <g fill="#fff"><circle cx="70" cy="150" r="3"/><circle cx="330" cy="120" r="3"/><circle cx="610" cy="112" r="3"/><circle cx="1000" cy="130" r="2"/><circle cx="1240" cy="190" r="3"/><circle cx="1255" cy="430" r="3"/><circle cx="40" cy="380" r="2"/></g>
-  <ellipse cx="640" cy="730" rx="900" ry="210" fill="#6a55c9"/><ellipse cx="560" cy="595" rx="60" ry="14" fill="#5644ad"/></svg></div>
+  <ellipse cx="640" cy="730" rx="900" ry="210" fill="#6a55c9"/></svg></div>
  <div class="view" id="view"></div>
  <div class="team" id="team"></div><div class="sub"><div class="ep" id="ep"></div><div class="captain" id="captain" hidden></div></div>
  <div class="tools">
@@ -158,6 +192,24 @@ let S={team:'1A Space Explorers',captain:'',words:'apple 🍎\nbanana 🍌\negg 
 try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');S={...S,...d};
  if(!d.lines){if(d.problem)S.lines[0][0]=d.problem;if(d.ending)S.lines[0][1]=d.ending}}catch(e){}
 OLD.forEach((o,i)=>{if(o&&S.lines[i][0]===o)S.lines[i][0]=EP[i].open});
+// ---- Painted places. g = glowing lights [x, y, size], f = fireflies [x, y].
+const PLACE=[{g:[[80,415,230],[915,495,250]],f:[[300,560],[470,470],[700,520],[1010,360],[1180,520]]},
+ {g:[[85,415,230],[974,296,210]],f:[[320,540],[520,430],[640,560],[1200,470]]},
+ {g:[[970,430,420]],f:[[250,330],[480,300],[560,470],[700,330],[1120,250]]},
+ {g:[[876,290,170],[1064,262,190]],f:[]},{g:[],f:[]},
+ {g:[[28,336,130],[106,336,130],[1176,336,130],[1250,336,130],[640,420,460]],f:[[420,540],[860,560]]}];
+const HILL=document.getElementById('bg').innerHTML,SOCK='art/sock.webp';let placed=0,sockHung=false;
+function setPlace(ep){if(placed===ep)return;placed=ep;const p=PLACE[ep-1];
+ $('bg').innerHTML=HILL+`<div class="place"><img class="paint" src="art/ep${ep}.webp" alt="" onerror="this.remove()"></div><div class="top"></div><div class="shade"></div>`
+  +p.g.map(([x,y,r],i)=>`<div class="glow" style="left:${x-r/2}px;top:${y-r/2}px;width:${r}px;height:${r}px;animation-delay:-${i*1.3}s"></div>`).join('')
+  +p.f.map(([x,y],i)=>`<div class="fly" style="left:${x}px;top:${y}px;animation-delay:-${i*1.9}s"></div>`).join('')+'<div class="flash"></div>';
+ if(ep===1&&sockHung)hangSock(false);if(ep<6)new Image().src=`art/ep${ep+1}.webp`}
+// '' = full scene, 'quiet' = calmer and darker during questions, 'night' = lights off
+const mood_=m=>{$('bg').className=m||''};
+const flare=()=>{const b=$('bg');b.classList.remove('flare');void b.offsetWidth;b.classList.add('flare')};
+function hangSock(fresh){if($('bg').querySelector('.sock1'))return;const k=document.createElement('img');k.src=SOCK;k.alt='';k.className='sock1'+(fresh?' new':'');k.onanimationend=()=>k.classList.remove('new');$('bg').append(k);sockHung=true}
+const sockPic=(x,y,w,turn=0,cls='')=>`<g transform="translate(${x} ${y}) rotate(${turn})"><image href="${SOCK}" x="${-w/2}" y="${-w*.69}" width="${w}" height="${w*1.39}"${cls?` class="${cls}"`:''}/></g>`;
+const wear=(svg,pic)=>svg.replace(/<\/svg>$/,pic+'</svg>');
 const upTo=n=>Array.from({length:n},(_,i)=>i+1);
 if(!Array.isArray(S.done))S.done=upTo(S.parts);
 // The next episode in the story: the first unfinished one after this, or else any unfinished one.
@@ -195,7 +247,7 @@ function speak(t,pitch){if(!window.speechSynthesis)return;const u=new SpeechSynt
 let ac;
 function tone(f,at,len,type='sine',vol=.2){try{ac=ac||new AudioContext();ac.resume();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;
  o.type=type;o.frequency.value=f;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len)}catch(e){}}
-const ding=()=>{tone(660,0,.25);tone(880,.12,.35);cheer()}, fanfare=()=>[523,659,784,1047].forEach((f,i)=>tone(f,i*.14,.45,'triangle')), knock=()=>[0,.25,.5].forEach(t=>tone(95,t,.13,'square',.35));
+const ding=()=>{tone(660,0,.25);tone(880,.12,.35);cheer();flare()}, fanfare=()=>[523,659,784,1047].forEach((f,i)=>tone(f,i*.14,.45,'triangle')), knock=()=>[0,.25,.5].forEach(t=>tone(95,t,.13,'square',.35));
 
 function el(tag,cls,text,style){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;if(style)e.style.cssText=style;if(tag==='button')e.type='button';view.append(e);return e}
 function clear(at=''){timers.forEach(clearTimeout);timers=[];hush();view.replaceChildren();['home','eps'].forEach(k=>{$(k).hidden=!S.char;$(k).classList.toggle('now',k===at)})}
@@ -247,8 +299,9 @@ function zip(n){const p=(i,s)=>`<g ${i<n?'':'opacity=".28"'}${i===n-1?' class="p
  +'<rect x="-50" y="0" width="100" height="84" rx="20" fill="#b9c3d6"/><rect x="-28" y="20" width="56" height="34" rx="8" fill="#6cc7ff"/><rect x="-60" y="-80" width="120" height="76" rx="26" fill="#d8dfec"/><rect x="-46" y="-66" width="92" height="46" rx="18" fill="#241d4f"/>'
  +(n>1?'<g fill="#6cf0c8"><circle cx="-22" cy="-43" r="10"/><circle cx="22" cy="-43" r="10"/></g>':'<path d="M-30-51L-14-35M-14-51L-30-35M14-51L30-35M30-51L14-35" stroke="#ff9d9d" stroke-width="5" stroke-linecap="round"/>')+'</svg>'}
 const DRAGON='<svg viewBox="-80 -84 160 168" aria-hidden="true"><path d="M-40 10Q-86-34-76 34ZM40 10Q86-34 76 34Z" fill="#ffd34d"/><path d="M-26-60L-34-82L-10-68ZM26-60L34-82L10-68Z" fill="#ffd34d"/><ellipse cy="38" rx="44" ry="40" fill="#ff7a6b"/><ellipse cy="46" rx="27" ry="28" fill="#ffe3b8"/><ellipse cy="-26" rx="50" ry="42" fill="#ff7a6b"/><ellipse cy="-8" rx="27" ry="17" fill="#ff9d90"/><circle cx="-19" cy="-34" r="12" fill="#fff"/><circle cx="19" cy="-34" r="12" fill="#fff"/><circle cx="-17" cy="-33" r="7" fill="#241d4f"/><circle cx="21" cy="-33" r="7" fill="#241d4f"/><path d="M-12-5Q0 6 12-5" stroke="#241d4f" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="-22" cy="76" rx="16" ry="8" fill="#e05a4c"/><ellipse cx="22" cy="76" rx="16" ry="8" fill="#e05a4c"/></svg>';
+const SOCKDRAGON=wear(DRAGON,sockPic(2,-84,46,188));
 const CRACKS=['M0-120L-14-92L8-74L-6-52','M-70-10L-44-22L-30 0L-8-12','M70-4L46 8L34-14L12 2','M-30 60L-12 38L6 56L24 34'];
-function egg(n){if(n>4)return '<svg viewBox="-100 -130 200 260" aria-hidden="true"><g class="pop"><g transform="translate(0 -22) scale(1.05)">'+DRAGON.replace(/<\/?svg[^>]*>/g,'')+'</g></g><path d="M-86 30L-58 50L-30 28L0 52L30 28L58 50L86 30C90 90 50 122 0 122C-50 122-90 90-86 30Z" fill="#fff3d6"/><circle cx="-34" cy="86" r="12" fill="#6cc7ff"/><circle cx="30" cy="92" r="14" fill="#ff9ecb"/></svg>';
+function egg(n){if(n>4)return '<svg viewBox="-100 -130 200 260" aria-hidden="true"><g class="pop"><g transform="translate(0 -22) scale(1.05)">'+SOCKDRAGON.replace(/<\/?svg[^>]*>/g,'')+'</g></g><path d="M-86 30L-58 50L-30 28L0 52L30 28L58 50L86 30C90 90 50 122 0 122C-50 122-90 90-86 30Z" fill="#fff3d6"/><circle cx="-34" cy="86" r="12" fill="#6cc7ff"/><circle cx="30" cy="92" r="14" fill="#ff9ecb"/></svg>';
  return '<svg viewBox="-100 -130 200 260" aria-hidden="true"><path d="M0-122C52-122 88-34 88 28C88 90 50 122 0 122C-50 122-88 90-88 28C-88-34-52-122 0-122Z" fill="#fff3d6"/><circle cx="-40" cy="66" r="14" fill="#6cc7ff"/><circle cx="42" cy="62" r="17" fill="#ff9ecb"/><circle cx="30" cy="-62" r="11" fill="#5fd39b"/>'+(n===4?'<ellipse cy="-26" rx="40" ry="24" fill="#241d4f"/><circle cx="-15" cy="-26" r="10" fill="#fff"/><circle cx="15" cy="-26" r="10" fill="#fff"/><circle cx="-13" cy="-25" r="5" fill="#241d4f"/><circle cx="17" cy="-25" r="5" fill="#241d4f"/>':'')+CRACKS.slice(0,n).map(d=>`<path d="${d}" stroke="#241d4f" stroke-width="6" fill="none" stroke-linejoin="round"/>`).join('')+'</svg>'}
 const GUEST=['',()=>zip(0),()=>egg(0),()=>DRAGON,()=>zip(5),()=>'📞'];
 function prop(html,x,y,w,h,label){const b=el('button','prop',null,`left:${x}px;top:${y}px;width:${w}px;height:${h}px`);b.innerHTML=html;b.setAttribute('aria-label',label);return b}
@@ -257,21 +310,23 @@ function bar(label,n,total,pics){const b=el('div','bar');const s=document.create
 function wordCard(o,parent){const b=document.createElement('button');b.type='button';b.className='card';const p=document.createElement('span');p.className='pic';p.textContent=o.p;const t=document.createElement('b');t.textContent=o.w;b.append(p,t);parent.append(b);return b}
 const name=()=>S.team.replace(/^\d+\s*\w?\s+/,'')||S.team;
 
-function hello(){clear('home');inGame=false;pool=[];run={ep:S.episode,practice:S.practice};if(!S.char)return choose();const e=EP[run.ep-1],open=S.lines[run.ep-1][0];
+function hello(){clear('home');inGame=false;pool=[];run={ep:S.episode,practice:S.practice};setPlace(run.ep);mood_();if(!S.char)return choose();const e=EP[run.ep-1],open=S.lines[run.ep-1][0];
  $('team').textContent=S.team;$('captain').textContent='Captain '+S.captain;$('captain').hidden=!S.captain;
  $('ep').textContent=`Episode ${run.ep}: ${e.t}`;if(run.practice){const s=document.createElement('span');s.className='practice';s.textContent='  (Practice)';$('ep').append(s)}
  const line=`Hello, ${name()}! ${open}`;
  hero(()=>line,110,190,330);
  const b=el('div','bubble',null,'left:500px;top:120px;width:640px');const h=document.createElement('div');h.style.fontWeight=800;h.textContent=`Hello, ${name()}!`;const p=document.createElement('div');p.textContent=open;b.append(h,p);
- const start=el('button','go','Start mission','left:500px;top:376px;width:570px;height:96px;padding:0;font-size:38px');start.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.500V20.500L20 12Z"/></svg>');start.onclick=()=>{inGame=true;GAMES[run.ep-1]()};
+ const start=el('button','go','Start mission','left:500px;top:376px;width:570px;height:96px;padding:0;font-size:38px');start.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.500V20.500L20 12Z"/></svg>');start.onclick=()=>{inGame=true;mood_('quiet');GAMES[run.ep-1]()};
  [['Say hello',()=>say(line),'#ffd34d'],['Episodes',episodes,'#bfe3ff'],['Wardrobe',wardrobe,'#bfe3ff']].forEach(([label,fn,colour],i)=>{el('button','go',label,`left:${500+i*195}px;top:490px;width:180px;height:76px;padding:0;font-size:28px;background:${colour}`).onclick=fn});
  el('div','tag',S.nick);
  if(GUEST[run.ep-1]){const g=el('div','guest pic');g.innerHTML=GUEST[run.ep-1]();g.setAttribute('aria-hidden','true')}
- bar(`Our rocket: ${S.parts} of 6 parts found`,S.parts,6)}
+ bar(`Our rocket: ${S.parts} of 6 parts found`,S.parts,6);
+ // Episode 1: once the opening line is over, a sock wriggles out of the blanket and jumps onto the clothesline.
+ if(run.ep===1&&!sockHung)later(()=>{hangSock(true);[500,1300].forEach(t=>later(()=>tone(520,0,.12,'triangle',.12),t));later(()=>{tone(300,0,.18,'triangle');tone(700,.12,.3,'triangle');react('hop')},1950)},6800)}
 
 // Every episode is open, so the teacher can play them in any order.
 const ART=['🔎',()=>zip(5),()=>egg(0),'📦','🔦','🚀'];
-function episodes(){clear('eps');inGame=false;$('captain').hidden=true;$('ep').textContent=S.practice?'Practice run':'';el('div','big','Choose an episode','left:48px;top:112px;font-size:40px');const g=el('div','eps'),up=nextEp(0);
+function episodes(){clear('eps');inGame=false;mood_('quiet');$('captain').hidden=true;$('ep').textContent=S.practice?'Practice run':'';el('div','big','Choose an episode','left:48px;top:112px;font-size:40px');const g=el('div','eps'),up=nextEp(0);
  EP.forEach((e,i)=>{const n=i+1,b=document.createElement('button'),a=document.createElement('span'),t=document.createElement('span'),done=S.done.includes(n);b.type='button';b.className='card'+(n===S.episode?' on':'');
   a.className='art pic';if(typeof ART[i]==='string')a.textContent=ART[i];else a.innerHTML=ART[i]();a.setAttribute('aria-hidden','true');
   t.innerHTML=`<span class="n">Episode ${n}</span><b>${e.t}</b>`+(done?'<span class="chip done">✓ Finished</span>':n===up?'<span class="chip up">Play next</span>':'<span class="chip">Not played yet</span>');
@@ -279,7 +334,7 @@ function episodes(){clear('eps');inGame=false;$('captain').hidden=true;$('ep').t
  bar(`Our rocket: ${S.parts} of 6 parts found`,S.parts,6)}
 
 // The class picks and names its character.
-function choose(){clear();inGame=false;$('team').textContent=S.team;$('ep').textContent='';$('captain').hidden=true;let id=S.char||'alien';
+function choose(){clear();inGame=false;mood_('quiet');$('team').textContent=S.team;$('ep').textContent='';$('captain').hidden=true;let id=S.char||'alien';
  el('div','big','Choose your character!','left:48px;top:100px;font-size:42px');
  const g=el('div','chars'),l=el('label','namebox','Name:'),i=document.createElement('input');i.maxLength=14;i.value=S.nick||CHARS[id].n;l.append(i);
  Object.keys(CHARS).forEach(k=>{const b=document.createElement('button');b.type='button';b.className='card'+(k===id?' on':'');b.innerHTML=heroSvg(k,{});b.setAttribute('aria-label',k);const t=document.createElement('b');t.textContent=k;b.append(t);g.append(b);
@@ -287,7 +342,7 @@ function choose(){clear();inGame=false;$('team').textContent=S.team;$('ep').text
  el('button','go',"Let's go!",'left:760px;top:566px;height:72px').onclick=()=>{S.char=id;S.nick=i.value.trim()||CHARS[id].n;save();hello()}}
 
 function itemCard(k,parent,on){const b=document.createElement('button');b.type='button';b.className='card'+(on?' on':'');b.innerHTML=itemArt(k);const t=document.createElement('b');t.textContent=ITEMS[k].n;b.append(t);parent.append(b);return b}
-function wardrobe(){clear();inGame=false;const line=S.owned.length?'What can I wear today?':'Finish an episode to win new clothes!';hero(()=>line,110,210,310);
+function wardrobe(){clear();inGame=false;mood_();const line=S.owned.length?'What can I wear today?':'Finish an episode to win new clothes!';hero(()=>line,110,210,310);
  el('div','bubble',line,'left:470px;top:120px;width:762px;padding:18px 34px');
  const g=el('div','items small');S.owned.forEach(k=>{const s=ITEMS[k].s,on=S.worn[s]===k;const b=itemCard(k,g,on);b.setAttribute('aria-pressed',on);b.onclick=()=>{if(on)delete S.worn[s];else S.worn[s]=k;save();wardrobe();react('wiggle')}});
  el('button','go','Change character','left:470px;top:618px;height:72px;font-size:28px;background:#bfe3ff').onclick=choose;
@@ -353,7 +408,7 @@ function fixZip(i=0){const last=i===4,o=last?null:deal(1)[0],truth=!last&&(i===0
  const pos=(x,wd)=>`left:${x}px;top:552px;height:60px;width:${wd}px;padding:0;font-size:28px;`;
  const yes=el('button','go','Yes, it is!',pos(400,230)+'background:#5fd39b'),no=el('button','go',"No, it isn't!",pos(650,250)),again=el('button','go','Listen again',pos(960,210)+'background:#ffd34d');
  again.onclick=()=>say(line,.55);const drop=()=>[yes,no,again].forEach(x=>x.remove());
- const fix=()=>{w.textContent=last?S.nick:o.w;c.classList.add('right');z.innerHTML=zip(i+1);rebar(`Zip: ${i+1} of 5 parts fixed`,i+1,5);
+ const fix=()=>{w.textContent=last?S.nick:o.w;c.classList.add('right');z.innerHTML=last?wear(zip(5),sockPic(4,-116,44,186)):zip(i+1);rebar(`Zip: ${i+1} of 5 parts fixed`,i+1,5);
   win(truth?`Yes, it is the ${o.w}!`:answer);next(last?'We did it!':'Next',()=>last?reward():fixZip(i+1));if(last)z.classList.add('spin')};
  const oops=()=>hint(last?'Look again. Is that a robot?':`Look again. ${first(o)}`);
  yes.onclick=()=>{if(!truth)return oops();drop();fix()};
@@ -380,7 +435,7 @@ function boxes(i=0){const paint=shuffle(COLOURS);const last=i===3,X=[396,688,980
   b.onclick=()=>{const shut=b.classList.contains('shut');if(!ready||done){if(!shut)say(c.w,false);return}if(!shut)return;
    b.classList.remove('shut');b.setAttribute('aria-label',c.w);
    if(c!==o){b.classList.add('wrong');hint(`That is the ${c.w}. ${ask}`);return}
-   done=true;b.classList.add('right');win(`The ${o.w} is in the ${colour} box!`);rebar(`Boxes: ${i+1} of 4`,i+1,4);next(last?'We did it!':'Next',()=>last?reward():boxes(i+1))};return b});
+   done=true;b.classList.add('right');if(c.svg)p.innerHTML=SOCKDRAGON;win(`The ${o.w} is in the ${colour} box!`);rebar(`Boxes: ${i+1} of 4`,i+1,4);next(last?'We did it!':'Next',()=>last?reward():boxes(i+1))};return b});
  const label=b=>b.setAttribute('aria-label',`Closed ${b.dataset.colour} box, number ${+b.dataset.at+1}`);
  const s=next('Close the boxes',()=>{s.remove();all.forEach(b=>{b.classList.add('shut');label(b)});tell('Watch the boxes!');
   const swaps=i+1;let prev=-1;
@@ -394,13 +449,13 @@ const SWITCH='<svg width="70" height="96" viewBox="0 0 70 96"><rect x="3" y="3" 
 function torch(i=0){const last=i===2,set=deal([2,3,3][i]),R=[170,130,105][i],spots=shuffle([[110,80],[320,78],[530,82],[740,80],[110,226],[320,228],[530,224],[740,226]]),n=set.length+(last?1:0);
  let left=[...set],hunt=false,lit=false;
  scene('It is dark! What can you find?');
- const room=el('div','room');room.innerHTML=ROOM;const dark=document.createElement('div');dark.className='dark';room.append(dark);
+ const room=el('div','room');room.innerHTML=ROOM+'<img src="art/ep5.webp" alt="" onerror="this.remove()">';mood_('night');const dark=document.createElement('div');dark.className='dark';room.append(dark);
  const aim=(x,y)=>{dark.style.background=`radial-gradient(circle ${R}px at ${x}px ${y}px,transparent 0,transparent 72%,#0b0820 100%)`};
  const at=e=>{const r=room.getBoundingClientRect(),s=r.width/852;return[(e.clientX-r.left)/s,(e.clientY-r.top)/s]};
  room.onpointermove=room.onpointerdown=e=>aim(...at(e));aim(426,153);
  const put=(label,[x,y],fn)=>{const b=document.createElement('button');b.type='button';b.className='pic';b.style.left=x+'px';b.style.top=y+'px';b.setAttribute('aria-label',label);b.onfocus=()=>aim(x,y);b.onclick=e=>{e.stopPropagation();aim(x,y);fn(b)};room.insertBefore(b,dark);return b};
  const found=k=>rebar(`Found: ${k} of ${n}`,k,n);
- const lights=()=>{if(lit)return;lit=true;room.classList.add('lit');const[x,y]=spots[set.length+1],z=document.createElement('div');z.style.cssText=`position:absolute;left:${x-60}px;top:${y-75}px;width:120px;height:150px`;z.innerHTML=zip(5);room.append(z);win('The lights are on! Hello, Zip!');found(n);next('We did it!',reward)};
+ const lights=()=>{if(lit)return;lit=true;room.classList.add('lit');const[x,y]=spots[set.length+1],z=document.createElement('div');z.style.cssText=`position:absolute;left:${x-60}px;top:${y-75}px;width:120px;height:150px`;z.innerHTML=wear(zip(5),sockPic(-27,82,58));room.append(z);mood_();win('The lights are on! Hello, Zip!');found(n);next('We did it!',reward)};
  set.forEach((c,k)=>{const b=put('Hidden picture',spots[k],()=>{if(!left.includes(c)){say(c.w,false);return}
    left=left.filter(x=>x!==c);const t=document.createElement('b');t.textContent=c.w;b.append(t);b.setAttribute('aria-label',c.w);win(`It is the ${c.w}!`);found(set.length-left.length);
     if(left.length)return;
@@ -431,25 +486,28 @@ const GAMES=[learn,()=>fixZip(),()=>hatch(),()=>boxes(),()=>torch(),()=>packing(
 
 const PARTS=['<path d="M-44 90V-40H44V90Z" fill="#fff"/>','<path d="M-44-40C-40-90-22-120 0-140C22-120 40-90 44-40Z" fill="#ff6b5e"/>','<circle cy="8" r="23" fill="#6cc7ff" stroke="#46398c" stroke-width="8"/>','<path d="M-44 30L-88 100H-44Z" fill="#ffd34d"/>','<path d="M44 30L88 100H44Z" fill="#ffd34d"/>','<path d="M-28 94H28Q24 140 0 172Q-24 140-28 94Z" fill="#ff9f43"/>'];
 const NAMES=['the body','the nose','the window','a wing','a wing','the fire'];
-function rocket(n,fresh,pilot){return `<svg viewBox="-110 -155 220 335" width="100%" height="100%" role="img" aria-label="Rocket, ${n} of 6 parts">`+PARTS.map((p,i)=>i<n?`<g class="${i===fresh?'pop':''}">${p}</g>`:`<g opacity=".55">${p.replace(/fill="[^"]*"/,'fill="none"').replace(/ stroke="[^"]*"| stroke-width="[^"]*"/g,'').replace('/>',' stroke="#fff" stroke-width="3" stroke-dasharray="8 7"/>')}</g>`).join('')+(pilot?`<g transform="translate(0 12) scale(.13)">${heroArt()}</g>`:'')+'</svg>'}
+function rocket(n,fresh,pilot){return `<svg viewBox="-110 -155 220 335" width="100%" height="100%" role="img" aria-label="Rocket, ${n} of 6 parts">`+PARTS.map((p,i)=>i<n?`<g class="${i===fresh?'pop':''}">${p}</g>`:`<g opacity=".55">${p.replace(/fill="[^"]*"/,'fill="none"').replace(/ stroke="[^"]*"| stroke-width="[^"]*"/g,'').replace('/>',' stroke="#fff" stroke-width="3" stroke-dasharray="8 7"/>')}</g>`).join('')+(pilot?`<g transform="translate(0 12) scale(.13)">${heroArt()}</g>`+`<g transform="translate(78 40) rotate(12) scale(.42)">${zip(5).replace(/<\/?svg[^>]*>/g,'')}</g><g transform="translate(-74 52) rotate(-10) scale(.46)">${DRAGON.replace(/<\/?svg[^>]*>/g,'')}</g>`+sockPic(-24,-112,58,0,'flag'):'')+'</svg>'}
 // Each episode owns one rocket part. Replays and practice runs never add one.
-function reward(){clear();inGame=false;const won=!run.practice&&!S.done.includes(run.ep);if(won){S.done.push(run.ep);S.parts=S.done.length}
+function reward(){clear();inGame=false;mood_();const won=!run.practice&&!S.done.includes(run.ep);if(won){S.done.push(run.ep);S.parts=S.done.length}
  // Move the story on now, in case the lesson ends before anyone presses Finish.
  if(!run.practice){S.episode=nextEp(run.ep);save()}const n=S.parts;
  const line=run.practice?'Well done! That was a practice run.':won?`Thank you! You found ${NAMES[n-1]} for our rocket!`:'Well done! Our rocket has this part.';
- el('div',null,null,'position:absolute;left:800px;top:120px;width:330px;height:470px').innerHTML=rocket(n,won?n-1:-1);
+ el('div',null,null,'position:absolute;left:800px;top:120px;width:330px;height:470px;background:radial-gradient(closest-side,rgba(23,18,51,.88) 45%,transparent)').innerHTML=rocket(n,won?n-1:-1);
  hero(()=>line,60,230,270);el('div','bubble',line,'left:390px;top:190px;width:400px');
  const gift=!run.practice&&!S.picks[run.ep];el('button','go',gift?'Choose an outfit!':run.ep===6?'Launch!':'What happens next?','left:390px;top:490px;height:76px;padding:0 34px;font-size:30px').onclick=gift?outfit:cliff;
  bar(`Our rocket: ${n} of 6 parts found`,n,6);fanfare();cheer();later(()=>say(line),800)}
 
 const SOUND=[knock,()=>[0,.3,.45].forEach(t=>tone(900,t,.06,'square',.12)),()=>[0,.3,.6,.9].forEach(t=>tone(160,t,.1,'triangle',.4)),()=>[500,350,200].forEach((f,i)=>tone(f,i*.18,.3,'triangle')),()=>[0,.12,.24,.7,.82,.94].forEach(t=>tone(t%.24?1050:850,t,.1,'sine',.2)),()=>{for(let i=0;i<14;i++)tone(60+i*6,i*.3,.4,'sawtooth',.16)}];
+const NUT='<svg viewBox="-32 -32 64 64" width="62" height="62" aria-hidden="true"><path d="M-28 0L-14-25H14L28 0L14 25H-14Z" fill="#d8dfec" stroke="#241d4f" stroke-width="5" stroke-linejoin="round"/><circle r="11" fill="#46398c" stroke="#241d4f" stroke-width="5"/></svg>';
 const DOOR='<svg viewBox="0 0 280 450" aria-hidden="true"><rect width="280" height="450" rx="18" fill="#8a5a34"/><rect x="28" y="28" width="224" height="396" rx="10" fill="#6f4525"/><circle cx="222" cy="238" r="14" fill="#ffd34d"/></svg>';
 function cliff(){clear();inGame=false;const e=EP[run.ep-1],end=S.lines[run.ep-1][1],sound=SOUND[run.ep-1];
- if(e.sign==='launch'){el('div','big theend','The End');el('div','launch').innerHTML=rocket(6,-1,true);
+ mood_(run.ep===4?'night':'');
+ if(e.sign==='launch'){for(let i=0;i<8;i++)el('div','puff',null,`left:585px;top:520px;--x:${(i%2?1:-1)*(70+i*34)}px;--y:${-10-(i%3)*26}px;animation-delay:${.5+i*.22}s`);el('div','big theend','The End');el('div','launch').innerHTML=rocket(6,-1,true);
   el('button','go','Watch again','right:48px;top:480px;height:72px;width:210px;padding:0;font-size:28px;background:#ffd34d').onclick=cliff;sound()}
- else{const d=el('button','sign pic');d.setAttribute('aria-label','Hear the sound again');
+ else{let extra=[];if(e.sign==='door'){const h=el('img','zhand');h.src='art/hand.webp';h.alt='';const n=el('div','nut');n.innerHTML=NUT;extra=[h,n]}
+  const d=el('button','sign pic');d.setAttribute('aria-label','Hear the sound again');
   if(e.sign==='door'){d.innerHTML=DOOR;el('div','big','Knock!','left:290px;top:240px;color:#ffd34d');el('div','big','Knock!','left:850px;top:330px;color:#ffd34d')}else if(e.sign==='egg')d.innerHTML=egg(0);else d.textContent=e.sign;
-  const rap=()=>{d.classList.remove('knock');void d.offsetWidth;d.classList.add('knock');sound()};d.onclick=rap;hero(()=>end,60,310,220);rap()}
+  const rap=()=>{d.classList.remove('knock');void d.offsetWidth;d.classList.add('knock');extra.forEach(x=>{x.classList.remove('on');void x.offsetWidth;x.classList.add('on')});sound()};d.onclick=rap;hero(()=>end,60,310,220);rap()}
  el('div','ending',end);
  el('button','go','Finish','right:48px;bottom:38px;height:72px;width:200px;padding:0').onclick=hello;
  later(()=>say(end),1400)}
