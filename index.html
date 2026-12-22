@@ -193,6 +193,13 @@ small{font-weight:400;font-size:16px}input[type=checkbox]{width:26px;height:26px
 .table img.paint{clip-path:polygon(690px 437px,733px 437px,733px 428px,753px 428px,754px 437px,766px 438px,766px 418px,774px 406px,776px 401px,787px 401px,790px 408px,797px 418px,797px 440px,807px 440px,806px 430px,822px 434px,840px 436px,855px 440px,866px 440px,868px 430px,855px 424px,856px 416px,868px 414px,872px 407px,900px 403px,925px 405px,936px 390px,947px 391px,946px 398px,937px 412px,948px 417px,949px 425px,938px 430px,937px 438px,966px 438px,966px 430px,985px 427px,1000px 427px,1010px 416px,1018px 418px,1012px 430px,1011px 438px,1026px 438px,1026px 418px,1032px 408px,1036px 401px,1046px 401px,1050px 408px,1056px 418px,1056px 438px,1063px 438px,1063px 425px,1080px 425px,1081px 437px,1110px 438px,1125px 442px,1178px 488px,1184px 550px,1156px 552px,1156px 606px,1128px 606px,1128px 552px,1114px 552px,1114px 568px,1092px 568px,1092px 548px,714px 548px,714px 568px,692px 568px,692px 548px,676px 548px,676px 604px,650px 604px,650px 552px,618px 548px,630px 490px)}
 .homecoming .theend{top:96px;animation:none}.mitt{animation:mitt .7s ease-in-out 1s 9 alternate;transform-origin:-88px 22px}@keyframes mitt{from{transform:rotate(-9deg)}to{transform:rotate(13deg)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.box{transition:left .95s ease-in-out!important}}
+/* Opening scenes (title, choose, hello, wardrobe): the logo holder and the small pieces that fly about. Prefix op. */
+.oplogo{position:absolute;left:330px;top:22px;width:620px;height:266px;pointer-events:none!important;transform-origin:50% 60%}.oplogo .logo{left:0;top:0;animation:none}
+.opbit{position:absolute;pointer-events:none!important;will-change:transform,opacity}
+.opdust{border-radius:50%;background:radial-gradient(circle,#ffe9cf 20%,rgba(255,225,190,.6) 50%,transparent 72%)}
+.opstar{background:#ffd34d;clip-path:polygon(50% 0,63% 34%,98% 36%,71% 58%,80% 93%,50% 73%,20% 93%,29% 58%,2% 36%,37% 34%)}
+.opfly svg{display:block;width:100%;height:100%;overflow:visible}
+.optop{z-index:1;pointer-events:none!important}
 </style></head><body>
 <div id="stage">
  <div id="bg"><svg width="1280" height="720" viewBox="0 0 1280 720" aria-hidden="true">
@@ -420,25 +427,145 @@ const setWord=(b,w)=>{b.textContent=w;b.style.setProperty('--len',Math.max(...w.
 function wordCard(o,parent){const b=document.createElement('button');b.type='button';b.className='card';const p=document.createElement('span');p.className='pic';p.textContent=o.p;const t=document.createElement('b');setWord(t,o.w);b.append(p,t);parent.append(b);return b}
 const name=()=>S.team.replace(/^\d+\s*\w?\s+/,'')||S.team;
 
+// ---- Opening scenes: how the heroes arrive, react and show off. Everything here only moves things; it changes no words, answers or progress.
+const opCalm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches,opE=(u,a,b)=>{u=(u-a)/(b-a);return u<=0?0:u>=1?1:u*u*(3-2*u)},opHold=(u,a,b,c,d)=>opE(u,a,b)*(1-opE(u,c,d)),{sin:opSin,cos:opCos,PI:opPI,abs:opAbs}=Math;
+// Extra moves. u runs from 0 to 1, q is the pose (see act.js).
+const opFeel=(q,o)=>Object.assign(q,o),opHands=(q,f,l,r)=>{if(l)q.al=[q.al[0]*(1-f)+l[0]*f,q.al[1]*(1-f)+l[1]*f];if(r)q.ar=[q.ar[0]*(1-f)+r[0]*f,q.ar[1]*(1-f)+r[1]*f]};
+Object.assign(RIG.moves,{
+ // In the air: arms and ears stream upwards
+ opFall:[1600,(u,q,s)=>{const k=opSin(u*95);q.dsq-=.17;opFeel(q,{open:.85,brow:1,pup:.8,smile:.3,ly:.8});q.al=[-20+k*16,-116];q.ar=[20+k*16,-116];s.lag[0]=34}],
+ // A heavy landing: flat, eyes shut, then up again like jelly
+ opSplat:[1100,(u,q)=>{const w=Math.max(0,u-.12);q.dsq+=.46*Math.exp(-5*w)*opCos(15*w);const f=1-opE(u,.16,.44);opHands(q,f,[-34,-26],[34,-26]);if(u<.24)opFeel(q,{lid:1,joy:0,smile:-.2,open:.1});else opFeel(q,{brow:.8,smile:.7})}],
+ // A perfect landing: small bend, then tall with both arms out, and hold it
+ opNeat:[1700,(u,q)=>{q.dsq+=u<.1?.24*opSin(u/.1*opPI):-.09*opHold(u,.1,.2,.8,1);const f=opHold(u,.08,.2,.8,1);opHands(q,f,[-22,-92],[22,-92]);opFeel(q,{smile:1,brow:.5,lid:.32*f,ly:-.35*f});q.head+=-5*f}],
+ opDizzy:[1900,(u,q)=>{const f=1-opE(u,.62,.9),a=u*opPI*7;q.lean+=opSin(a)*13*f;q.head-=opCos(a)*12*f;q.lx=opCos(a*1.6)*f;q.ly=opSin(a*1.6)*f;opFeel(q,{pup:1-.25*f,brow:.7,smile:.1+.8*(1-f),open:.3*f});opHands(q,f,[-24,-34+opSin(a)*26],[24,-34-opSin(a)*26]);if(u>.72&&u<.8)q.lid=1}],
+ // Thrown up by somebody else's landing: no bend first, that is the joke
+ opThrown:[900,(u,q,s)=>{const v=u/.55;if(v<1){q.dy-=74*4*v*(1-v);q.dsq-=.14*opAbs(1-2*v);opHands(q,1,[-24,-84],[24,-84]);opFeel(q,{pup:.62,brow:1,open:.8,smile:-.2})}else{const w=(u-.55)/.45;q.dsq+=.3*Math.exp(-5*w)*opCos(13*w);opFeel(q,{brow:1,pup:.8,open:.35*(1-w)})}}],
+ // Duck, arms over the head, then one careful look
+ opFlinch:[1500,(u,q)=>{const f=opHold(u,0,.05,.5,.72);q.dsq+=.27*f+(u<.2?.12*opSin(u*60)*(1-u/.2):0);opHands(q,f,[54,-150],[-54,-150]);q.brow=-1*f+(1-f);q.smile=-.5*f+.6*(1-f);q.lid=u<.42?1:0;q.pup=u<.72?.8:1.25;if(u>.42)q.ly=-1}],
+ opBoost:[1000,(u,q,s)=>{if(u<.24){q.dsq+=.36*opSin(u/.24*opPI/2);opHands(q,1,[-16,24],[16,24]);opFeel(q,{ly:-1,brow:.8,smile:1})}else{q.dsq-=.24;opHands(q,1,[-16,-120],[16,-120]);opFeel(q,{joy:1,smile:1,open:.8});s.lag[0]=-30}}],
+ // One personality each
+ opWobble:[2600,(u,q,s)=>{const f=opHold(u,0,.08,.84,1),a=u*opPI*9,b=opSin(a),c=opCos(a);q.dx+=b*17*f;q.lean+=b*17*f;q.head-=opSin(a-.9)*17*f;q.dsq+=.13*opSin(a*2)*f;q.dy-=opAbs(c)*8*f;opHands(q,f,[-26-b*20,-60+b*58],[26-b*20,-60-b*58]);opFeel(q,{smile:1,brow:.7,buzz:1});q.lx=opSin(a*.5)*.8;q.joy=u>.45&&u<.85?1:0;q.open=Math.max(q.open,.3*f);s.lag[0]+=b*4}],
+ opFlick:[2600,(u,q)=>{const a=opHold(u,0,.14,.34,.4),b=opHold(u,.36,.42,.9,1);q.lx=-.9*a+.75*b;q.ly=-.45*(a+b);q.lid=.45*a+.38*b;q.lean+=-9*a+10*b;q.head+=-12*a+13*b+(u>.36&&u<.55?opSin((u-.36)*48)*7*(1-(u-.36)/.19):0);q.dsq+=.06*a-.08*b;opHands(q,a,[26,-24],[-34,-138-opSin(u*80)*7]);opHands(q,b,[40,-32],[42,-96]);opFeel(q,{smile:1,brow:.25+.6*b,buzz:.8*b})}],
+ opLeap:[2300,(u,q)=>{if(u<.24){const f=opE(u,0,.16);q.dsq+=.36*f+opSin(u*190)*.018*f;opHands(q,f,[-22,20],[22,20]);opFeel(q,{ly:-.9,brow:.7,smile:.9,pup:1.15})}else if(u<.62){const v=(u-.24)/.38;q.dy-=150*4*v*(1-v);q.dsq-=.2*opAbs(1-2*v);opHands(q,1,[-26,-104],[26,-104]);opFeel(q,{smile:1,open:.8,brow:1,buzz:1});q.joy=v>.25&&v<.85?1:0}else{const w=(u-.62)/.38,z=w<.5?w/.5:1;q.dsq+=.36*Math.exp(-6*w)*opCos(15*w);if(w>.3&&w<.62)q.dy-=22*4*((w-.3)/.32)*(1-(w-.3)/.32);opHands(q,1-opE(w,.7,1),[-20,-88],[20,-88]);opFeel(q,{smile:1,joy:1,open:.4})}}],
+ opRoar:[2900,(u,q)=>{if(u<.27){const f=opE(u,0,.2);q.dsq+=.24*f;q.lx=u<.13?-.9:.9;opHands(q,f,[34,-40],[-34,-40]);opFeel(q,{smile:.7,brow:-.35,lid:.28,open:0})}else if(u<.66){const f=opE(u,.27,.33),k=opSin(u*170);q.dsq-=.2*f;q.dy-=6*f;q.dx+=k*2.6;opHands(q,f,[-20+k*3,-112],[20+k*3,-112]);opFeel(q,{open:1,smile:.6,brow:.2,pup:.85,ly:-.2,buzz:1});q.head+=opSin(u*30)*6}else{const w=(u-.66)/.34,f=1-opE(w,.75,1);q.dy-=opAbs(opSin(w*opPI*5))*7*f;opHands(q,f,[80,-74],[-80,-74]);opFeel(q,{joy:1,smile:1,open:.25,brow:.4});q.lean+=5*f}}],
+ // Small acting for the opening lines
+ opSearch:[2300,(u,q)=>{const f=opHold(u,0,.1,.88,1),d=u<.5?-1:1,t=opHold(u%.5,0,.1,.42,.5);opHands(q,f,...(d<0?[null,[-32,-138]]:[[32,-138],null]));q.lx=d*t;q.head+=d*9*t;q.lean+=d*10*t;q.dsq+=.07*t;q.ly=.25;opFeel(q,{brow:-.7,smile:-.25})}],
+ opTummy:[2100,(u,q)=>{const f=opHold(u,0,.12,.86,1),a=u*opPI*8;opHands(q,f,[80+opCos(a)*7,-4+opSin(a)*7],[-80+opCos(a)*7,8+opSin(a)*7]);q.ly=.8*f;q.dsq+=.05*f+.018*opSin(a);q.head+=-6*f}],
+ opPlead:[2200,(u,q)=>{const f=opHold(u,0,.12,.88,1);opHands(q,f,[87,-38],[-87,-38]);opFeel(q,{pup:1.35,brow:-1,smile:.15,ly:-.25});q.dy-=opAbs(opSin(u*opPI*4))*5*f;q.head+=8*f;q.lean+=3*f}],
+ opShow:[1900,(u,q)=>{const f=opHold(u,0,.14,.84,1);opHands(q,f,[34,-30],[34,-58]);q.lean+=6*f;q.lx=u>.5&&u<.8?-.1:1;q.head+=(u>.5&&u<.8?-4:6)*f}],
+ opEar:[2300,(u,q)=>{const f=opHold(u,0,.12,.88,1);opHands(q,f,[10,-6],[4,-120]);q.lean+=4*f;q.head+=1*f;q.lx=.9;q.ly=.15;q.lid=u>.25&&u<.6?.75:0;opFeel(q,{brow:.7,smile:.25,open:0})}],
+ opPalm:[2100,(u,q)=>{const f=opHold(u,0,.12,.5,.64);opHands(q,f,[8,0],[-90,-108]);q.lid=f>.5?1:0;q.head+=opSin(u*opPI*9)*8*f;q.dsq+=.07*f;opFeel(q,{smile:.6,brow:.2});if(u>.6){q.joy=1;q.smile=1;q.dy-=opAbs(opSin(u*opPI*7))*7;opHands(q,1-opE(u,.86,1),[72,-60],null);q.open=.35}}],
+ opCome:[1700,(u,q)=>{const f=opHold(u,0,.12,.86,1),k=opSin(u*opPI*6);opHands(q,f,null,[-6+k*22,-92-k*16]);q.lean+=(6+k*4)*f;q.head+=k*4*f;opFeel(q,{smile:1,brow:.7});q.lx=.2}],
+ opThunk:[700,(u,q)=>{q.dsq+=.3*Math.exp(-5*u)*opCos(14*u);opFeel(q,{brow:1,pup:1.2,smile:.9,open:.4*(1-u)})}],
+ opReach:[700,(u,q)=>{q.dsq-=.08*opSin(u*opPI);opHands(q,1,[-8,-84],[8,-84]);opFeel(q,{brow:1,pup:1.3,open:.6,smile:.9})}],
+ opTwirl:[760,(u,q,s)=>{q.dsq+=u<.8?-.1:.24*Math.exp(-(u-.8)*9);opHands(q,1,[-30,-52],[30,-52]);opFeel(q,{joy:1,smile:1,open:.5,buzz:1});s.lag[0]=14}],
+ opPose:[1900,(u,q)=>{const f=opHold(u,0,.1,.86,1);q.dsq-=.09*f;q.lean-=6*f;opHands(q,f,[34,-34],[24,-98]);opFeel(q,{smile:1,brow:.6,buzz:.5})}]});
+const OPMOVE={alien:'opWobble',cat:'opFlick',bunny:'opLeap',monster:'opRoar'};
+// No sound before the first tap: the browser would save it up and play it all at once.
+const opTone=(...a)=>{if(navigator.userActivation&&navigator.userActivation.hasBeenActive)tone(...a)},opThud=v=>{opTone(92,0,.16,'triangle',.3*v);opTone(58,.02,.2,'sine',.35*v)};
+const opAnim=(e,k,o)=>{if(!e||opCalm())return null;return e.animate(k,{easing:'linear',fill:'backwards',...o})};
+// Flies e along legs of [x,y,height,ms], ending at its own place. height 'drop' = falling. spin = degrees of tumbling on the way.
+function opPath(e,at,legs,delay=0,spin=0,done){const total=legs.reduce((n,l)=>n+l[3],0),k=[];let [x0,y0]=at,t=0;
+ legs.forEach(([x,y,h,ms])=>{for(let i=k.length?1:0;i<=12;i++){const v=i/12,g=(t+v*ms)/total,r=spin*Math.max(0,1-g/.93),yy=h==='drop'?y0+(y-y0)*v*v:y0+(y-y0)*v-4*h*v*(1-v);k.push({offset:Math.min(1,g),transform:`translate(${(x0+(x-x0)*v).toFixed(1)}px,${yy.toFixed(1)}px) rotate(${r.toFixed(1)}deg)`})}x0=x;y0=y;t+=ms});
+ if(e.classList.contains('cast'))e.style.transformOrigin='50% 58%';
+ const sh=e.previousElementSibling;if(sh&&sh.classList.contains('under'))opAnim(sh,[{transform:'scale(.2)',opacity:0},{transform:'scale(.35)',opacity:.15,offset:.35},{transform:'none',opacity:1}],{duration:total,delay});
+ return opAnim(e,k,{duration:total,delay})}
+function opBits(cls,n,x,y,size,go,ms,z){if(opCalm())return;for(let i=0;i<n;i++){const s=size*(.7+Math.random()*.6),b=el('div','opbit '+cls,null,`left:${x-s/2}px;top:${y-s/2}px;width:${s}px;height:${s}px`);if(z)view.insertBefore(b,z);const a=opAnim(b,go(i,n),{duration:ms*(.8+Math.random()*.4),fill:'both'});a.onfinish=()=>b.remove()}}
+const opDust=(x,y,n=6,k=1,z)=>opBits('opdust',n,x,y,46*k,(i,n)=>{const s=i%2?1:-1,d=(50+i*16)*k;return [{transform:`translate(${s*d*.35}px,0) scale(.3)`,opacity:.9},{transform:`translate(${s*d*.85}px,${-10*k}px) scale(1.1)`,opacity:.75,offset:.35},{transform:`translate(${s*d*1.15}px,${-26*k-i*3}px) scale(1.7)`,opacity:0}]},620,z);
+const opStars=(x,y,n=8,R=120,z,size=30)=>opBits('opstar',n,x,y,size,(i,n)=>{const a=opPI*2*(i+.5)/n,c=opCos(a)*R,s=opSin(a)*R*.7;return [{transform:`translate(${c*.3}px,${s*.3}px) scale(.2)`,opacity:1},{transform:`translate(${c}px,${s}px) scale(1) rotate(120deg)`,opacity:1,offset:.45},{transform:`translate(${c*1.2}px,${s*1.2+50}px) scale(.1) rotate(260deg)`,opacity:0}]},950,z);
+// Look at a place given in stage pixels
+const opLook=(x,y,ms,who)=>{const b=$('stage').getBoundingClientRect(),k=b.width/1280;RIG.look(b.left+x*k,b.top+y*k,ms,who)};
+const opMid=e=>[e.offsetLeft+e.offsetWidth/2,e.offsetTop+e.offsetHeight*.4];
+const opShake=n=>opAnim(view,[0,1,-.7,.45,-.25,.1,0].map(v=>({transform:`translate(0,${v*n}px)`})),{duration:380,fill:'none'});
+// A sequence of [ms, what to do]. A new sequence replaces the old one, and clear() stops it.
+let opRun=0;const opSeq=list=>{const me=++opRun;list.forEach(([t,f])=>later(()=>{if(me===opRun)f()},t))};
+let opSky=false; // true = the hero jumped out of the last screen, so it lands in the next one
+
 // The title. The first tap here also switches the sound on, so the first line is always heard.
+let opTitle=null;
 function title(){if(!S.char)setPlace(6);const ep=Math.min(S.episode,6);clear();placed=0;setPlace(6);mood_();$('team').textContent='';$('ep').textContent='';$('captain').hidden=true;['home','eps'].forEach(k=>$(k).hidden=true);$('stage').classList.add('titled');
- const g=(h,x,y,w,t,d)=>{el('div','under',null,`left:${x+w*.12}px;top:${y+t*.93}px;width:${w*.76}px;height:${w*.13}px`);el('div','cast',null,`left:${x}px;top:${y}px;width:${w}px;height:${t}px;animation-delay:${d}s`).innerHTML=h};
- if(S.char){g(rocket(S.parts,-1),545,300,190,290,0);g(heroSvg(),250,372,210,252,.3);if(S.done.includes(2))g(zip(5),800,398,176,219,.6);if(S.done.includes(3))g(DRAGON,985,440,180,189,.9)}
- else Object.keys(CHARS).forEach((k,i)=>g(heroSvg(k,{}),[250,445,640,835][i],i%3?392:372,196,235,i*.25));
- const l=el('img','logo');l.src='art/logo.webp';l.alt='Secret Mission';l.onerror=()=>l.replaceWith(Object.assign(document.createElement('div'),{className:'big logo',textContent:'Secret Mission'}));
- const b=el('button','go play',null,'left:530px;top:632px;width:220px;height:72px;padding:0');b.setAttribute('aria-label','Play');b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.500V20.500L20 12Z"/></svg>Play';b.onclick=()=>{$('stage').classList.remove('titled');fanfare();hello()}}
+ const g=(h,x,y,w,t)=>{el('div','under',null,`left:${x+w*.12}px;top:${y+t*.93}px;width:${w*.76}px;height:${w*.13}px`);const c=el('div','cast',null,`left:${x}px;top:${y}px;width:${w}px;height:${t}px`);c.innerHTML=h;return c};
+ let cast=[],rock=null,Z=null,D=null;
+ if(S.char){rock=g(rocket(S.parts,-1),545,300,190,290);cast.push(g(heroSvg(),250,372,210,252));if(S.done.includes(2))cast.push(Z=g(zip(5),800,398,176,219));if(S.done.includes(3))cast.push(D=g(DRAGON,985,440,180,189))}
+ else cast=Object.keys(CHARS).map((k,i)=>g(heroSvg(k,{}),[250,445,640,835][i],i%3?392:372,196,235));
+ const logo=el('div','oplogo'),l=document.createElement('img');l.className='logo';l.alt='Secret Mission';l.onerror=()=>l.replaceWith(Object.assign(document.createElement('div'),{className:'big logo',textContent:'Secret Mission'}));l.src='art/logo.webp';logo.append(l);
+ const b=el('button','go play',null,'left:530px;top:632px;width:220px;height:72px;padding:0');b.setAttribute('aria-label','Play');b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.500V20.500L20 12Z"/></svg>Play';
+ const T=opTitle={cast,b,ready:false,land:cast.map(()=>0)},out=()=>{opTitle=null;$('stage').classList.remove('titled');hello()};
+ // Play: everyone bends, then shoots up out of the picture. A second tap goes at once.
+ let gone=false;b.onclick=()=>{if(gone||opCalm()){if(!gone)fanfare();return out()}gone=true;fanfare();T.ready=false;opRun++;opSky=true;
+  cast.forEach((c,i)=>{RIG.act(c,'opBoost');opAnim(c,[{transform:'none',offset:0},{transform:'none',offset:.3,easing:'cubic-bezier(.45,0,.9,.6)'},{transform:'translateY(-760px)'}],{duration:560,delay:i*30,fill:'both'});const sh=c.previousElementSibling;opAnim(sh,[{opacity:1},{opacity:1,offset:.3},{opacity:0,transform:'scale(.3)'}],{duration:500,delay:i*30,fill:'both'});later(()=>opDust(c.offsetLeft+c.offsetWidth/2,c.offsetTop+c.offsetHeight*.96,4,.9,b),190+i*30)});
+  if(rock)opAnim(rock,[0,-3,3,-3,3,-2,2,0].map(v=>({transform:`rotate(${v}deg)`})),{duration:500});
+  later(out,540+cast.length*30)};
+ if(opCalm()){cast.forEach(c=>RIG.mood(c,'happy'));T.ready=true;return}
+ // Who is on the ground now looks at the one who is coming
+ const down=[],see=(c,ms=700)=>{const p=opMid(c);down.forEach(d=>d!==c&&opLook(p[0],p[1],ms,d))},up=(x,ms)=>down.forEach(d=>opLook(x,-200,ms,d));
+ const land=(c,move,k=1,shake=3)=>{T.land[cast.indexOf(c)]=1;down.push(c);if(move)RIG.act(c,move);opDust(c.offsetLeft+c.offsetWidth/2,c.offsetTop+c.offsetHeight*.96,k>1.2?9:5,k,b);opShake(shake);opThud(k*.6);see(c)};
+ const fall=c=>RIG.act(c,'opFall'),Q=[];let L; // L = when the logo hits
+ if(S.char){const h=cast[0];let t=rock?760:0;
+  // The rocket swings down like a leaf, then the hero drops out of the sky after it
+  if(S.parts>0){opAnim(rock,[[-20,-560,-9],[26,-360,8],[-18,-190,-6],[10,-70,3],[0,0,0]].map(([x,y,r],i)=>({transform:`translate(${x}px,${y}px) rotate(${r}deg)`,easing:i>2?'ease-in':'ease-in-out'})),{duration:t});opAnim(rock.previousElementSibling,[{opacity:0,transform:'scale(.3)'},{opacity:1,transform:'none'}],{duration:t});
+   Q.push([t,()=>{opDust(640,582,7,1.2,b);opShake(4);opAnim(rock,[{transform:'none'},{transform:'scale(1.06,.93)'},{transform:'scale(.97,1.03)'},{transform:'none'}],{duration:360});rock.style.transformOrigin='50% 100%'}])}
+  else{opAnim(rock,[{opacity:0},{opacity:1}],{duration:500});t=250}
+  opPath(h,[60,-800],[[0,0,'drop',620]],t,-540);Q.push([Math.max(0,t-20),()=>fall(h)],[t+620,()=>land(h,'opSplat',1.1,5)],[t+1350,()=>{opLook(640,430,1500,h);RIG.mood(h,'wow',900)}]);t+=1500;L=t+900;
+  if(Z){opPath(Z,[0,-640],[[0,0,'drop',480]],t,0);Q.push([t,()=>{fall(Z);up(888,480)}],[t+480,()=>land(Z,'opSplat',1.2,5)],[t+1050,()=>{RIG.act(Z,'wave');RIG.act(h,'wave');see(Z,900)}]);L=t+1900;t+=1000}
+  if(D){const k=[];for(let i=0;i<=24;i++){const v=i/24;k.push({transform:`translate(${(1-v)*(1-v)*330}px,${(-(1-v)*330-opAbs(opSin(v*opPI*4))*46*(1-v)).toFixed(1)}px) rotate(${(-opSin(v*opPI*4)*9*(1-v)).toFixed(1)}deg)`})}opAnim(D,k,{duration:1300,delay:t});opAnim(D.previousElementSibling,[{opacity:0,transform:'scale(.2)'},{opacity:1,transform:'none'}],{duration:1300,delay:t});
+   Q.push([t,()=>{RIG.mood(D,'joy',1300);opLook(1260,160,500,h);if(Z)opLook(1260,160,500,Z)}],[t+500,()=>see(D,800)],[t+1300,()=>{land(D,'opSplat',.9,2)}],[t+1800,()=>{RIG.act(D,'giggle');RIG.act(h,'jump')}]);L=t+2700}}
+ else{const [a,c,n,m]=cast;
+  opPath(a,[-40,-800],[[0,0,'drop',640]],250,620);
+  opPath(c,[-760,-120],[[0,0,250,760]],1230,-720);
+  opPath(n,[660,30],[[400,0,170,400],[180,0,150,380],[0,0,120,350]],2130,0);
+  opPath(m,[0,-700],[[0,0,'drop',430]],3830,0);
+  Q.push([240,()=>fall(a)],[890,()=>land(a,'opSplat',1.1,5)],[1330,()=>RIG.act(a,'opDizzy')],
+   [1230,()=>fall(c)],[1990,()=>land(c,'opNeat',.7,2)],[2130,()=>opLook(940,440,400,a)],
+   [2130,()=>fall(n)],[2530,()=>{opDust(1138,618,4,.7,b);RIG.act(n,'land')}],[2600,()=>fall(n)],[2550,()=>see(n)],[2910,()=>{opDust(918,618,4,.7,b);RIG.act(n,'land')}],[2980,()=>fall(n)],[3260,()=>land(n,'opSplat',.9,3)],
+   // Something big is coming: they hear it first
+   [3560,()=>{down.forEach(d=>RIG.mood(d,'wow',1300));up(930,900)}],[3820,()=>fall(m)],
+   [4260,()=>{land(m,'opSplat',1.7,13);[n,c,a].forEach((d,i)=>later(()=>{if(opTitle===T&&!gone)RIG.act(d,'opThrown')},i*55))}],
+   [5000,()=>{RIG.act(m,'opTummy');RIG.mood(m,'happy',900)}],[5050,()=>[a,c,n].forEach(d=>see(m,800))]);L=6050}
+ // The logo: they look up, it slams in, they duck, they peek, they cheer
+ const all=[...cast],fallMs=270;opAnim(logo,[{transform:'translateY(-430px) scale(1.25)',easing:'cubic-bezier(.6,0,1,.7)'},{transform:'none'}],{duration:fallMs,delay:L-fallMs});
+ Q.push([L-560,()=>{up(640,700);all.forEach(d=>RIG.mood(d,'wow',600))}],
+  [L,()=>{opThud(1);opShake(16);flare();opAnim(logo,[{transform:'scale(1.07,.86)'},{transform:'scale(.965,1.06) rotate(-1deg)'},{transform:'scale(1.02,.98) rotate(.6deg)'},{transform:'none'}],{duration:460});opStars(640,165,16,400,logo,44);all.forEach((d,i)=>RIG.act(d,'opFlinch'));if(rock)opAnim(rock,[{transform:'none'},{transform:'translateY(-26px) rotate(3deg)',easing:'ease-in'},{transform:'none'}],{duration:340})}],
+  [L+780,()=>{up(640,900);all.forEach(d=>RIG.mood(d,'wow',1000))}]);
+ all.forEach((d,i)=>Q.push([L+1500+i*110,()=>RIG.act(d,'jump')]));
+ Q.push([L+2700,()=>{T.ready=true;opLook(640,668,1300)}],[L+3000,()=>RIG.act(all[0],'wave')],[L+3250,()=>RIG.act(all[all.length-1],'wave')],[L+5600,bit]);
+ // Then somebody shows off now and then, and the others watch
+ let turn=1;function bit(){if(T.ready&&performance.now()-T.moved>1500){const d=all[turn++%all.length];RIG.act(d,opOwn(d));see(d,1900);later(()=>all.forEach(x=>x!==d&&RIG.act(x,'yes')),2500)}const me=opRun;later(()=>{if(me===opRun)bit()},6500)}
+ T.moved=-1e4;opSeq(Q)}
+// The move that belongs to a character. Zip and the dragon use a dance and a giggle.
+const opOwn=e=>{const r=e.querySelector('.rig');return r&&OPMOVE[r.dataset.id]||'giggle'};
+// On the title everybody watches the pointer, and a tap on somebody makes them play.
+addEventListener('pointermove',e=>{const T=opTitle,n=performance.now();if(!T||!T.ready||n-T.moved<90)return;T.moved=n;RIG.look(e.clientX,e.clientY,1100)});
+addEventListener('pointerdown',e=>{const T=opTitle;if(!T||!T.ready||!view.contains(e.target)&&e.target.closest('button,dialog'))return;const c=T.cast.find(c=>{const b=c.getBoundingClientRect();return e.clientX>b.left&&e.clientX<b.right&&e.clientY>b.top&&e.clientY<b.bottom});if(!c||T.b.contains(e.target))return;RIG.act(c,opOwn(c));opTone(520,0,.12);opTone(780,.08,.16)});
 
 function hello(){$('stage').classList.remove('titled');clear('home');inGame=false;pool=[];run={ep:S.episode,practice:S.practice};setPlace(run.ep);mood_();if(!S.char)return choose();const e=EP[run.ep-1],open=S.lines[run.ep-1][0];
  $('team').textContent=S.team;$('captain').textContent='Captain '+S.captain;$('captain').hidden=!S.captain;
  $('ep').textContent=`Episode ${run.ep}: ${e.t}`;if(run.practice){const s=document.createElement('span');s.className='practice';s.textContent='  (Practice)';$('ep').append(s)}
  const line=`Hello, ${name()}! ${open}`;
- hero(()=>line,110,190,330);
+ const actor=hero(()=>line,110,190,330);
  const b=el('div','bubble',null,'left:500px;top:120px;width:640px');const h=document.createElement('div');h.style.fontWeight=800;h.textContent=`Hello, ${name()}!`;const p=document.createElement('div');p.textContent=open;b.append(h,p);b.classList.toggle('long',line.length>95);
  const start=el('button','go','Start mission','left:500px;top:376px;width:570px;height:96px;padding:0;font-size:38px');start.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.500V20.500L20 12Z"/></svg>');start.onclick=()=>{inGame=true;mood_('quiet');GAMES[run.ep-1]()};
- [['Say hello',()=>say(line),'#ffd34d'],['Episodes',episodes,'#bfe3ff'],['Wardrobe',wardrobe,'#bfe3ff']].forEach(([label,fn,colour],i)=>{el('button','go',label,`left:${500+i*195}px;top:490px;width:180px;height:76px;padding:0;font-size:28px;background:${colour}`).onclick=fn});
+ [['Say hello',()=>{say(line);opHello(actor,run.ep,0)},'#ffd34d'],['Episodes',episodes,'#bfe3ff'],['Wardrobe',wardrobe,'#bfe3ff']].forEach(([label,fn,colour],i)=>{el('button','go',label,`left:${500+i*195}px;top:490px;width:180px;height:76px;padding:0;font-size:28px;background:${colour}`).onclick=fn});
  el('div','tag',S.nick);
  if(GUEST[run.ep-1]){const g=el('div','guest pic');g.innerHTML=GUEST[run.ep-1]();g.setAttribute('aria-hidden','true')}
- bar(`Our rocket: ${S.parts} of 6 parts found`,S.parts,6);}
+ bar(`Our rocket: ${S.parts} of 6 parts found`,S.parts,6);
+ actor.onclick=()=>{say(line);opHello(actor,run.ep,0)};opHello(actor,run.ep,opArrive(actor))}
+// The hero lands in the new place. Returns how long that takes.
+function opArrive(m){const sky=opSky;opSky=false;if(!sky||opCalm())return 0;const tag=view.querySelector('.tag');opPath(m,[-30,-620],[[0,0,'drop',430]],60,-360);RIG.act(m,'opFall');later(()=>{RIG.act(m,'opSplat');opDust(m.offsetLeft+m.offsetWidth/2,m.offsetTop+m.offsetHeight*.97,7,1.3,m);opThud(.6);opAnim(tag,[{transform:'translateX(-50%) translateY(0)'},{transform:'translateX(-50%) translateY(9px)'},{transform:'translateX(-50%)'}],{duration:260})},490);return 1150}
+// One small play for each opening line: first hello, then the feeling, then what it needs from the class.
+// It runs when the menu opens and again with the voice. guest = Zip, the egg, the dragon or the phone on the right.
+const OPHELLO=[
+ ['worry',(m,g)=>[[1700,m('opSearch')],[4000,m('opTummy','sad')],[6100,m('opPlead')]],(m,g)=>[[0,m('opTummy')],[2600,m('opPlead')]]],
+ ['worry',(m,g)=>[[1500,m('opShow')],[1700,g('wiggle','sad')],[3500,m('oops')],[5000,m('opPlead')]],(m,g)=>[[0,g('wiggle')],[300,m('opShow')],[2600,m('opPlead')]]],
+ ['happy',(m,g)=>[[1500,m('opEar','listen')],[2300,g('wiggle')],[3000,g('wiggle')],[3900,m('startle','wow')],[5200,m('jump')]],(m,g)=>[[0,m('opEar')],[700,g('wiggle')],[1500,g('wiggle')],[2500,m('jump')]]],
+ ['happy',(m,g)=>[[1500,g('hop','joy')],[1650,m('startle')],[2900,m('giggle')],[3000,g('hop','joy')],[4400,m('dance')]],(m,g)=>[[0,g('hop','joy')],[500,m('giggle')],[2400,m('jump')]]],
+ ['happy',(m,g)=>[[1500,m('opShow')],[2300,g('wiggle','worry')],[3500,m('opPalm')],[5700,m('opCome')]],(m,g)=>[[0,g('wiggle')],[500,m('opPalm')],[3000,m('opCome')]]],
+ ['happy',(m,g)=>[[1400,g('ring')],[1600,m('startle','love')],[2800,m('opTummy','love')],[4900,m('jump')],[5900,m('opCome')]],(m,g)=>[[0,g('ring')],[500,m('opTummy','love')],[2900,m('opCome')]]]];
+function opHello(b,ep,wait){const [mood,first,again]=OPHELLO[ep-1],G=view.querySelector('.guest'),m=(a,f)=>()=>{if(f)RIG.mood(b,f,2200);RIG.act(b,a)},g=(a,f)=>()=>{if(!G)return;if(G.querySelector('.rig')){if(f)RIG.mood(G,f,2200);if(a==='hop')return RIG.act(G,'jump')}
+  const x=G.firstElementChild,go=(k,ms)=>opAnim(x,k,{duration:ms});if(x)x.style.transformOrigin='50% 90%';if(a==='hop')go([0,-26,0,-13,0].map((v,i)=>({transform:`translateY(${v}px) scale(${i%2?.96:1.05},${i%2?1.05:.95})`,easing:i%2?'ease-in':'ease-out'})),620);else go([0,-7,6,-6,5,-3,0].map(v=>({transform:`rotate(${v*(a==='ring'?1.5:1)}deg)`})),a==='ring'?700:560);if(a==='ring')RIG.look(...Object.values((r=>({x:r.x+r.width/2,y:r.y+r.height/2}))(G.getBoundingClientRect())),1300,b)};
+ RIG.mood(b,'happy',1500+wait);later(()=>RIG.mood(b,mood),1500+wait);
+ const q=[[wait,m('wave')],...first(m,g).map(([t,f])=>[t+wait,f])],end=q[q.length-1][0],loop=()=>{const me=opRun;again(m,g).forEach(([t,f])=>later(()=>{if(me===opRun)f()},t));later(()=>{if(me===opRun)loop()},11000)};opSeq([...q,[end+7000,loop]])}
 
 // Every episode is open, so the teacher can play them in any order.
 const ART=['🔎',()=>zip(5),()=>egg(0),'📦','🔦','🚀'];
@@ -446,28 +573,55 @@ function episodes(){clear('eps');inGame=false;mood_('quiet');$('captain').hidden
  EP.forEach((e,i)=>{const n=i+1,b=document.createElement('button'),a=document.createElement('span'),t=document.createElement('span'),done=S.done.includes(n);b.type='button';b.className='card'+(n===S.episode?' on':'');
   a.className='art pic';if(typeof ART[i]==='string')a.textContent=ART[i];else a.innerHTML=ART[i]();a.style.backgroundImage=`url(art/t${n}.webp)`;a.setAttribute('aria-hidden','true');
   t.innerHTML=`<span class="n">Episode ${n}</span><b>${e.t}</b>`+(done?'<span class="chip done">✓ Finished</span>':n===up?'<span class="chip up">Play next</span>':'<span class="chip">Not played yet</span>');
-  b.append(a,t);g.append(b);b.onclick=()=>{S.episode=n;save();hello()}});
+  b.append(a,t);g.append(b);b.onclick=()=>{S.episode=n;save();opSky=true;hello()}});
  bar(`Our rocket: ${S.parts} of 6 parts found`,S.parts,6)}
 
 // The class picks and names its character.
 function choose(){clear();inGame=false;mood_('quiet');$('team').textContent=S.team;$('ep').textContent='';$('captain').hidden=true;let id=S.char||'alien';
- el('div','big','Choose your character!','left:48px;top:100px;font-size:42px');
+ el('div','big','Choose your character!','left:48px;top:100px;font-size:42px').classList.add('optop');opSky=false;
  const g=el('div','chars'),l=el('label','namebox','Name:'),i=document.createElement('input');i.maxLength=14;i.value=S.nick||CHARS[id].n;l.append(i);
  Object.keys(CHARS).forEach(k=>{const b=document.createElement('button');b.type='button';b.className='card'+(k===id?' on':'');b.innerHTML=heroSvg(k,{});b.setAttribute('aria-label',k);const t=document.createElement('b');t.textContent=k;b.append(t);g.append(b);
-  b.onclick=()=>{const old=CHARS[id].n;id=k;[...g.children].forEach(x=>x.classList.toggle('on',x===b));if(!i.value.trim()||i.value===old)i.value=CHARS[k].n;say(`Hello! I am ${i.value}!`,CHARS[k].v)}});
- el('button','go',"Let's go!",'left:760px;top:566px;height:72px').onclick=()=>{S.char=id;S.nick=i.value.trim()||CHARS[id].n;save();hello()}}
+  b.onclick=()=>{const old=CHARS[id].n;id=k;[...g.children].forEach(x=>x.classList.toggle('on',x===b));if(!i.value.trim()||i.value===old)i.value=CHARS[k].n;say(`Hello! I am ${i.value}!`,CHARS[k].v);opStar(g,b)}});
+ [...g.children].forEach((b,i)=>{const s=b.firstElementChild;opPath(s,[0,-560],[[0,0,'drop',400]],i*110,0);RIG.act(b,'opFall');later(()=>{RIG.act(b,opCalm()?'yes':'opSplat');opThud(.35)},opCalm()?0:400+i*110)});opSeq([[1700,()=>{const b=g.querySelector('.on');if(b)RIG.act(b,'wave')}]]);
+ el('button','go',"Let's go!",'left:760px;top:566px;height:72px').onclick=()=>{S.char=id;S.nick=i.value.trim()||CHARS[id].n;save();if(opCalm()||opSky)return hello();opSky=true;opRun++;const c=g.querySelector('.on');RIG.act(c,'opBoost');opAnim(c.firstElementChild,[{transform:'none'},{transform:'none',offset:.36,easing:'cubic-bezier(.45,0,.9,.6)'},{transform:'translateY(-640px)'}],{duration:620,fill:'both'});[...g.children].forEach(x=>{if(x!==c){RIG.mood(x,'happy');RIG.act(x,'wave');RIG.lookAt(c.firstElementChild,900,x)}});later(hello,640)}}
+// The one that was tapped shows its own move and speaks. The others turn to it, react and are happy for it.
+function opStar(g,b){const all=[...g.children],k=b.getAttribute('aria-label'),rest=all.filter(x=>x!==b),each=(f,t=0)=>rest.forEach((x,i)=>later(()=>{if(b.classList.contains('on'))f(x)},t+i*90));
+ all.forEach(x=>{const s=RIG.of(x);if(s)s.main=x===b;RIG.mood(x,'rest')});RIG.act(b,OPMOVE[k]);opRun++;const see=()=>rest.forEach(x=>RIG.lookAt(b,2300,x));later(see,60);
+ if(k==='monster'){later(()=>{if(!b.classList.contains('on'))return;opTone(74,0,.9,'sawtooth',.05);opTone(111,0,.8,'sawtooth',.03)},790);each(x=>{RIG.act(x,'startle');RIG.mood(x,'scared',900)},830);each(x=>RIG.act(x,'giggle'),2100)}
+ else if(k==='bunny'){later(()=>{if(!b.classList.contains('on'))return;const [x]=opMid(b);rest.forEach(r=>opLook(b.offsetLeft+g.offsetLeft+b.offsetWidth/2,60,800,r));opTone(330,0,.14,'triangle');opTone(660,.07,.2,'triangle')},560);later(()=>{if(b.classList.contains('on'))opThud(.6)},1430);each(x=>{RIG.act(x,'yes');RIG.lookAt(b,1500,x)},1480)}
+ else if(k==='cat'){each(x=>RIG.mood(x,'wow',1300),950);each(x=>RIG.act(x,'clap'),1900)}
+ else{each(x=>RIG.act(x,'giggle'),900);each(x=>RIG.act(x,'dance'),2300)}
+ later(()=>{if(b.classList.contains('on'))RIG.mood(b,'happy')},2700)}
 
 function itemCard(k,parent,on){const b=document.createElement('button');b.type='button';b.className='card'+(on?' on':'');b.innerHTML=itemArt(k);const t=document.createElement('b');t.textContent=ITEMS[k].n;b.append(t);parent.append(b);return b}
-function wardrobe(){clear();inGame=false;mood_();const line=S.owned.length?'What can I wear today?':'Finish an episode to win new clothes!';hero(()=>line,110,210,310);
+function wardrobe(){clear();inGame=false;mood_();const line=S.owned.length?'What can I wear today?':'Finish an episode to win new clothes!',m=hero(()=>line,110,210,310);
  el('div','bubble',line,'left:470px;top:120px;width:762px;padding:18px 34px');
- const g=el('div','items small'+(S.owned.length>6?' many':''));S.owned.forEach(k=>{const s=ITEMS[k].s,on=S.worn[s]===k;const b=itemCard(k,g,on);b.setAttribute('aria-pressed',on);b.onclick=()=>{if(on)delete S.worn[s];else S.worn[s]=k;save();wardrobe();react('wiggle')}});
+ const g=el('div','items small'+(S.owned.length>6?' many':''));S.owned.forEach(k=>{const s=ITEMS[k].s,on=S.worn[s]===k;const b=itemCard(k,g,on);b.setAttribute('aria-pressed',on);b.onclick=()=>{const was={...S.worn};if(on)delete S.worn[s];else S.worn[s]=k;save();opDressed=true;wardrobe();opWear(view.querySelector('.mascot'),k,view.querySelectorAll('.items .card')[S.owned.indexOf(k)],was,{...S.worn},on)}});
  el('button','go','Change character','left:470px;top:618px;height:72px;font-size:28px;background:#bfe3ff').onclick=choose;
- el('button','go','Done','right:48px;top:618px;height:72px').onclick=hello}
+ el('button','go','Done','right:48px;top:618px;height:72px').onclick=hello;
+ // First look: curious about the clothes, or a little shrug when there are none yet
+ if(!opDressed)opSeq(S.owned.length?[[250,()=>{RIG.mood(m,'wow',1300);opLook(850,320,1500,m)}],[1700,()=>RIG.act(m,'clap')],[5000,()=>{RIG.mood(m,'think',2200)}]]:[[250,()=>RIG.act(m,'oops')],[1700,()=>RIG.act(m,'opCome')]]);opDressed=false}
+let opDressed=false;
+// Trying something on. The item flies from its card onto the hero, who watches it come, twirls and shows it off. off = taking it off again.
+function opWear(m,k,card,was,now,off){const slot=ITEMS[k].s,[x,y,w,h]=ICON[slot].split(' ').map(Number),z=m.offsetWidth/250,X=m.offsetLeft+(x+125)*z,Y=m.offsetTop+(y+150)*z,W=w*z,H=h*z,cx=X+W/2,cy=Y+H/2,art=card.querySelector('svg'),r=art.getBoundingClientRect(),st=$('stage').getBoundingClientRect(),q=st.width/1280,fx=(r.left+r.width/2-st.left)/q,fy=(r.top+r.height/2-st.top)/q,fz=Math.min(r.width/q/W,r.height/q/H);
+ view.querySelectorAll('.opfly').forEach(e=>e.remove());m.getAnimations().forEach(a=>a.cancel());
+ // New clothes on the same puppet: it keeps its balance and its look
+ const dress=o=>{const a=RIG.of(m);m.innerHTML=heroSvg(S.char,o);const b=RIG.of(m);if(a&&b){b.sp=a.sp;b.seed=a.seed;b.lag=a.lag;b.look=a.look}};
+ const show=()=>{RIG.act(m,'opPose');opLook(cx,cy,900,m);RIG.mood(m,'happy',3200)};
+ if(opCalm()){dress(now);RIG.mood(m,off?'happy':'proud',2500);return}
+ const fly=(from,to,ms)=>{const f=el('div','opbit opfly',null,`left:${X}px;top:${Y}px;width:${W}px;height:${H}px`);f.innerHTML=itemArt(k);view.insertBefore(f,view.querySelector('.bubble')); // behind the cards and the words
+  const dx=fx-cx,dy=fy-cy,K=[];for(let i=0;i<=12;i++){const v=i/12,e=from+(to-from)*v;K.push({transform:`translate(${(dx*e).toFixed(1)}px,${(dy*e-150*opSin(opPI*v)*(off?.8:.7)).toFixed(1)}px) rotate(${((off?-1:1)*(to>from?v:1-v)*-320).toFixed(0)}deg) scale(${(1+(fz-1)*e).toFixed(3)})`})}opAnim(f,K,{duration:ms,fill:'both'}).onfinish=()=>f.remove()};
+ const spin=(n,ms,hop)=>{const K=[];let was=1;for(let i=0;i<=40;i++){const v=i/40,a=opPI*2*n*(1-(1-v)*(1-v)),c=opCos(a),g=c<0?-1:1,put=x=>K.push({offset:v,transform:`translateY(${(-hop*4*v*(1-v)).toFixed(1)}px) scaleX(${x.toFixed(3)})`});if(g!==was)put(-g*.32);was=g;put(g*Math.max(.32,opAbs(c)))}opAnim(m,K,{duration:ms})};
+ const foot=()=>{opDust(m.offsetLeft+m.offsetWidth/2,m.offsetTop+m.offsetHeight*.97,5,1,m);opThud(.4)};
+ if(off){dress(now);fly(0,1,430);RIG.act(m,'opTwirl');spin(1,480,26);opLook(fx,fy,1100,m);opSeq([[480,()=>{foot();RIG.act(m,'giggle')}]]);return}
+ dress(was);RIG.act(m,'opReach');opLook(fx,fy,300,m);fly(1,0,400);
+ opSeq([[200,()=>opLook(cx,cy-60,300,m)],[395,()=>{dress(now);RIG.act(m,'opThunk');opStars(cx,cy,9,150,m,26);opTone(784,0,.12,'triangle');opTone(1175,.08,.2,'triangle')}],[620,()=>{RIG.act(m,'opTwirl');spin(2,700,46)}],[1310,()=>{foot();show()}],[3300,()=>RIG.act(m,'yes')]])}
 // One new item for each finished episode. The class tries them on, then chooses.
-function outfit(){clear();const line='Choose one thing to wear!';let pick='';const m=hero(()=>line,110,210,310);
+function outfit(){clear();const line='Choose one thing to wear!';let pick='',on={...S.worn},sure=false;const m=hero(()=>line,110,210,310);
  el('div','bubble',line,'left:470px;top:120px;width:762px;padding:18px 34px');const g=el('div','items'),go=el('button','go','Wear it!','left:740px;top:530px;height:76px');go.hidden=true;
- OFFERS[run.ep-1].forEach(k=>{const b=itemCard(k,g,false);b.onclick=()=>{pick=k;[...g.children].forEach(x=>x.classList.toggle('on',x===b));m.innerHTML=heroSvg(S.char,{...S.worn,[ITEMS[k].s]:k});react('hop');say(ITEMS[k].n);go.hidden=false}});
- go.onclick=()=>{S.picks[run.ep]=pick;if(!S.owned.includes(pick))S.owned.push(pick);S.worn[ITEMS[pick].s]=pick;save();cliff()};say(line)}
+ OFFERS[run.ep-1].forEach(k=>{const b=itemCard(k,g,false);b.onclick=()=>{pick=k;[...g.children].forEach(x=>x.classList.toggle('on',x===b));opWear(m,k,b,on,on={...S.worn,[ITEMS[k].s]:k});say(ITEMS[k].n);go.hidden=false}});
+ go.onclick=()=>{if(sure)return;sure=true;S.picks[run.ep]=pick;if(!S.owned.includes(pick))S.owned.push(pick);S.worn[ITEMS[pick].s]=pick;save();if(opCalm())return cliff();opRun++;view.querySelectorAll('.opfly').forEach(e=>e.remove());if(m.querySelector('.rig')){m.innerHTML=heroSvg()}RIG.act(m,'jump');opStars(m.offsetLeft+m.offsetWidth/2,m.offsetTop+110,10,190,m,28);later(cliff,560)};
+ opSeq([[200,()=>{RIG.mood(m,'wow',1500);opLook(850,330,700,m)}],[900,()=>opLook(1130,330,700,m)],[1700,()=>RIG.act(m,'clap')]]);say(line)}
 
 function learn(){clear();const line='Tap a picture. Listen and say the word!';hero(()=>line,70,230,270);
  el('div','bubble',line,'left:400px;top:112px;width:812px;padding:18px 34px');
