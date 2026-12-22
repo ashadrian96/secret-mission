@@ -20,7 +20,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:5px soli
 .view{position:absolute;inset:0;pointer-events:none}.view>*{pointer-events:auto}
 .mascot{position:absolute;background:none;padding:0}
 .mascot svg{display:block;width:100%;height:100%;overflow:visible}
-.talk:not(.other) .mascot svg,.talk.other .prop svg{animation:bob .45s ease-in-out infinite alternate}
+.talk.other .prop svg:not(:has(.rig)){animation:bob .45s ease-in-out infinite alternate}
 @keyframes bob{to{transform:translateY(-10px)}}
 .bubble{position:absolute;background:#fff;color:#241d4f;border-radius:30px;padding:24px 34px;font-size:34px;line-height:1.28;font-weight:600}
 .bubble:before{content:"";position:absolute;left:-44px;top:50%;margin-top:-22px;border:22px solid transparent;border-right-color:#fff}
@@ -64,13 +64,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:5px soli
 .mystery .pic{font-size:170px;transition:filter .5s}.mystery .blur{filter:blur(8px)}
 .mystery b{font-size:44px;margin-top:0;min-height:58px}
 .tag{position:absolute;left:275px;top:576px;transform:translateX(-50%);padding:2px 22px 4px;border-radius:20px;background:#241d4f;white-space:nowrap;font-size:26px;font-weight:800;color:#ffd34d}
-.lift{animation:lift .7s}.hop{animation:hop .9s}.spin{animation:spin .9s}.wiggle{animation:wiggle .9s}.grow{animation:grow .9s}.oops{animation:oops .6s}
-@keyframes lift{45%{transform:translateY(-16px)}}
-@keyframes hop{25%,75%{transform:translateY(-46px)}50%{transform:none}}
-@keyframes spin{to{transform:rotate(360deg)}}
 @keyframes wiggle{20%,60%{transform:rotate(-14deg)}40%,80%{transform:rotate(14deg)}}
-@keyframes grow{40%{transform:scale(1.18,.86)}70%{transform:scale(.9,1.14)}}
-@keyframes oops{40%{transform:rotate(-9deg)}}
 .yay{position:absolute;left:70px;top:134px;width:270px;text-align:center;font-size:46px;font-weight:800;color:#ffd34d;pointer-events:none!important;animation:pop .4s both}.yay.small{font-size:30px;top:150px}
 .chars{position:absolute;left:48px;top:176px;width:1184px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
 .chars .card{height:350px;background:#bfe3ff}.chars svg{width:220px;height:264px;overflow:visible}
@@ -124,9 +118,9 @@ small{font-weight:400;font-size:16px}input[type=checkbox]{width:26px;height:26px
 .zeyes{animation:blink 4.6s infinite;transform-box:fill-box;transform-origin:center}.zeyes.pop{animation:pop .7s ease-out both}
 @keyframes blink{0%,94%,100%{transform:none}97%{transform:scaleY(.12)}}
 /* Title */
-.logo{position:absolute;left:330px;top:22px;width:620px;height:auto;text-align:center;font-size:90px;animation:drop .9s cubic-bezier(.2,1.4,.4,1) both}
-@keyframes drop{from{transform:translateY(-300px)}}
-.cast{position:absolute;pointer-events:none!important;animation:sway2 2.6s ease-in-out infinite alternate;transform-origin:50% 100%}.cast svg{display:block;width:100%;height:100%;overflow:visible}
+.logo{position:absolute;left:330px;top:22px;width:620px;height:auto;text-align:center;font-size:90px;animation:logoin 1s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes logoin{from{transform:translateY(-320px)}}
+.cast{position:absolute;pointer-events:none!important;transform-origin:50% 100%}.cast svg{display:block;width:100%;height:100%;overflow:visible}
 @keyframes sway2{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
 .play{font-size:36px!important;animation:beat 1.5s ease-in-out infinite alternate}@keyframes beat{to{transform:scale(1.06)}}
 .titled .team,.titled .sub{visibility:hidden}
@@ -135,9 +129,9 @@ small{font-weight:400;font-size:16px}input[type=checkbox]{width:26px;height:26px
 .pack.many .pic{transition:transform .3s}.pack.many.hidewords .pic{transform:translateY(20px) scale(1.45)}
 .bubble.long{font-size:29px;line-height:1.2;padding:16px 30px}
 .bubble.ask .q{font-size:46px;font-weight:800;margin-top:4px}
-.asker{animation:sway2 2.4s ease-in-out infinite alternate;transform-origin:50% 100%}.asker:before{display:none}
+.asker:before{display:none}
 .frame{position:absolute;left:440px;top:322px;width:760px;height:204px;border-radius:30px;background:#c9f5dc;border:8px solid #5fd39b;color:#241d4f;display:flex;align-items:center;justify-content:center;gap:26px;font-size:58px;font-weight:800;opacity:0;transition:opacity .4s}
-.frame.on{opacity:1;animation:rise .45s ease-out}@keyframes rise{from{transform:scale(.93)}60%{transform:scale(1.02)}}
+.frame.on{opacity:1;animation:framein .5s ease-out}@keyframes framein{from{transform:scale(.9)}55%{transform:scale(1.03)}}
 .other .bubble.ask:before{left:-44px;top:50%;margin-top:-22px;border:22px solid transparent;border-right-color:#fff;width:0;height:0;background:none;clip-path:none}.frame svg{width:96px;height:96px;flex:none}.frame.pair svg{animation:shake .35s 3}.frame i{display:inline-block;width:210px;border-bottom:8px dashed #5644ad;height:84px;margin:0 6px;font-style:normal;font-size:60px;line-height:76px;text-align:center}
 .turnbar{justify-content:center;color:#ffd34d;font-size:34px}
 .eps .art{width:150px!important;height:164px!important;border-radius:18px;background:#46398c center/cover;overflow:hidden;font-size:78px!important}.eps .art svg{width:96px!important;height:120px!important}.eps .card{padding:0 18px!important}
@@ -234,7 +228,7 @@ small{font-weight:400;font-size:16px}input[type=checkbox]{width:26px;height:26px
  <div class="acts"><button type="button" class="save" id="stay">Keep playing</button><button type="button" id="go">Leave</button></div></dialog>
 
 <!-- Recorded voices. Without this file the game uses the computer voice. -->
-<script src="voices.js"></script>
+<script src="act.js"></script><script src="friends.js"></script><script src="voices.js"></script>
 <script>window.VOX=window.VOX||{a:[],c:{}}</script>
 <script>
 const KEY='secret-mission-1A', $=id=>document.getElementById(id), view=$('view');
@@ -295,10 +289,10 @@ function say(t,pitch){hush();talking=true;view.classList.toggle('other',pitch===
  Promise.all(l.map(c=>sound(c[0]))).then(bufs=>{if(me!==turn)return;ac=ac||new AudioContext();ac.resume();
   const v=pitch===false?1:pitch||(CHARS[S.char]||CHARS.alien).v;let at=ac.currentTime+.04;
   l.forEach(([,from,to,w],i)=>{const rate={z:.92,d:1}[w]||(v<1?1-(1-v)*.5:1+(v-1)*.05),n=ac.createBufferSource(),g=ac.createGain(),len=(to-from)/rate;n.buffer=bufs[i];n.playbackRate.value=rate;
-   g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(1,at+.01);g.gain.setValueAtTime(1,at+len-.02);g.gain.linearRampToValueAtTime(0,at+len);n.connect(g).connect(ac.destination);n.start(at,from,to-from);playing.push(n);at+=len+.42});
+   g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(1,at+.01);g.gain.setValueAtTime(1,at+len-.02);g.gain.linearRampToValueAtTime(0,at+len);n.connect(g).connect(ac.destination);g.connect(RIG.ear(ac));RIG.live=true;n.start(at,from,to-from);playing.push(n);at+=len+.42});
   view.classList.add('talk');playing[playing.length-1].onended=()=>{talking=false;view.classList.remove('talk')}}).catch(()=>{if(me===turn)speak(t,pitch)})}
 // With no voice at all, wait about as long as a teacher needs to read the line aloud.
-function speak(t,pitch){const me=turn,end=()=>{if(me===turn)talking=false};let on=false;if(!voice)later(()=>on||end(),800+t.length*60);if(!window.speechSynthesis)return;const u=new SpeechSynthesisUtterance(t);
+function speak(t,pitch){RIG.live=false;const me=turn,end=()=>{if(me===turn)talking=false};let on=false;if(!voice)later(()=>on||end(),800+t.length*60);if(!window.speechSynthesis)return;const u=new SpeechSynthesisUtterance(t);
  if(voice)u.voice=voice;u.lang=voice?voice.lang:'en-GB';u.rate=.82;u.pitch=pitch===false?1:pitch||(CHARS[S.char]||CHARS.alien).v;
  u.onstart=()=>{on=true;view.classList.add('talk')};u.onend=u.onerror=()=>{if(on||voice)end();if(!speechSynthesis.speaking)view.classList.remove('talk')};speechSynthesis.speak(u)}
 // Runs f when the voice has been silent for ms. cap is the longest wait, in case the end is never reported. tick gets the silence so far.
@@ -310,7 +304,7 @@ let held=[];
 // A quick second tap must not press the next button that appears in the same place.
 // It must not press anything on a screen that has only just appeared, either (fresh is set in clear).
 let lastTap=-1e4,fresh=-1e4;view.addEventListener('click',e=>{if(!e.isTrusted)return;const go=e.target.closest('.go');if(e.timeStamp-fresh<450||go&&e.timeStamp-lastTap<450){e.stopPropagation();e.preventDefault()}else if(go)lastTap=e.timeStamp},true);
-function sayFirst(answers){held=answers;const c=el('div','cue');let now='';quiet(()=>{held=[];c.remove()},1500,7000,s=>{const k=s?SPEAK:EAR;if(k!==now)c.innerHTML=now=k})}
+function sayFirst(answers){const m=()=>view.querySelector('.mascot');held=answers;RIG.focus=true;const c=el('div','cue');let now='';quiet(()=>{held=[];c.remove();RIG.mood(m(),'rest')},1500,7000,s=>{const k=s?SPEAK:EAR;if(k!==now){c.innerHTML=now=k;if(s)RIG.mood(m(),'listen')}})}
 view.addEventListener('click',e=>{const b=held.find(x=>x.contains(e.target));if(!b)return;e.stopPropagation();b.classList.remove('nod');void b.offsetWidth;b.classList.add('nod')},true);
 let ac;
 function tone(f,at,len,type='sine',vol=.2){try{ac=ac||new AudioContext();ac.resume();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;
@@ -318,7 +312,7 @@ function tone(f,at,len,type='sine',vol=.2){try{ac=ac||new AudioContext();ac.resu
 const ding=()=>{tone(660,0,.25);tone(880,.12,.35);cheer();flare()}, fanfare=()=>[523,659,784,1047].forEach((f,i)=>tone(f,i*.14,.45,'triangle')), knock=()=>[0,.25,.5].forEach(t=>tone(95,t,.13,'square',.35));
 
 function el(tag,cls,text,style){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;if(style)e.style.cssText=style;if(tag==='button')e.type='button';view.append(e);return e}
-function clear(at=''){fresh=performance.now();$('stage').classList.remove('flying');timers.forEach(clearTimeout);timers=[];held=[];hush();view.classList.remove('other');view.replaceChildren();['home','eps'].forEach(k=>{$(k).hidden=!S.char;$(k).classList.toggle('now',k===at)})}
+function clear(at=''){RIG.focus=false;fresh=performance.now();$('stage').classList.remove('flying');timers.forEach(clearTimeout);timers=[];held=[];hush();view.classList.remove('other');view.replaceChildren();['home','eps'].forEach(k=>{$(k).hidden=!S.char;$(k).classList.toggle('now',k===at)})}
 // All four characters share one body shape, so every outfit item fits every character.
 const EYES='<circle cx="-30" cy="-26" r="25" fill="#fff"/><circle cx="30" cy="-26" r="25" fill="#fff"/><circle cx="-25" cy="-23" r="13" fill="#241d4f"/><circle cx="35" cy="-23" r="13" fill="#241d4f"/><circle cx="-21" cy="-28" r="4" fill="#fff"/><circle cx="39" cy="-28" r="4" fill="#fff"/>';
 const SMILE='<path d="M-20 10Q0 32 20 10Z" fill="#241d4f"/>';
@@ -358,14 +352,15 @@ const INK='#2a1a44';
 const inked=s=>s.replace(/<path[^>]*?stroke="#[0-9a-f]+" stroke-width="(\d+)" fill="none"[^>]*>/g,(m,w)=>m.replace(/stroke="#[0-9a-f]+"/,`stroke="${INK}"`).replace(/stroke-width="\d+"/,`stroke-width="${+w+8}"`)+m).replace(/fill="#ff(b3cd|b9b9)"/g,'$& stroke="none"');
 const outlined=s=>`<g stroke="${INK}" stroke-width="4" stroke-linejoin="round">${s}</g>`;
 const SHADE='<path d="M52-70C70-56 76-40 76-20V60C76 102 30 118-10 117C40 106 56 80 56 40V-20C56-40 56-56 52-70Z" fill="#3a1d6e" opacity=".2"/><ellipse cx="-46" cy="-62" rx="18" ry="8" transform="rotate(-38 -46 -62)" fill="#fff" opacity=".38"/>';
-function heroArt(id=S.char||'alien',worn=S.worn){const c=CHARS[id],on=s=>ITEMS[worn[s]]||{},f=s=>on(s).f||'';
- return outlined((on('cape').b||'')+(on('pack').b||'')+inked(c.back+`<path d="M-62 40Q-104 30-108-8M62 40Q100 56 94 84" stroke="${c.c}" stroke-width="22" fill="none" stroke-linecap="round"/>`)+`<ellipse cx="-32" cy="128" rx="28" ry="14" fill="${c.d}"/><ellipse cx="32" cy="128" rx="28" ry="14" fill="${c.d}"/><path d="M-78-20C-78-120 78-120 78-20V60C78 140-78 140-78 60Z" fill="${c.c}"/><g stroke="none"><ellipse cy="72" rx="46" ry="42" fill="${c.b}"/>`+SHADE+EYES+c.face+'<circle cx="-56" cy="6" r="9" fill="#ff9d9d"/><circle cx="56" cy="6" r="9" fill="#ff9d9d"/></g>'+f('shoes')+f('pack')+f('cape')+f('glasses')+f('hat')+f('pet'))}
+// The heroes are puppets now: act.js moves every part. This only dresses them.
+function heroArt(id=S.char||'alien',worn=S.worn,extra,mitt){const on=s=>ITEMS[worn[s]]||{},w=s=>on(s).f||'';
+ return RIG.heroInner(id,CHARS[id],{capeB:on('cape').b||'',packB:on('pack').b||'',capeF:w('cape'),packF:w('pack'),shoes:w('shoes'),glasses:w('glasses'),hat:w('hat'),pet:w('pet')},SHADE,extra,mitt)}
 const heroSvg=(id,worn)=>`<svg viewBox="-125 -150 250 300" aria-hidden="true">${heroArt(id,worn)}</svg>`;
 function hero(line,x,y,w){el('div','under',null,`left:${x+w*.17}px;top:${y+w*1.1}px;width:${w*.66}px;height:${w*.13}px`);const b=el('button','mascot',null,`left:${x}px;top:${y}px;width:${w}px;height:${w*1.2}px`);b.innerHTML=heroSvg();b.setAttribute('aria-label','Hear it again');b.onclick=()=>say(line());return b}
 let mood=0;
-function react(cls){const m=view.querySelector('.mascot');if(!m)return;m.classList.remove('lift','hop','spin','wiggle','grow','oops');void m.offsetWidth;m.classList.add(cls)}
+function react(m){RIG.act(view.querySelector('.mascot'),m)}
 // Small and gentle while a word is shown, so the word gets the attention. Big at the end of an episode.
-function cheer(big){const k=mood++%4;react(big?['hop','spin','wiggle','grow'][k]:'lift');view.querySelectorAll('.yay').forEach(x=>x.remove());const y=el('div',big?'yay':'yay small',['Yes!','Wow!','Great!','Super!'][k]);setTimeout(()=>y.remove(),1500)}
+function cheer(big){const k=mood++%4;RIG.focus=false;react(big?['cheer','dance','clap','cheer'][k]:['yes','jump','clap','yes'][k]);RIG.mood(view.querySelector('.mascot'),'happy',2600);view.querySelectorAll('.yay').forEach(x=>x.remove());const y=el('div',big?'yay':'yay small',['Yes!','Wow!','Great!','Super!'][k]);setTimeout(()=>y.remove(),1500)}
 
 // Friends in the story
 const art=(f,x,y,w,h)=>`<image href="art/${f}.webp" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="none"/>`;
@@ -409,7 +404,7 @@ const PRINTS='<svg viewBox="0 0 340 240" aria-hidden="true">'+STEPS.map(([x,y,z,
 // Mum is the same kind of character, grown up: glasses, a flower and an apron. In the last picture she waves an oven glove.
 const MUM='<path d="M-32 38L-66 18M32 38L66 18" stroke="#c94f7c" stroke-width="7" stroke-linecap="round"/><path d="M-34 36H34L42 62Q70 66 71 80Q66 118 36 121H-36Q-66 118-71 80Q-70 66-42 62Z" fill="#f08bb0" stroke="#c94f7c" stroke-width="4" stroke-linejoin="round"/><path d="M-24 78H24V92Q24 106 10 106H-10Q-24 106-24 92Z" fill="#fff" stroke="#c94f7c" stroke-width="3"/><g fill="none" stroke="#7a4a1e" stroke-width="5"><circle cx="-30" cy="-26" r="28"/><circle cx="30" cy="-26" r="28"/><path d="M-4-30Q0-34 4-30"/></g><g transform="translate(48 -78)"><g fill="#fff" stroke="#e6a3bf" stroke-width="2"><circle cy="-13" r="10"/><circle cx="12" cy="-4" r="10"/><circle cx="8" cy="10" r="10"/><circle cx="-8" cy="10" r="10"/><circle cx="-12" cy="-4" r="10"/></g><circle r="8" fill="#ffd34d"/></g>';
 const MITT='<g class="mitt"><g transform="translate(-102 0) rotate(-16)" stroke="#b52f27" stroke-width="4" stroke-linejoin="round"><path d="M-17 0V-32Q-17-54 0-54T17-32V-26Q22-37 30-33T31-15L16 2Z" fill="#ff6b5e"/><rect x="-20" y="-6" width="39" height="14" rx="6" fill="#fff"/></g></g>';
-const mum=more=>{const h=heroSvg(S.char,{}),i=h.lastIndexOf('</svg>');return h.slice(0,i)+MUM+(more||'')+'</svg>'};
+const mum=more=>`<svg viewBox="-125 -150 250 300" aria-hidden="true">${heroArt(S.char,{},MUM,more)}</svg>`;
 // Home at last. Each one: left, top, width, height. They stand behind the painted table, so the table is drawn again in front of them.
 const HOME={rocket:[450,340,190,289],mum:[617,201,215,258],hero:[788,263,170,204],zip:[938,308,125,156],dragon:[1040,336,120,126],lunch:[938,415,86,77],pet:[400,585,76,76]};
 function homecoming(){const put=(k,h)=>{const[x,y,w,t]=HOME[k];return `<div style="left:${x}px;top:${y}px;width:${w}px;height:${t}px">${h}</div>`},h=el('div','homecoming'),{pet:p,...worn}=S.worn;
