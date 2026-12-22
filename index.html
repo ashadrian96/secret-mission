@@ -45,7 +45,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:5px soli
 .pick .card{width:262px;height:270px}.pick .pic{font-size:124px}
 .card.right{background:#c9f5dc;outline:8px solid #5fd39b}.card.wrong{background:#d9d3ea;animation:shake .3s}.card.wrong .pic,.card.wrong svg{opacity:.6}
 .card.right b{transform:scale(clamp(1,calc(11.2/var(--all,20)),1.12));transition:transform .3s}
-.your{box-shadow:0 0 0 15px rgba(95,211,155,.4);animation:your .8s ease-in-out infinite alternate}
+.your{box-shadow:0 0 0 9px rgba(95,211,155,.5);animation:your .8s ease-in-out infinite alternate}
 @keyframes your{to{transform:scale(1.045)}}
 .nod{animation:nod .3s}
 @keyframes nod{50%{transform:translateY(5px)}}
@@ -66,7 +66,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:5px soli
 .mystery b{font-size:44px;margin-top:0;min-height:58px}
 .tag{position:absolute;left:275px;top:576px;transform:translateX(-50%);padding:2px 22px 4px;border-radius:20px;background:#241d4f;white-space:nowrap;font-size:26px;font-weight:800;color:#ffd34d}
 @keyframes wiggle{20%,60%{transform:rotate(-14deg)}40%,80%{transform:rotate(14deg)}}
-.yay{position:absolute;left:70px;top:134px;width:270px;text-align:center;font-size:46px;font-weight:800;color:#ffd34d;pointer-events:none!important;animation:pop .4s both}.yay.small{font-size:30px;top:150px}
+.yay{position:absolute;left:70px;top:134px;width:270px;text-align:center;font-size:46px;font-weight:800;color:#ffd34d;pointer-events:none!important;animation:pop .4s both}.yay.small{font-size:34px;top:112px}
 .chars{position:absolute;left:48px;top:176px;width:1184px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
 .chars .card{height:350px;background:#bfe3ff}.chars svg{width:220px;height:264px;overflow:visible}
 .card.on{outline:9px solid #ffd34d}
@@ -74,8 +74,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:5px soli
 .namebox input{width:320px;height:72px;font-size:32px;font-weight:700;margin:0;border-radius:18px;padding:0 20px}
 .items{position:absolute;left:470px;top:236px;width:762px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .items .card{height:250px;background:#bfe3ff}.items.small .card{height:166px}
-.items.many{grid-template-columns:repeat(6,1fr);gap:12px}.items.many .card{height:112px}
-.items svg{width:200px;height:140px}.items.small svg{width:150px;height:88px}.items b{font-size:28px}.items.small b{font-size:24px;margin-top:4px}.items.many svg{width:100px;height:58px}.items.many b{font-size:18px;margin-top:2px}
+.items.many{grid-template-columns:repeat(4,1fr);gap:16px}.items.many .card{height:108px}.items.many .card.on{outline-width:6px}.items.tons{grid-template-columns:repeat(6,1fr)}.items.tons b{display:none}.items.tons svg{height:84px!important}
+.items svg{width:200px;height:140px}.items.small svg{width:150px;height:88px}.items b{font-size:28px}.items.small b{font-size:24px;margin-top:4px}.items.many svg{width:100px;height:58px}.items.many b{font-size:22px;margin-top:1px;white-space:nowrap}
 .prop{position:absolute;background:none;padding:0}.prop svg{display:block;width:100%;height:100%;overflow:visible}
 .row{position:absolute;left:400px;top:236px;width:556px;height:306px;display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
 .row .card,.pack .card{flex:1 1 0;min-width:0;padding:6px}.card b{max-width:100%;overflow-wrap:anywhere;text-align:center}
@@ -189,7 +189,7 @@ small{font-weight:400;font-size:16px}input[type=checkbox]{width:26px;height:26px
 .homecoming{position:absolute;inset:0;overflow:hidden;background:#3a2c74;animation:fade 1s both}.homecoming>*{position:absolute}.homecoming .paint{position:absolute;inset:0;width:1280px;height:720px;object-fit:cover}.homecoming svg:not(.paint),.homecoming div>img:not(.paint){display:block;width:100%;height:100%;overflow:visible;object-fit:contain}
 .homecoming .table{inset:0}.table svg.paint{clip-path:polygon(690px 438px,1110px 438px,1184px 550px,1184px 610px,616px 610px,616px 550px)}
 .table img.paint{clip-path:polygon(690px 437px,733px 437px,733px 428px,753px 428px,754px 437px,766px 438px,766px 418px,774px 406px,776px 401px,787px 401px,790px 408px,797px 418px,797px 440px,807px 440px,806px 430px,822px 434px,840px 436px,855px 440px,866px 440px,868px 430px,855px 424px,856px 416px,868px 414px,872px 407px,900px 403px,925px 405px,936px 390px,947px 391px,946px 398px,937px 412px,948px 417px,949px 425px,938px 430px,937px 438px,966px 438px,966px 430px,985px 427px,1000px 427px,1010px 416px,1018px 418px,1012px 430px,1011px 438px,1026px 438px,1026px 418px,1032px 408px,1036px 401px,1046px 401px,1050px 408px,1056px 418px,1056px 438px,1063px 438px,1063px 425px,1080px 425px,1081px 437px,1110px 438px,1125px 442px,1178px 488px,1184px 550px,1156px 552px,1156px 606px,1128px 606px,1128px 552px,1114px 552px,1114px 568px,1092px 568px,1092px 548px,714px 548px,714px 568px,692px 568px,692px 548px,676px 548px,676px 604px,650px 604px,650px 552px,618px 548px,630px 490px)}
-.homecoming .theend{top:96px;animation:none}.mitt{animation:mitt .7s ease-in-out 1s 9 alternate;transform-origin:-88px 22px}@keyframes mitt{from{transform:rotate(-9deg)}to{transform:rotate(13deg)}}
+.homecoming .theend{top:92px;right:370px;animation:none}.mitt{animation:mitt .7s ease-in-out 1s 9 alternate;transform-origin:-88px 22px}@keyframes mitt{from{transform:rotate(-9deg)}to{transform:rotate(13deg)}}
 /* Episodes 2 and 3: acting */
 .bit23{position:absolute;pointer-events:none!important;will-change:transform}.fixing .pop{animation:none}
 .eg-hot{opacity:0}.hot .eg-hot{animation:ep23-hot 1s ease-in both}@keyframes ep23-hot{0%,35%{opacity:0}60%{opacity:.7}70%{opacity:.35}100%{opacity:1}}
@@ -383,7 +383,7 @@ const CHARS={
  bunny:{n:'Bibi',v:1.75,c:'#f1e8ff',d:'#cdbcf0',b:'#fff',back:'<g fill="#f1e8ff"><ellipse cx="-44" cy="-116" rx="19" ry="46" transform="rotate(-14 -44 -116)"/><ellipse cx="44" cy="-116" rx="19" ry="46" transform="rotate(14 44 -116)"/></g><g fill="#ffb3cd"><ellipse cx="-45" cy="-116" rx="9" ry="32" transform="rotate(-14 -45 -116)"/><ellipse cx="45" cy="-116" rx="9" ry="32" transform="rotate(14 45 -116)"/></g>',face:'<ellipse cy="4" rx="8" ry="6" fill="#ff7fa8"/><path d="M-18 13Q0 26 18 13" stroke="#241d4f" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M-9 19H9V32H-9Z" fill="#fff" stroke="#241d4f" stroke-width="3"/>'},
  monster:{n:'Momo',v:.8,c:'#4bb3f2',d:'#2683c4',b:'#c6e9ff',back:'<path d="M-58-66Q-84-96-70-130Q-52-108-28-90ZM58-66Q84-96 70-130Q52-108 28-90Z" fill="#ffd34d"/>',face:'<path d="M-28 8Q0 38 28 8Z" fill="#241d4f"/><path d="M-19 10L-13 20L-7 12ZM19 10L13 20L7 12Z" fill="#fff"/><g fill="#2683c4"><circle cx="-60" cy="44" r="7"/><circle cx="62" cy="34" r="6"/><circle cx="58" cy="60" r="8"/><circle cy="-76" r="7"/></g>'}};
 const star=(x,y,R)=>'M'+Array.from({length:10},(_,i)=>{const r=i%2?R*.5:R,a=Math.PI*(i/5-.5);return (x+r*Math.cos(a)).toFixed(1)+' '+(y+r*Math.sin(a)).toFixed(1)}).join('L')+'Z';
-const CAPE='<path d="M-60-10Q-130 60-112 136Q0 116 112 136Q130 60 60-10Z" fill="COL"/>', KNOT='<path d="M-62 26Q0 50 62 26" stroke="COL" stroke-width="10" fill="none" stroke-linecap="round"/><circle cy="39" r="10" fill="#ffd34d"/>';
+const CAPE='<path d="M-60-10Q-130 60-112 136Q0 116 112 136Q130 60 60-10Z" fill="COL"/>', KNOT='<path d="M-66 40Q0 66 66 40" stroke="COL" stroke-width="10" fill="none" stroke-linecap="round"/><circle cy="54" r="9" fill="#ffd34d"/>';
 const feet=s=>[-32,32].map(x=>`<g transform="translate(${x} 128)">${s}</g>`).join('');
 const SHOE='<path d="M-29 8Q-30-18 0-18Q30-18 29 8Z" fill="COL"/><rect x="-31" y="6" width="62" height="10" rx="5" fill="#fff"/>';
 const STRAPS='<path d="M-54 26V100M54 26V100" stroke="COL" stroke-width="13" stroke-linecap="round"/>';
@@ -394,7 +394,7 @@ const ITEMS={
  wizard:{s:'hat',n:'magic hat',f:'<path d="M-44-88Q-12-118 10-164Q28-120 44-88Z" fill="#4a56c9"/><ellipse cy="-86" rx="68" ry="14" fill="#38429f"/><path d="'+star(4,-116,14)+'" fill="#ffd34d"/>'},
  round:{s:'glasses',n:'round glasses',f:'<path d="M-76-34L-58-30M76-34L58-30M-6-28H6" stroke="#e0467c" stroke-width="7"/><g fill="#fff" fill-opacity=".2" stroke="#e0467c" stroke-width="7"><circle cx="-31" cy="-26" r="28"/><circle cx="31" cy="-26" r="28"/></g>'},
  stars:{s:'glasses',n:'star glasses',f:'<g fill="#ffd34d" fill-opacity=".45" stroke="#e08a00" stroke-width="6" stroke-linejoin="round"><path d="'+star(-32,-24,38)+'"/><path d="'+star(32,-24,38)+'"/></g>'},
- cool:{s:'glasses',n:'cool glasses',f:'<path d="M-78-42H78V-34H62Q62-2 34-2Q8-2 6-32H-6Q-8-2-34-2Q-62-2-62-34H-78Z" fill="#241d4f"/><path d="M-50-30L-40-14M18-30L28-14" stroke="#fff" stroke-width="5" stroke-linecap="round"/>'},
+ cool:{s:'glasses',n:'cool glasses',f:'<path d="M-80-54H80V-43H65Q64 2 33 2Q6 2 4-38H-4Q-6 2-33 2Q-64 2-65-43H-80Z" fill="#241d4f"/><path d="M-50-36L-38-16M16-36L28-16" stroke="#fff" stroke-width="5" stroke-linecap="round"/>'},
  red:{s:'cape',n:'red cape',b:col(CAPE,'#e8443a'),f:col(KNOT,'#e8443a')},
  night:{s:'cape',n:'star cape',b:col(CAPE,'#3c49bd')+'<g fill="#ffd34d">'+[[-98,60],[98,60],[-96,112],[96,112],[0,120]].map(([x,y])=>`<path d="${star(x,y,10)}"/>`).join('')+'</g>',f:col(KNOT,'#3c49bd')},
  rainbow:{s:'cape',n:'rainbow cape',b:col(CAPE,'#ff6b5e')+'<path d="M-52-6Q-106 60-90 129Q0 112 90 129Q106 60 52-6Z" fill="#ffd34d"/><path d="M-44-2Q-84 60-68 126Q0 112 68 126Q84 60 44-2Z" fill="#5fd39b"/><path d="M-30 0Q-60 60-44 123Q0 114 44 123Q60 60 30 0Z" fill="#6cc7ff"/>',f:col(KNOT,'#ff6b5e')},
@@ -560,7 +560,7 @@ const MUM='<path d="M-32 38L-66 18M32 38L66 18" stroke="#c94f7c" stroke-width="7
 const MITT='<g class="mitt"><g transform="translate(-102 0) rotate(-16)" stroke="#b52f27" stroke-width="4" stroke-linejoin="round"><path d="M-17 0V-32Q-17-54 0-54T17-32V-26Q22-37 30-33T31-15L16 2Z" fill="#ff6b5e"/><rect x="-20" y="-6" width="39" height="14" rx="6" fill="#fff"/></g></g>';
 const mum=more=>`<svg viewBox="-125 -150 250 300" aria-hidden="true">${heroArt(S.char,{},MUM,more)}</svg>`;
 // Home at last. Each one: left, top, width, height. They stand behind the painted table, so the table is drawn again in front of them.
-const HOME={rocket:[430,340,190,289],mum:[617,201,215,258],hero:[796,263,170,204],zip:[938,308,125,156],dragon:[1040,336,120,126],lunch:[938,415,86,77],pet:[400,585,76,76]};
+const HOME={rocket:[430,340,190,289],mum:[617,201,215,258],hero:[796,263,170,204],zip:[938,308,125,156],dragon:[1040,336,120,126],lunch:[938,415,86,77],pet:[1172,508,72,72]};
 // The rocket comes down beside the table, Mum runs over with joy, everyone jumps out, and then there is dinner for as long as the class likes to look.
 const SPOON='<g transform="translate(-108 -10) rotate(24)" stroke="#2a1a44" stroke-width="3"><rect x="-4" y="-40" width="8" height="52" rx="4" fill="#d8dfec"/><ellipse cy="-52" rx="12" ry="16" fill="#eef2fa"/></g>';
 const LAMPS=[[461,261,60],[508,259,60],[556,246,60],[599,230,60],[672,231,104],[736,247,104],[805,259,104],[879,268,104],[953,266,104],[1024,260,104],[1093,245,104],[1157,228,104]];
@@ -587,6 +587,7 @@ function homecoming(){const put=(k,h,c='')=>{const[x,y,w,t]=HOME[k];return `<div
  later(()=>{RIG.mood(M,'joy',2300);RIG.act(M,'cheer')},1600);
  // Out they come, one, two, three. Each small rider leaves the rocket at the moment the real one jumps.
  [[A,-322,120,150,.34,2150,820,-20],[Z,-388,96,190,.5,2480,880,-24],[D,-568,96,230,.6,2780,980,24]].forEach(([e,x,y,hgt,z,at,ms,turn],i)=>{hop6(inn(e),x,y,hgt,z,ms,at,turn);later(()=>{const r=K.querySelector(off[i][0]);if(r)r.remove();RIG.mood(e,'joy',ms+500);tone(420+i*110,0,.16,'sine',.16);tone(620+i*110,.08,.16,'sine',.14)},at);later(()=>{RIG.act(e,'land');bump();tone(105,0,.12,'sine',.25)},at+ms)});
+ if(p)hop6($6('pet').firstChild,-640,60,150,.5,900,2500,0);
  // Mum and the hero first.
  later(()=>{RIG.lookAt(A,2000,M);RIG.lookAt(M,2000,A);RIG.act(A,'hug');RIG.act(M,'hug');RIG.mood(M,'love',1800);RIG.mood(A,'love',1800);mv(inn(M),[{transform:'none'},{transform:T6(12,0,1,1,5),offset:.3},{transform:T6(12,0,1,1,4),offset:.75},{transform:'none'}],1700,{easing:'ease-in-out'});mv(inn(A),[{transform:'none'},{transform:T6(8,0,1,1,-4),offset:.3},{transform:T6(8,0,1,1,-3),offset:.75},{transform:'none'}],1700,{easing:'ease-in-out'});hearts(3,782,250)},3080);
  // Then everyone, and the title.
@@ -775,7 +776,7 @@ function opStar(g,b){const all=[...g.children],k=b.getAttribute('aria-label'),re
 function itemCard(k,parent,on){const b=document.createElement('button');b.type='button';b.className='card'+(on?' on':'');b.innerHTML=itemArt(k);const t=document.createElement('b');t.textContent=ITEMS[k].n;b.append(t);parent.append(b);return b}
 function wardrobe(){clear();inGame=false;mood_();const line=S.owned.length?'What can I wear today?':'Finish an episode to win new clothes!',m=hero(()=>line,110,210,310);
  el('div','bubble',line,'left:470px;top:120px;width:762px;padding:18px 34px');
- const g=el('div','items small'+(S.owned.length>6?' many':''));S.owned.forEach(k=>{const s=ITEMS[k].s,on=S.worn[s]===k;const b=itemCard(k,g,on);b.setAttribute('aria-pressed',on);b.onclick=()=>{const was={...S.worn};if(on)delete S.worn[s];else S.worn[s]=k;save();opDressed=true;wardrobe();opWear(view.querySelector('.mascot'),k,view.querySelectorAll('.items .card')[S.owned.indexOf(k)],was,{...S.worn},on)}});
+ const g=el('div','items small'+(S.owned.length>6?' many':'')+(S.owned.length>12?' tons':''));S.owned.forEach(k=>{const s=ITEMS[k].s,on=S.worn[s]===k;const b=itemCard(k,g,on);b.setAttribute('aria-pressed',on);b.onclick=()=>{const was={...S.worn};if(on)delete S.worn[s];else S.worn[s]=k;save();opDressed=true;wardrobe();opWear(view.querySelector('.mascot'),k,view.querySelectorAll('.items .card')[S.owned.indexOf(k)],was,{...S.worn},on)}});
  el('button','go','Change character','left:470px;top:618px;height:72px;font-size:28px;background:#bfe3ff').onclick=choose;
  el('button','go','Done','right:48px;top:618px;height:72px').onclick=hello;
  // First look: curious about the clothes, or a little shrug when there are none yet
@@ -1225,7 +1226,7 @@ function rocket(n,fresh,pilot){const dash=(p)=>`<g opacity=".7">${p.replace(/fil
 const TURN=[['hero',"You are my friends! Who's your friend?",'My friend is ____.','👫'],['zip',"Hello! I am Zip! What's your name?",'I am ____.','🧒'],['dragon','I am one! How old are you?','I am ____.','🎂'],
  ['dragon','I live in the rocket! Where do you live?','I live in ____.','🏠'],['zip','Sorry! How are you?','I am fine, thank you.'],['hero','I like cake! What do you like?','I like ____.','👍']];
 function yourTurn(){clear();mood_('quiet');const[who,line,frame,cue='']=TURN[run.ep-1],pitch={zip:.55,dragon:2}[who],talk=()=>say(line,pitch);
- if(who==='hero')hero(()=>line,90,200,300);else{const p=prop(who==='zip'?zip(5):DRAGON,95,210,280,who==='zip'?348:294,'Hear the question again');p.classList.add('mascot','asker');p.onclick=talk}
+ if(who==='hero')hero(()=>line,90,200,300);else{const p=prop(who==='zip'?zip(5):DRAGON,95,who==='zip'?210:262,280,who==='zip'?348:294,'Hear the question again');p.classList.add('mascot','asker');p.onclick=talk}
  const b=el('div','bubble ask',null,'left:440px;top:124px;width:760px');line.match(/^(.*[.!?]) (.*)$/).slice(1).forEach((x,i,a)=>{const d=document.createElement('div');d.textContent=x;if(i===a.length-1)d.className='q';b.append(d)});
  const f=el('div','frame');f.innerHTML=SPEAK+'<span></span>';f.lastChild.innerHTML=frame.replace('____',`<i class="pic">${cue}</i>`);
  const pal=el('button','go','Tell your friend!','left:440px;top:552px;width:330px;height:64px;padding:0;font-size:28px;background:#ffd34d');pal.hidden=true;pal.onclick=()=>{f.classList.add('pair');say('Tell your friend!',false);next.hidden=false;
