@@ -166,9 +166,7 @@ small{font-weight:400;font-size:16px}input[type=checkbox]{width:26px;height:26px
 /* Story props: the lunchbox, the bag, footprints, Zip's eyes, Mum's call and the dinner at home */
 .lunch,.bag{position:absolute;pointer-events:none!important}.lunch img,.lunch svg,.bag img,.bag svg{display:block;width:100%;height:100%}.lunch img,.bag img{object-fit:contain;object-position:50% 100%}
 .lunch{top:460px;width:150px;height:158px}.lunch>*{position:absolute;inset:0}.lunch .in{inset:auto;width:44px;height:44px;margin:-22px 0 0 -22px;font-size:36px;line-height:44px;text-align:center}
-.lunch .front{clip-path:inset(79% 0 0 0)}.lunch .in.go-in{animation:goin .95s ease-in-out .3s both}.snap{animation:snap .35s ease-out;transform-origin:50% 100%}
-@keyframes goin{0%{transform:translate(var(--x),var(--y)) scale(3.2)}60%{transform:translate(calc(var(--x)*.2),-120px) scale(1.7)}100%{transform:none}}
-@keyframes snap{35%{transform:scale(1.07,.88)}}
+.lunch .front{clip-path:inset(79% 0 0 0)}
 .bag{top:450px;width:150px;height:167px}.bag .in{position:absolute;left:40px;top:40px;width:70px;height:70px;font-size:56px;line-height:70px;text-align:center;opacity:0}
 .bag .in.go-in{animation:drop .85s ease-in both}.bag .body,.prop .body{position:relative;display:block;width:100%;height:100%}
 @keyframes drop{0%{opacity:1;transform:translate(var(--x),var(--y)) scale(1.5)}60%{opacity:1;transform:translate(0,-115px) scale(1)}100%{opacity:1;transform:none}}
@@ -193,6 +191,11 @@ small{font-weight:400;font-size:16px}input[type=checkbox]{width:26px;height:26px
 .table img.paint{clip-path:polygon(690px 437px,733px 437px,733px 428px,753px 428px,754px 437px,766px 438px,766px 418px,774px 406px,776px 401px,787px 401px,790px 408px,797px 418px,797px 440px,807px 440px,806px 430px,822px 434px,840px 436px,855px 440px,866px 440px,868px 430px,855px 424px,856px 416px,868px 414px,872px 407px,900px 403px,925px 405px,936px 390px,947px 391px,946px 398px,937px 412px,948px 417px,949px 425px,938px 430px,937px 438px,966px 438px,966px 430px,985px 427px,1000px 427px,1010px 416px,1018px 418px,1012px 430px,1011px 438px,1026px 438px,1026px 418px,1032px 408px,1036px 401px,1046px 401px,1050px 408px,1056px 418px,1056px 438px,1063px 438px,1063px 425px,1080px 425px,1081px 437px,1110px 438px,1125px 442px,1178px 488px,1184px 550px,1156px 552px,1156px 606px,1128px 606px,1128px 552px,1114px 552px,1114px 568px,1092px 568px,1092px 548px,714px 548px,714px 568px,692px 568px,692px 548px,676px 548px,676px 604px,650px 604px,650px 552px,618px 548px,630px 490px)}
 .homecoming .theend{top:96px;animation:none}.mitt{animation:mitt .7s ease-in-out 1s 9 alternate;transform-origin:-88px 22px}@keyframes mitt{from{transform:rotate(-9deg)}to{transform:rotate(13deg)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.box{transition:left .95s ease-in-out!important}}
+/* Episode 1, Your turn and the prize: movement is played from the script (e1Go, e1Burst), so this only sets the pivots */
+.lunch,.lunch>*,.ep1-rocket svg{transform-origin:50% 100%}.ep1-rocket svg{overflow:visible}.mystery .pic{transition:none}
+.ep1-fx{position:absolute;inset:0;pointer-events:none!important}.ep1-fx>*{position:absolute;opacity:0}.ep1-fx svg{display:block;width:100%;height:100%;overflow:visible}
+.ep1-part{transform-box:fill-box;transform-origin:center}
+.ep1-near{transition:transform .7s cubic-bezier(.3,1.3,.5,1);transform-origin:50% 100%}.ep1-near.on{transform:translate(6px,8px) scale(1.09)}
 </style></head><body>
 <div id="stage">
  <div id="bg"><svg width="1280" height="720" viewBox="0 0 1280 720" aria-hidden="true">
@@ -389,12 +392,87 @@ const missing={},pic=k=>missing[k]?SPARE[k]:`<img class="${k==='home'?'paint':''
 function stand(x,box){const pet=S.worn.pet,m=view.querySelector('.mascot');m.style.left=(pet?85:x)+'px';box.style.left=(pet?12:224)+'px';return box}
 // pics = what is inside. card = the picture that flies in now. The front is drawn again on top, so the food peeks out.
 function lunch(pics,x,card){const b=stand(x,el('div','lunch')),n=pics.length,row=Math.max(4,Math.ceil(n/2)),items=pics.map((p,j)=>{const back=j<row,k=back?j:j-row,m=back?row:Math.max(n-row,3);return {p,x:75+(k-(m-1)/2)*30,y:n>4&&back?88:n>4?112:108}});
- b.innerHTML='<div>'+pic('lunch-open')+'</div>'+items.map((o,j)=>`<span class="in pic${card&&j===n-1?' go-in':''}" style="left:${o.x}px;top:${o.y}px"></span>`).join('')+'<div class="front">'+pic('lunch-open')+'</div>';
- b.querySelectorAll('.in').forEach((t,j)=>t.textContent=pics[j]);if(card)from(b.querySelector('.go-in'),card);b.setAttribute('aria-hidden','true');return b}
+ b.innerHTML='<div>'+pic('lunch-open')+'</div>'+items.map(o=>`<span class="in pic" style="left:${o.x}px;top:${o.y}px"></span>`).join('')+'<div class="front">'+pic('lunch-open')+'</div>';
+ const all=[...b.querySelectorAll('.in')];all.forEach((t,j)=>t.textContent=pics[j]);b.setAttribute('aria-hidden','true');if(card)e1Drop(b,all.pop(),all,card);return b}
+// The food jumps off its card, falls into the box, and the box and everything in it feel the weight.
+const E1_FALL=700,E1_LAND=E1_FALL+110;
+function e1Drop(b,t,rest,card){from(t,card);const X=parseFloat(t.style.getPropertyValue('--x')),Y=parseFloat(t.style.getPropertyValue('--y')),top=Math.min(Y,0)-70,k=Math.sqrt(-top)/(Math.sqrt(-top)+Math.sqrt(Y-top));
+ // k is the share of the flight that is spent coming down
+ e1Go(t,Array.from({length:17},(_,i)=>{const u=i/16,v=(u-(1-k))/k,w=(1-k-u)/(1-k),y=u>1-k?top-top*v*v:top+(Y-top)*w*w;return {transform:`translate(${(X*Math.pow(1-u,1.6)).toFixed(1)}px,${y.toFixed(1)}px) scale(${(1+1.9*Math.pow(1-u,.8)).toFixed(3)}) rotate(${(-300*u*(X<0?-1:1)+(X<0?-1:1)*300).toFixed(0)}deg)`}}),E1_FALL,{delay:110,easing:'linear'});
+ e1Go(card.querySelector('.pic'),[{transform:'none'},{transform:'scale(1.12,.8)',offset:.3},{transform:'scale(.9,1.12)',offset:.55},{transform:'none'}],420);
+ e1Go(b,e1Squash(1.17,.8),620,{delay:E1_LAND});e1Go(t,[{transform:'none'},{transform:'translateY(9px) scale(1.12,.84)',offset:.2},{transform:'translateY(-9px)',offset:.5},{transform:'none'}],420,{delay:E1_LAND,fill:'none'});
+ rest.forEach((r,i)=>e1Go(r,[{transform:'none'},{transform:`translateY(${-20-i%3*7}px) rotate(${i%2?14:-14}deg)`,easing:'ease-in',offset:.42},{transform:'translateY(3px)',offset:.8},{transform:'none'}],440,{delay:E1_LAND+30+i*14}));
+ later(()=>tone(150+rest.length*22,0,.13,'triangle',.3),E1_LAND)}
 // Tells a flying picture where its card is.
 function from(t,card){const g=card.offsetParent,b=t.offsetParent;t.style.setProperty('--x',g.offsetLeft+card.offsetLeft+card.offsetWidth/2-b.offsetLeft-t.offsetLeft-t.offsetWidth/2+'px');t.style.setProperty('--y',g.offsetTop+card.offsetTop+card.offsetHeight*.42-b.offsetTop-t.offsetTop-t.offsetHeight/2+'px')}
 const click=()=>{tone(1500,0,.05,'square',.12);tone(620,.05,.09,'square',.14)};
 function shutLunch(b){b.innerHTML='<div class="snap">'+pic('lunch-shut')+'</div>'}
+// ---- Acting tools for Episode 1, Your turn and the prize.
+const e1Still=matchMedia('(prefers-reduced-motion:reduce)'),e1Me=()=>view.querySelector('.mascot');
+// Plays a movement once on something that is not a puppet. Reduced motion skips it, and the picture is simply in its last place.
+function e1Go(e,frames,ms,o){if(!e||!e.animate||e1Still.matches)return;return e.animate(frames,{duration:ms,fill:'backwards',easing:'ease-out',...o})}
+const e1Squash=(w,h)=>[{transform:'none'},{transform:`scale(${w},${h})`,offset:.16},{transform:`scale(${1-(w-1)*.6},${1+(1-h)*.6})`,offset:.4},{transform:`scale(${1+(w-1)*.3},${1-(1-h)*.3})`,offset:.66},{transform:'none'}];
+// Small pieces fly out from a point, behind everything else on the screen, so they can never cover a word.
+const E1_HEART='M0 9C-14-1-9-13 0-6C9-13 14-1 0 9Z',E1_BITS=['#ffd34d','#ff6b5e','#6cf0c8','#6cc7ff','#fff'];
+function e1Burst(x,y,n,o={}){if(e1Still.matches)return;const f=document.createElement('div'),{ms=1000,speed=430,g=620,size=30,from=0,to=2*Math.PI,shape='star',colours=E1_BITS,wait=0,spread=0}=o;f.className='ep1-fx';view.prepend(f);
+ for(let i=0;i<n;i++){const d=document.createElement('div'),a=from+(to-from)*(i+.5)/n,v=speed*(.72+.28*((i*7)%5)/4),z=size*(.7+.15*(i%4)),c=colours[i%colours.length],r=(i%2?1:-1)*(shape==='star'?260:shape==='heart'?14:0),T=ms/1000,x0=x+spread*((i*5)%n/n-.5);
+  d.style.cssText=`left:${x0-z/2}px;top:${y-z/2}px;width:${z}px;height:${z}px`;
+  d.innerHTML=`<svg viewBox="-16 -16 32 32" aria-hidden="true">${shape==='puff'?`<circle r="15" fill="${c}"/>`:`<path d="${shape==='heart'?E1_HEART:star(0,0,14)}" fill="${c}" stroke="${INK}" stroke-width="2.500" stroke-linejoin="round"/>`}</svg>`;f.append(d);
+  e1Go(d,Array.from({length:9},(_,k)=>{const u=k/8,t=u*T;return {transform:`translate(${(Math.cos(a)*v*t*(1-.3*u)).toFixed(1)}px,${(Math.sin(a)*v*t+g*t*t/2).toFixed(1)}px) rotate(${(r*u).toFixed(0)}deg) scale(${(shape==='puff'?.5+u*1.3:Math.min(1,.4+u*4)*(1-.45*u*u)).toFixed(2)})`,opacity:shape==='puff'?.8*(1-u):u<.7?1:(1-u)/.3}}),ms,{delay:wait+i%3*25,easing:'linear'})}
+  later(()=>f.remove(),ms+wait+120)}
+// Beams of light behind the thing that has just been revealed.
+function e1Rays(x,y){if(e1Still.matches)return;const f=document.createElement('div');f.className='ep1-fx';f.innerHTML=`<div style="left:${x-420}px;top:${y-420}px;width:840px;height:840px"><svg viewBox="-100 -100 200 200" aria-hidden="true"><path fill="#ffe08a" d="${Array.from({length:12},(_,i)=>{const p=(a,r)=>`${(Math.cos(a)*r).toFixed(1)} ${(Math.sin(a)*r).toFixed(1)}`,a=i*Math.PI/6;return `M0 0L${p(a-.12,i%2?74:98)}L${p(a+.12,i%2?74:98)}Z`}).join('')}"/></svg></div>`;view.prepend(f);
+ e1Go(f.firstChild,[{transform:'scale(.2)',opacity:.95},{transform:'scale(1.02) rotate(12deg)',opacity:.8,offset:.25},{transform:'scale(1.1) rotate(38deg)',opacity:0}],1500);later(()=>f.remove(),1550)}
+// Feelings and moves used only here. A feeling holds, a move plays once.
+Object.assign(RIG.moods,{
+ 'e1-hungry':{smile:-.75,brow:-1,lid:.2,lx:.35,ly:.6,al:[64,14],ar:[-64,14],sq:.07,head:-6,lean:2},
+ 'e1-uneasy':{smile:-.4,brow:-.8,al:[46,-18],ar:[-46,-18],sq:.03,head:-3},
+ 'e1-hopeful':{smile:.2,brow:-.35,pup:1.12,al:[40,-24],ar:[-40,-24],head:4},
+ 'e1-better':{smile:.75,brow:.15,pup:1.06},
+ 'e1-glad':{smile:1,brow:.45,pup:1.14,buzz:.25,open:.12,al:[-8,-26],ar:[8,-26]},
+ 'e1-eager':{smile:1,brow:.8,pup:1.25,buzz:.6,open:.34,al:[36,-44],ar:[-36,-44],sq:-.04},
+ 'e1-peek':{smile:.15,brow:.75,pup:1.12,lx:.95,ly:-.1,lean:8,head:7,ar:[-80,-24],al:[36,-6]},
+ 'e1-brace':{smile:-.35,brow:-1,pup:.8,lx:.5,ly:.8,al:[62,-46],ar:[-62,-46],sq:.08,shake:.5},
+ 'e1-hugging':{smile:1,brow:.4,pup:1.35,al:[54,2],ar:[-54,2],head:6},
+ 'e1-hearing':{smile:.55,brow:.6,head:8,pup:1.14,lean:6,al:[4,-94]}});
+Object.assign(RIG.moves,(()=>{const S=Math.sin,P=Math.PI,E=u=>u<0?0:u>1?1:u*u*(3-2*u);
+ // crouch until a, fly until b, then land and settle
+ const hop=(q,u,a,b,h,k=1)=>{if(u<a)q.dsq+=.2*k*S(u/a*P/2);else if(u<b){const v=(u-a)/(b-a);q.dy-=h*4*v*(1-v);q.dsq-=.15*k*Math.abs(1-2*v)}else q.dsq+=.24*k*Math.exp(-6*(u-b)/(1-b))*Math.cos(12*(u-b)/(1-b))};
+ return {
+ // Holds its breath, jumps out of its skin, then stands there with its mouth open.
+ 'e1-amazed':[1500,(u,q)=>{hop(q,u,.1,.42,58,.9);const f=1-E((u-.82)/.18);if(u>.08){Object.assign(q,{brow:1,pup:1.4,smile:.5,buzz:1,lean:-5*f,lid:0});if(u<.6)q.open=Math.max(q.open,.95);const w=S(u*70)*4;q.al=[-26*f,(-84+w)*f];q.ar=[26*f,(-84-w)*f]}}],
+ // Watches the food fly over, ready to catch it.
+ 'e1-track':[E1_LAND,(u,q)=>{q.dsq+=.09*S(Math.min(1,u*1.6)*P)-.06*E((u-.5)*2);Object.assign(q,{brow:1,pup:1.25,smile:.4,lid:0});if(u<.4)q.open=Math.max(q.open,.5);q.al=[-14,-50*E(u*3)];q.ar=[20*E(u*3),-62*E(u*3)]}],
+ 'e1-flinch':[520,(u,q)=>{hop(q,u,.02,.5,24);Object.assign(q,{brow:1,pup:.7,open:Math.max(q.open,.5*(1-u)),smile:0});q.al=[-16,-54];q.ar=[16,-54]}],
+ // A big breath in, and all the worry goes out.
+ 'e1-phew':[1150,(u,q)=>{const i=E(u/.32),o=E((u-.36)/.3);q.dsq+=-.12*i+.24*o-.12*E((u-.75)/.25);q.brow=-.6+1.1*o;q.smile=-.2+1.1*o;if(u>.36&&u<.75)q.open=.3;q.head=9*o;q.joy=Math.max(o*(1-E((u-.85)/.15)),q.joy);q.ar=[-78*i,-14*i];q.al=[-6*o,10*o]}],
+ 'e1-ready':[640,(u,q)=>{q.dsq+=.07*S(u*P);Object.assign(q,{smile:1,brow:.8,pup:1.25});q.al=[18,-34];q.ar=[-10,-44]}],
+ // Squeeze, rock, two happy hops with the box, then a gentle rock for as long as it takes.
+ 'e1-hug':[60000,(u,q)=>{const t=u*60,sway=S(t*2.6)*Math.min(1,t*2);q.dsq+=.13*Math.exp(-4*t)*Math.cos(12*t);q.al=[54,2];q.ar=[-54,2];q.lean=sway*(t<2.1?7:4);q.head=-sway*7+3;Object.assign(q,{smile:1,brow:.4,pup:1.35,lx:0,ly:.35});
+  if(t<1.9){q.joy=1;q.dsq+=.05*Math.abs(S(t*5))}else if(t<3.5){const k=(t-1.9)/.8%1;hop(q,k,.24,.72,t<2.7?34:52);Object.assign(q,{joy:1,buzz:1,lean:0,head:0,ly:0});q.open=Math.max(q.open,.55)}else q.joy=t%6<2?1:0}],
+ 'e1-hello':[1750,(u,q)=>{const f=E(u*7)*E((1-u)*5);hop(q,Math.min(1,u*2),.2,.6,22,.7);q.al=[(-22+S(u*32)*24)*f,-108*f];q.lean+=5*f;q.head+=8*f;Object.assign(q,{smile:1,brow:.6,pup:1.1})}],
+ // Opens both hands to the class: and you?
+ 'e1-ask':[1900,(u,q)=>{const f=E(u*5)*E((1-u)*4);q.dsq+=.07*S(Math.min(1,u*5)*P);q.lean+=6*f;q.head+=9*f;Object.assign(q,{brow:.3+.7*f,pup:1.15,smile:.8});q.al=[-22*f,-46*f];q.ar=[26*f,-52*f]}],
+ 'e1-nod':[1000,(u,q)=>{const n=Math.abs(S(u*P*2));q.ly=.5*n;q.dsq+=.035*n;q.brow=.6}],
+ 'e1-delighted':[1700,(u,q)=>{const k=u*2%1;hop(q,k,.22,.7,u<.5?34:52);const c=Math.abs(S(u*P*8));q.al=[70-c*34,-64];q.ar=[-70+c*34,-64];Object.assign(q,{smile:1,joy:1,brow:.8,buzz:1,open:Math.max(q.open,.5)})}]}})());
+// The lunchbox jumps up into the hero's arms. From then on it is part of the puppet, behind the hands.
+function e1HugLunch(b){const m=e1Me(),svg=m&&m.querySelector('svg'),front=svg&&svg.querySelector('.r-front');if(!front)return;
+ const put=()=>{if(!b.isConnected)return;b.remove();const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('stroke','none');
+   g.innerHTML=missing['lunch-shut']?`<g transform="translate(-44 53) scale(.677)">${SPARE['lunch-shut'].replace(/<\/?svg[^>]*>/g,'')}</g>`:'<image href="art/lunch-shut.webp" x="-44" y="41.5" width="88" height="78.5"/>';front.before(g);RIG.mood(m,'e1-hugging');RIG.act(m,'e1-hug')};
+ if(e1Still.matches)return put();
+ const k=m.offsetWidth/250,dx=m.offsetLeft+m.offsetWidth/2-b.offsetLeft-b.offsetWidth/2,dy=m.offsetTop+270*k-b.offsetTop-b.offsetHeight,s=88*k/b.offsetWidth,N=12;RIG.act(m,'e1-ready');RIG.lookAt(b,700,m);
+ e1Go(b,[{transform:'none'},{transform:'scale(1.16,.76)',offset:.26,easing:'ease-out'},...Array.from({length:N},(_,i)=>{const u=(i+1)/N;return {transform:`translate(${(dx*u).toFixed(1)}px,${(dy*u-300*u*(1-u)).toFixed(1)}px) scale(${(1+(s-1)*u).toFixed(3)}) rotate(${(-360*u).toFixed(0)}deg)`,offset:.26+.74*u,easing:'linear'}})],640,{fill:'both',easing:'ease-in-out'});
+ later(()=>{put();tone(330,0,.12,'triangle',.2);tone(494,.09,.2,'triangle',.18);e1Burst(m.offsetLeft+m.offsetWidth/2,m.offsetTop+110,6,{shape:'heart',size:64,colours:['#ff6b8e','#ff9ecb'],from:-Math.PI*.95,to:-Math.PI*.05,speed:210,g:-40,ms:1900,wait:150})},640)}
+// The last food makes the box too full. It bulges, wobbles, and at last it snaps shut.
+function e1FullLunch(b){const m=e1Me();
+ later(()=>{RIG.mood(m,'e1-brace');RIG.lookAt(b,900,m);e1Go(b,[0,1,-1,1.3,-1.4,1.7,-1.8,2,0].map((a,i)=>({transform:i?`rotate(${a*3.2}deg) scale(${1.05+i*.013},${i%2?.9:1.09})`:'none'})),1650-E1_LAND-260,{easing:'linear'});[0,.13,.25,.36,.46].forEach((t,i)=>tone(190+i*45,t,.07,'triangle',.16))},E1_LAND+230);
+ later(()=>{shutLunch(b);click();tone(85,.02,.2,'sine',.4);e1Go(b,e1Squash(1.3,.66),650);e1Burst(b.offsetLeft+75,b.offsetTop+100,10,{speed:600,size:44,ms:850});RIG.mood(m,'e1-better');RIG.act(m,'e1-flinch');
+  later(()=>RIG.act(m,'e1-phew'),480);later(()=>e1HugLunch(b),1500)},1650)}
+// How the hero feels while the lunch is still missing: hungry and worried at first, happier with every food.
+const E1_HUNGER=['e1-hungry','e1-uneasy','e1-hopeful','e1-better','e1-glad','e1-eager'],e1Feel=(i,n)=>E1_HUNGER[Math.min(5,Math.round(i/Math.max(1,n-1)*5))];
+// sayFirst leaves the hero in a neutral mood when the answers open. This puts the feeling of the scene back.
+const e1KeepMood=k=>{RIG.mood(e1Me(),k);quiet(()=>RIG.mood(e1Me(),k),1600,7150,()=>{})};
+const e1Deal=(cards,at=0)=>cards.forEach((c,i)=>e1Go(c,[{transform:'translateY(46px) scale(.8)',opacity:0},{transform:'translateY(-8px) scale(1.03)',opacity:1,offset:.6},{transform:'none',opacity:1}],380,{delay:at+i*55}));
 const TAIL='<span class="tail"><svg viewBox="0 0 80 80" aria-hidden="true"><path d="M8 84Q12 34 40 34T58 16" stroke="#ff7a6b" stroke-width="17" fill="none" stroke-linecap="round"/><path d="M40 20L62-8L76 24Q58 14 40 20Z" fill="#ffd34d" stroke="#e08a00" stroke-width="3" stroke-linejoin="round"/></svg></span>';
 // Zip's eyes in the dark. They match the eyes in zip().
 const PEEP='<g class="wink" fill="#6cf0c8"><circle cx="-22" cy="-43" r="10"/><circle cx="22" cy="-43" r="10"/></g>';
@@ -469,10 +547,12 @@ function outfit(){clear();const line='Choose one thing to wear!';let pick='';con
  OFFERS[run.ep-1].forEach(k=>{const b=itemCard(k,g,false);b.onclick=()=>{pick=k;[...g.children].forEach(x=>x.classList.toggle('on',x===b));m.innerHTML=heroSvg(S.char,{...S.worn,[ITEMS[k].s]:k});react('hop');say(ITEMS[k].n);go.hidden=false}});
  go.onclick=()=>{S.picks[run.ep]=pick;if(!S.owned.includes(pick))S.owned.push(pick);S.worn[ITEMS[pick].s]=pick;save();cliff()};say(line)}
 
-function learn(){clear();const line='Tap a picture. Listen and say the word!';hero(()=>line,70,230,270);
+function learn(){clear();const line='Tap a picture. Listen and say the word!';hero(()=>line,70,230,270);let turn=0;
  el('div','bubble',line,'left:400px;top:112px;width:812px;padding:18px 34px');
- const g=el('div','grid'+(words.length>6?' many':''));words.forEach(o=>wordCard(o,g).onclick=()=>say(o.w,false));
- el('button','go','We are ready!','right:48px;bottom:26px;height:72px').onclick=()=>mystery(shuffle(words).slice(0,3),0);say(line)}
+ const g=el('div','grid'+(words.length>6?' many':''));words.forEach(o=>{const c=wordCard(o,g);c.onclick=()=>{say(o.w,false);const t=++turn,m=e1Me();
+  // The hero says it to the picture, then turns to the class and listens.
+  RIG.lookAt(c,900,m);RIG.mood(m,'happy',900);e1Go(c.firstChild,[{transform:'none'},{transform:'scale(1.16,.82)',offset:.2},{transform:'translateY(-16px) scale(.94,1.1)',offset:.5},{transform:'scale(1.06,.94)',offset:.8},{transform:'none'}],480);later(()=>{if(t===turn)RIG.mood(m,'listen',1900)},950)}});
+ e1Deal([...g.children]);el('button','go','We are ready!','right:48px;bottom:26px;height:72px').onclick=()=>mystery(shuffle(words).slice(0,3),0);say(line);RIG.act(e1Me(),'e1-hello');later(()=>{if(!turn)RIG.lookAt(g,1500,e1Me())},1800)}
 
 const NEXT='left:671px;top:552px;height:60px;width:270px;padding:0;font-size:28px';
 function rebar(label,n,total,pics){view.querySelector('.bar').remove();bar(label,n,total,pics)}
@@ -486,22 +566,31 @@ function mystery(order,i){clear();const o=order[i],pics=order.map(x=>x.p);let li
  hero(()=>line,70,230,270);const b=el('div','bubble',line,'left:400px;top:130px;width:812px');
  const c=el('div','card mystery'),p=document.createElement('span'),w=document.createElement('b');p.className='pic blur';p.textContent=o.p;p.setAttribute('aria-hidden','true');c.append(p,w);
  const r=el('button','go','Reveal',NEXT);
- r.onclick=()=>{p.classList.remove('blur');setWord(w,o.w);c.classList.add('right');ding();line=naming(o.w);b.textContent=line;later(()=>say(line),350);
-  rebar(`Mystery: ${i+1} of ${order.length}`,i+1,order.length,pics);
+ // A held breath, then the picture snaps into focus.
+ const show=()=>{p.classList.remove('blur');setWord(w,o.w);c.classList.add('right');ding();b.textContent=line;rebar(`Mystery: ${i+1} of ${order.length}`,i+1,order.length,pics);
+  const m=e1Me();RIG.mood(m,'happy');RIG.act(m,'e1-amazed');RIG.lookAt(c,1300,m);later(()=>RIG.act(m,i%2?'jump':'clap'),1650);
+  e1Go(p,[{transform:'scale(.5)'},{transform:'scale(1.34,1.26)',offset:.3},{transform:'scale(.93,1.05)',offset:.55},{transform:'scale(1.04,.98)',offset:.78},{transform:'none'}],620);e1Go(c,e1Squash(1.09,.93),560);e1Go(w,[{transform:'scale(0)'},{transform:'scale(1.2)',offset:.6},{transform:'none'}],420,{delay:90});e1Rays(806,386);e1Burst(806,386,16,{speed:900,g:500,size:64,ms:1100})};
+ r.onclick=()=>{line=naming(o.w);if(e1Still.matches)show();else{RIG.act(e1Me(),'e1-track');RIG.lookAt(c,500,e1Me());e1Go(c,[{transform:'none'},{transform:'scale(.9,.94)'}],240,{fill:'both',easing:'ease-in'}).onfinish=e=>e.target.cancel();tone(240,0,.2,'sine',.12);later(show,240)}later(()=>say(line),350);
   r.textContent='Next';r.onclick=()=>i+1<order.length?mystery(order,i+1):find(shuffle(words),0);auto(r)};
- bar(`Mystery: ${i} of ${order.length}`,i,order.length,pics);say(line);sayFirst([r])}
+ bar(`Mystery: ${i} of ${order.length}`,i,order.length,pics);say(line);sayFirst([r]);e1KeepMood('e1-peek');
+ e1Go(c,[{transform:'translateY(40px) scale(.6) rotate(-6deg)',opacity:0},{transform:'translateY(-4px) scale(1.02,1.05)',opacity:1,offset:.4,easing:'ease-out'},{transform:'scale(1.06,.93)',offset:.6},{transform:'scale(.97,1.03)',offset:.8},{transform:'none'}],560)}
 
 // Episode 1: find the picture.
+// A place on the 1280 by 720 stage, as a place on the page.
+const e1Spot=(x,y)=>{const r=$('stage').getBoundingClientRect(),k=r.width/1280;return [r.left+x*k,r.top+y*k]};
 function find(order,i){clear();const o=order[i],pics=order.map(x=>x.p),ask=`Can you find the ${o.w}?`;let line=ask,done=false;
  hero(()=>line,70,230,270);const b=el('div','bubble',ask,'left:400px;top:130px;width:812px');
  const g=el('div','pick');let box=lunch(pics.slice(0,i),70);
+ // Eyes on the food all the way, a small cheer when it lands. The good feeling grows with every round.
+ const fed=k=>{const m=e1Me(),lastOne=i+1===order.length;RIG.mood(m,e1Feel(i+1,order.length));RIG.act(m,'e1-track');RIG.lookAt(k,300,m);later(()=>RIG.look(...e1Spot(380,300),320,m),280);later(()=>RIG.lookAt(box,900,m),560);
+  if(lastOne)e1FullLunch(box);else later(()=>{RIG.mood(m,'happy',1500);RIG.act(m,['yes','yes','clap','jump'][Math.min(3,Math.floor(i/order.length*4))])},E1_LAND+40)};
  shuffle([o,...shuffle(words.filter(x=>x!==o)).slice(0,2)]).forEach(c=>{const k=wordCard(c,g);k.onclick=()=>{if(done)return;
   if(c!==o){k.classList.remove('wrong');void k.offsetWidth;k.classList.add('wrong');line=`That is the ${c.w}. ${ask}`;b.textContent=line;react('oops');say(line);return}
-  done=true;k.classList.add('right');box.remove();box=lunch(pics.slice(0,i+1),70,k);if(i+1===order.length)later(()=>{shutLunch(box);click()},1650);ding();line=`Here is the ${o.w}!`;b.textContent='Say it together: '+line;later(()=>say(line),350);
+  done=true;k.classList.add('right');box.remove();box=lunch(pics.slice(0,i+1),70,k);ding();fed(k);line=`Here is the ${o.w}!`;b.textContent='Say it together: '+line;later(()=>say(line),350);
   rebar(`Found: ${i+1} of ${order.length}`,i+1,order.length,pics);
   const n=el('button','go',i+1<order.length?'Next':'We did it!',NEXT);
   n.onclick=()=>i+1<order.length?find(order,i+1):yourTurn();if(i+1<order.length)auto(n);n.focus({preventScroll:true})}});
- bar(`Found: ${i} of ${order.length}`,i,order.length,pics);say(ask);sayFirst([...g.children])}
+ bar(`Found: ${i} of ${order.length}`,i,order.length,pics);say(ask);sayFirst([...g.children]);e1KeepMood(e1Feel(i,order.length));e1Deal([...g.children])}
 
 // ---- Shared by Episodes 2 to 6
 let pool=[];
@@ -622,19 +711,36 @@ function yourTurn(){clear();mood_('quiet');const[who,line,frame,cue='']=TURN[run
  if(who==='hero')hero(()=>line,90,200,300);else{const p=prop(who==='zip'?zip(5):DRAGON,95,210,280,who==='zip'?348:294,'Hear the question again');p.classList.add('mascot','asker');p.onclick=talk}
  const b=el('div','bubble ask',null,'left:440px;top:124px;width:760px');line.match(/^(.*[.!?]) (.*)$/).slice(1).forEach((x,i,a)=>{const d=document.createElement('div');d.textContent=x;if(i===a.length-1)d.className='q';b.append(d)});
  const f=el('div','frame');f.innerHTML=SPEAK+'<span></span>';f.lastChild.innerHTML=frame.replace('____',`<i class="pic">${cue}</i>`);
- const pal=el('button','go','Tell your friend!','left:440px;top:552px;width:330px;height:64px;padding:0;font-size:28px;background:#ffd34d');pal.hidden=true;pal.onclick=()=>{f.classList.add('pair');say('Tell your friend!',false);go.hidden=false};
- const go=el('button','go','Next','left:930px;top:552px;width:270px;height:64px;padding:0;font-size:28px');go.hidden=true;go.onclick=reward;
+ const pal=el('button','go','Tell your friend!','left:440px;top:552px;width:330px;height:64px;padding:0;font-size:28px;background:#ffd34d');pal.hidden=true;pal.onclick=()=>{f.classList.add('pair');say('Tell your friend!',false);next.hidden=false;
+  // So happy that everyone is talking! Then it looks from one pair to the next.
+  RIG.mood(m,'happy');RIG.act(m,'e1-delighted');e1Burst(240,430,12,{from:-Math.PI,to:0,speed:680,size:54,ms:1100});const n=++near;later(()=>{if(n===near)RIG.act(m,'lookround')},2300)};
+ const next=el('button','go','Next','left:930px;top:552px;width:270px;height:64px;padding:0;font-size:28px');next.hidden=true;next.onclick=reward;
  el('div','bar turnbar').innerHTML='<span>Your turn!</span>';
- talk();quiet(()=>{f.classList.add('on');say('Your turn!',false);pal.hidden=false},700,9000,()=>{})}
+ const m=e1Me();let near=0;m.classList.add('ep1-near');RIG.focus=true;RIG.mood(m,'happy');RIG.act(m,'e1-hello');later(()=>RIG.act(m,'e1-ask'),1900);
+ // Its turn to be quiet: it comes closer, a hand behind its ear, and nods now and then.
+ const hear=()=>{const n=++near;m.classList.add('on');RIG.mood(m,'e1-hearing');(function nod(){later(()=>{if(n!==near)return;RIG.act(m,'e1-nod');nod()},3200)})()};
+ talk();quiet(()=>{f.classList.add('on');say('Your turn!',false);pal.hidden=false;hear()},700,9000,()=>{})}
 // Each episode owns one rocket part. Replays and practice runs never add one.
 function reward(){clear();inGame=false;mood_();const won=!run.practice&&!S.done.includes(run.ep);if(won){S.done.push(run.ep);S.parts=S.done.length}
  // Move the story on now, in case the lesson ends before anyone presses Finish.
  if(!run.practice){S.episode=nextEp(run.ep);save()}const n=S.parts;
  const line=run.practice?'Well done! That was a practice run.':won?`Thank you! You found ${NAMES[n-1]} for our rocket!`:'Well done! Our rocket has this part.';
- el('div',null,null,'position:absolute;left:800px;top:120px;width:330px;height:470px;'+(run.ep===6?'':'background:radial-gradient(closest-side,rgba(23,18,51,.88) 45%,transparent)')).innerHTML=rocket(n,won?n-1:-1);
- hero(()=>line,60,230,270);if(run.ep===1)shutLunch(stand(60,el('div','lunch')));el('div','bubble',line,'left:390px;top:190px;width:400px');
+ el('div',null,null,'position:absolute;left:800px;top:120px;width:330px;height:470px;'+(run.ep===6?'':'background:radial-gradient(closest-side,rgba(23,18,51,.88) 45%,transparent)'));const ship=view.lastChild;ship.classList.add('ep1-rocket');ship.innerHTML=rocket(n,won?n-1:-1);
+ hero(()=>line,60,230,270);let box;if(run.ep===1)shutLunch(box=stand(60,el('div','lunch')));el('div','bubble',line,'left:390px;top:190px;width:400px');
  const gift=!run.practice&&!S.picks[run.ep];el('button','go',gift?'Choose an outfit!':run.ep===6?'Launch!':'What happens next?','left:390px;top:490px;height:76px;padding:0 34px;font-size:30px').onclick=gift?outfit:cliff;
- bar(`Our rocket: ${n} of 6 parts found`,n,6);if(n<6)mood_('quiet');fanfare();cheer(true);later(()=>say(line),800)}
+ bar(`Our rocket: ${n} of 6 parts found`,n,6);if(n<6)mood_('quiet');
+ const m=e1Me(),party=()=>{fanfare();cheer(true);RIG.mood(m,'proud');RIG.mood(m,'joy',2600);e1Burst(965,330,12,{speed:640,size:40,ms:1300});e1Burst(205,400,10,{from:-Math.PI,to:0,speed:640,size:34,ms:1200,wait:120});[300,1000,1700].forEach(t=>e1Go(box,E1_HOP,520,{delay:t}));later(()=>{RIG.lookAt(ship,1700,m);RIG.mood(m,'love',1700)},2700);later(()=>RIG.act(m,'jump'),4600)};
+ if(!won||e1Still.matches){ship.querySelector('.pop')?.classList.remove('pop');party();later(()=>say(line),800);return}
+ // The new part comes flying in and hits the rocket with its whole weight. First the look, then the crash, then the party.
+ const part=ship.querySelector('.pop'),[x,y,r,z]=E1_ARRIVE[n-1],T=560,HIT=220+T;part.setAttribute('class','ep1-part');
+ e1Go(part,[{transform:`translate(${x}px,${y}px) rotate(${r}deg) scale(${z})`,opacity:0},{opacity:1,offset:.12},{transform:'none',opacity:1}],T,{delay:220,easing:'cubic-bezier(.45,.05,.9,.55)'});
+ RIG.mood(m,'e1-eager');RIG.look(...e1Spot(965+x*1.4,Math.max(20,330+y*1.4)),420,m);[0,1,2,3].forEach(i=>tone(900-i*150,.22+i*.13,.12,'sine',.07));later(()=>RIG.lookAt(ship,900,m),440);
+ later(()=>{tone(62,0,.35,'sine',.5);tone(120,0,.12,'square',.14);e1Go(ship.firstChild,e1Squash(1.12,.86),720);e1Go(part,[{transform:'none'},{transform:'scale(1.16,.84)',offset:.2},{transform:'scale(.94,1.08)',offset:.5},{transform:'none'}],480);e1Go(box,E1_HOP,480);
+  e1Burst(965,560,8,{shape:'puff',colours:['#fff3e2','#ffe2b8'],from:-Math.PI*1.02,to:Math.PI*.02,speed:380,g:30,size:70,ms:800});RIG.act(m,'e1-amazed')},HIT);
+ later(party,HIT+850);later(()=>say(line),HIT+900)}
+const E1_HOP=[{transform:'none'},{transform:'scale(1.12,.84)',offset:.14},{transform:'translateY(-26px) scale(.95,1.07)',offset:.45,easing:'ease-in'},{transform:'scale(1.13,.84)',offset:.76},{transform:'none'}];
+// Where each part comes from, in rocket units: x, y, turn, size. The window comes from the front, the wings from the sides, the fire from below.
+const E1_ARRIVE=[[0,-330,-24,1.1],[0,-300,40,1.1],[0,-30,-60,5],[-50,-320,-140,1.3],[70,-320,140,1.3],[0,200,0,1.4]];
 
 const SOUND=[knock,()=>[0,.3,.45].forEach(t=>tone(900,t,.06,'square',.12)),()=>[0,.3,.6,.9].forEach(t=>tone(160,t,.1,'triangle',.4)),()=>[500,350,200].forEach((f,i)=>tone(f,i*.18,.3,'triangle')),()=>[0,.12,.24,.7,.82,.94].forEach(t=>tone(t%.24?1050:850,t,.1,'sine',.2)),()=>{for(let i=0;i<14;i++)later(()=>tone(60+i*6,0,.4,'sawtooth',.16),i*300)}];
 const NUT='<svg viewBox="-32 -32 64 64" width="62" height="62" aria-hidden="true"><path d="M-28 0L-14-25H14L28 0L14 25H-14Z" fill="#d8dfec" stroke="#241d4f" stroke-width="5" stroke-linejoin="round"/><circle r="11" fill="#46398c" stroke="#241d4f" stroke-width="5"/></svg>';
