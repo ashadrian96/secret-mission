@@ -193,6 +193,25 @@ small{font-weight:400;font-size:16px}input[type=checkbox]{width:26px;height:26px
 .table img.paint{clip-path:polygon(690px 437px,733px 437px,733px 428px,753px 428px,754px 437px,766px 438px,766px 418px,774px 406px,776px 401px,787px 401px,790px 408px,797px 418px,797px 440px,807px 440px,806px 430px,822px 434px,840px 436px,855px 440px,866px 440px,868px 430px,855px 424px,856px 416px,868px 414px,872px 407px,900px 403px,925px 405px,936px 390px,947px 391px,946px 398px,937px 412px,948px 417px,949px 425px,938px 430px,937px 438px,966px 438px,966px 430px,985px 427px,1000px 427px,1010px 416px,1018px 418px,1012px 430px,1011px 438px,1026px 438px,1026px 418px,1032px 408px,1036px 401px,1046px 401px,1050px 408px,1056px 418px,1056px 438px,1063px 438px,1063px 425px,1080px 425px,1081px 437px,1110px 438px,1125px 442px,1178px 488px,1184px 550px,1156px 552px,1156px 606px,1128px 606px,1128px 552px,1114px 552px,1114px 568px,1092px 568px,1092px 548px,714px 548px,714px 568px,692px 568px,692px 548px,676px 548px,676px 604px,650px 604px,650px 552px,618px 548px,630px 490px)}
 .homecoming .theend{top:96px;animation:none}.mitt{animation:mitt .7s ease-in-out 1s 9 alternate;transform-origin:-88px 22px}@keyframes mitt{from{transform:rotate(-9deg)}to{transform:rotate(13deg)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.box{transition:left .95s ease-in-out!important}}
+/* ==== Acting: Episodes 4 and 5 (boxes, torch) ==== */
+.box{z-index:1;transform-origin:50% 100%}
+.cue{z-index:6}
+.box.shut{top:306px;height:194px;border-top:20px solid #2a1a44}.lid{display:none;position:absolute;left:-8px;right:-8px;top:-27px;height:38px;border-radius:17px 17px 9px 9px;background:var(--d);box-shadow:0 0 0 5px #2a1a44,inset 0 7px 0 rgba(255,255,255,.22);pointer-events:none}
+.box.shut .lid,.lid.off{display:block}.box.shut .lid{visibility:visible}
+.box b{position:relative;z-index:1}.rays4{position:absolute;left:50%;top:50%;width:226px;height:226px;margin:-113px;border-radius:50%;background:repeating-conic-gradient(rgba(255,211,77,.95) 0 15deg,rgba(255,211,77,0) 15deg 30deg)}
+.e4d,.e45bit{position:absolute;left:0;top:0;pointer-events:none!important}
+.e4d{width:150px;height:158px;margin:-158px 0 0 -75px;transform-origin:50% 100%;opacity:0;will-change:transform}.e4d svg{display:block;width:100%;height:100%;overflow:visible}
+.e45bit{border-radius:50%}.e45bit.dust{width:44px;height:44px;margin:-22px;background:radial-gradient(closest-side,rgba(255,240,218,.95),rgba(255,236,208,.6) 60%,transparent)}
+.e45bit.conf{width:18px;height:18px;margin:-9px;border-radius:4px;z-index:3}
+/* The torch shines over the edge of the dark room, but never over a found word */
+.room .got{z-index:2}
+.dark{inset:auto;left:0;top:0;width:1760px;height:660px;margin:-330px 0 0 -880px;will-change:transform}.dark i{position:absolute;inset:0}
+.dark.t0 i{animation:e5hand .19s linear infinite alternate}.dark.t1 i{animation:e5hand .34s ease-in-out infinite alternate}
+@keyframes e5hand{from{transform:translate(-1.500px,.8px)}to{transform:translate(1.500px,-.8px)}}
+.e5cover{position:absolute;inset:0;background:#0b0820;opacity:0;pointer-events:none}.e5cover.on{background:#fff3cf}
+.peep svg{transition:transform .22s ease-out,opacity .16s .06s}.peep.shy svg{transform:translateY(34px) scaleY(.5);opacity:0}
+.e5zip,.e5sofa{position:absolute;pointer-events:none}.e5zip{width:120px;height:150px;transform-origin:50% 100%}.e5zip svg{display:block;width:100%;height:100%;overflow:visible}
+.e5sofa{inset:0;transform-origin:50% 100%}.e5sofa img{position:absolute;left:-380px;top:-236px;width:1280px;height:720px;max-width:none;clip-path:polygon(860px 450px,863px 435px,870px 425px,880px 419px,910px 417px,945px 420px,962px 425px,995px 421px,1030px 425px,1055px 431px,1070px 440px,1076px 450px,1076px 470px,1074px 482px,1083px 492px,1085px 505px,1075px 520px,1074px 545px,797px 545px,796px 505px,788px 490px,790px 475px,800px 468px,845px 461px,844px 452px)}
 </style></head><body>
 <div id="stage">
  <div id="bg"><svg width="1280" height="720" viewBox="0 0 1280 720" aria-hidden="true">
@@ -548,40 +567,161 @@ function hatch(i=0){const last=i===4,set=deal([2,3,3,4,4][i]),o=set[0],ask=last?
 
 // Episode 4: the numbers stay on the floor while the boxes move. In the last round the dragon hides in a box too.
 const COLOURS=[['red','#ee4b40','#a92a22'],['blue','#3f97f0','#1f5fa8'],['yellow','#ffd34d','#c98a12']];
-// The dragon peeks over a moving box and pushes it. Never in the last round, where it is an answer.
-function shove(first,x,to){view.querySelectorAll('.push').forEach(p=>p.remove());const p=el('div','push',null,`left:${x+57}px`),d=document.createElement('div');d.innerHTML=DRAGON;p.append(d);view.insertBefore(p,first);void p.offsetWidth;p.style.transform=`translateX(${to-x}px)`}
-function boxes(i=0){const paint=shuffle(COLOURS);const last=i===3,X=[396,688,980],set=deal(last?2:3);if(last)set.unshift({w:'dragon',svg:DRAGON});const o=set[0],ask=`Where is the ${o.w}?`;let ready=false,done=false;
- scene(last?'Look! The dragon is hiding too!':'Look and remember!');
+// ---- Acting for Episodes 4 and 5. Everything in A45 is decoration: with calmer motion switched on, the games play the same without it.
+const A45={
+ calm:()=>matchMedia('(prefers-reduced-motion:reduce)').matches,
+ me:()=>view.querySelector('.mascot'),
+ // Plays f(ms) for a time. f gives the look at every moment, so weight and wobble are exact. The browser moves it, even when the page is busy.
+ run(e,ms,f,o){if(!e||!e.animate||A45.calm())return;if(e._run)e._run.cancel();const n=Math.max(6,Math.round(ms/34));e._run=e.animate(Array.from({length:n+1},(_,i)=>f(i/n*ms)),{duration:ms,...o});return e._run},
+ go:u=>u<0?0:u>1?1:u*u*(3-2*u),
+ // A swing that dies away: 1 at the start, then it rocks around 0
+ ring:(t,k=11,w=22)=>t<0?0:Math.exp(-k*t/1000)*Math.cos(w*t/1000),
+ shake:(t,k=9,w=24)=>t<0?0:Math.exp(-k*t/1000)*Math.sin(w*t/1000),
+ bit(cls,x,y,dx,dy,ms,spin,colour,fall=0){if(A45.calm())return;const p=document.createElement('div');p.className='e45bit '+cls;if(colour)p.style.background=colour;view.append(p);
+  const a=A45.run(p,ms,t=>{const u=t/ms,o=1-(1-u)*(1-u);return {transform:`translate(${x+dx*o}px,${y+dy*o+fall*u*u}px) rotate(${spin*u}deg) scale(${cls==='dust'?.35+o*1.1:1})`,opacity:u<.55?1:(1-u)/.45}},{fill:'both'});if(a)a.onfinish=()=>p.remove();else p.remove()},
+ dust(x,y,dir,n){for(let i=0;i<n;i++)A45.bit('dust',x,y,dir*(18+i*24)+(Math.random()*16-8),-8-Math.random()*26,480+i*70,0)},
+ // Eyes follow something that moves
+ follow(e,ms){for(let t=0;t<ms;t+=110)later(()=>RIG.lookAt(e,420,'.mascot'),t)},
+ giggle(){[1180,1480,1250,1560].forEach((f,i)=>tone(f,i*.085,.07,'sine',.05))},
+ at:(x,y,r=0,sx=1,sy=1)=>`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${r.toFixed(2)}deg) scale(${sx.toFixed(3)},${sy.toFixed(3)})`};
+Object.assign(RIG.moods,{
+ e4watch:{smile:.15,brow:.55,pup:1.12,lean:3,al:[44,-40],ar:[-44,-40]},
+ e5dark:{}, // filled in by A45.brave
+ e5dazed:{lid:1,brow:-.8,smile:-.35,sq:.05,head:-7,al:[30,-20],ar:[-52,-104]}});
+{const push=d=>[1500,(u,q)=>{Object.assign(q,{brow:-.7,smile:-.45,lid:.35,lx:d*.7,ly:.15,shake:u<.75?.8:0,buzz:1,lag:0});q.al=d>0?[96,-52]:[-26,-44];q.ar=d>0?[26,-44]:[-96,-52];q.lean+=d*5;q.dsq+=.05*Math.sin(u*40)}];
+ Object.assign(RIG.moves,{e4pushR:push(1),e4pushL:push(-1),
+ e4tada:[1500,(u,q)=>{const f=u<.12?0:1;q.al=[-34*f,-112*f];q.ar=[34*f,-112*f];q.dsq+=u<.12?.2:-.1*Math.exp(-5*u)*Math.cos(u*22);Object.assign(q,{smile:1,open:.75*f,brow:.8,buzz:1,joy:u>.35&&u<.6?1:0})}],
+ // Breathe in, hold it, and let all the fear out
+ e5phew:[1500,(u,q)=>{const i=Math.min(1,u/.28),o=u<.4?0:Math.exp(-3.5*(u-.4));q.dsq+=u<.4?-.11*Math.sin(i*Math.PI/2):.12*o;Object.assign(q,{shake:0,brow:.35,smile:u<.4?.2:.85,open:u<.4?0:.45*o,joy:u>.42&&u<.8?1:0,head:u<.4?-4:7});q.al=[62,-44];q.ar=[-14,-44]}],
+ e5brave:[1100,(u,q)=>{if(u<.18)q.dsq+=.16;else if(u<.6){const v=(u-.18)/.42;q.dy-=30*4*v*(1-v)}else q.dsq+=.2*Math.exp(-12*(u-.6))*Math.cos(34*(u-.6));q.ar=[14,-104];q.al=[34,-30];Object.assign(q,{smile:1,brow:.5,open:.4,shake:0,joy:u>.3&&u<.7?1:0})}],
+ e5peer:[1700,(u,q)=>{const f=Math.sin(u*Math.PI);q.dsq+=.09*f;q.lx=u<.45?-.9:.9;q.head+=u<.45?-7:8;q.lid=0;q.pup=.62;q.al=[60,-52]}]})}
+// The dragon behind the boxes. It is the same for every box, so it never gives an answer away. In the last round it is an answer, so it isn't here.
+// Slides p from 0 to 1 with no jerk. The slide itself takes as long as it always did.
+const SLIDE4=930;
+function dragon4(){let d=view.querySelector('.e4d');if(!d){d=document.createElement('div');d.className='e4d';d.setAttribute('aria-hidden','true');d.innerHTML=DRAGON;view.append(d)}return d}
+// Horns, then eyes, over the top of a box. It looks around, giggles, and drops when the hero turns.
+function peek4(b,x,ms,glad){const d=dragon4(),tall=G.b.offsetHeight>104,up=226+158-(b.classList.contains('shut')?0:5),down=up+66,cx=x+125,side=x>900?-1:1;
+ // A bubble with two lines hangs lower, so then the dragon leans out beside the box
+ d.style.zIndex=tall?3:0;if(tall)b.style.zIndex=4;RIG.mood(d,glad?'joy':'happy',ms);RIG.act(d,glad?'clap':'giggle');
+ A45.run(d,ms,t=>{const inn=A45.go(t/170),out=A45.go((t-ms+130)/130),k=inn-out,bob=t>230&&t<ms-190?Math.abs(Math.sin((t-230)/(glad?95:58)))*-5:0,r=A45.shake(t-120,5,13)*9+(t>ms*.42?-5:5)*k,over=-8*A45.shake(t-150,9,20)-(t>ms-190&&t<ms-130?5:0);
+  return tall?{transform:A45.at(cx+side*(20+118*k),498+bob,side*13*k+r*.4),opacity:1}:{transform:A45.at(cx+(t>ms*.42?-7:7)*k,Math.max(up-3,down-66*k+over+bob+3),r),opacity:1}});
+ later(A45.giggle,200)}
+// Box a is pushed in front, from xa to xb. Box b hops out of the way behind it. pre = how long the push strains before a gives in.
+function swap4(a,b,c,xa,xb,pre,last,help){const dir=xb>xa?1:-1,D=xb-xa,end=pre+SLIDE4,all=end+230,go=A45.go,calm=A45.calm();
+ [[a,xb],[b,xa]].forEach(([k,x])=>{if(!calm)k.style.transition='none';k.style.left=x+'px'});if(calm)return;
+ a.style.zIndex=4;c.style.zIndex=2;b.style.zIndex=1;
+ const ax=t=>D*(go((t-pre)/SLIDE4)-1)+(t<pre?dir*Math.sin(t/11)*1.6*go(t/pre):t<end?dir*9*go((t-pre)/SLIDE4):dir*9*A45.ring(t-end));
+ A45.run(a,all,t=>{const u=(t-pre)/SLIDE4,m=u>0&&u<1?Math.sin(u*Math.PI):0;return {transform:A45.at(ax(t),0,dir*(t<pre?1.7*go(t/pre*1.4):t<end?1.7-u*.7:1*A45.ring(t-end)+3.2*A45.shake(t-end)),1+.045*m,1+.045*m)}});
+ A45.run(b,all,t=>{const u=(t-pre)/SLIDE4,p=go(u),m=u>0&&u<1?Math.sin(u*Math.PI):0,h=u>0&&u<1?Math.abs(Math.sin(u*Math.PI*3)):0,q=.05*(u>0&&u<1?1-h:A45.ring(t-end,12,26)*(u>=1))*(u<=0?0:1);return {transform:A45.at(D*(1-p),-(Math.abs(D)>300?46:26)*m-11*h,-dir*2.6*Math.sin(Math.max(0,Math.min(1,u))*Math.PI*3),(1-.08*m)*(1+q),(1-.08*m)*(1-q))}});
+ // Lids jump when a box stops
+ [a,b].forEach((k,n)=>later(()=>A45.run(k.querySelector('.lid'),420,t=>({transform:A45.at(0,-Math.abs(A45.shake(t,6,24))*13,A45.shake(t,6,24)*(n?-5:7)*dir)})),end-30+n*50));
+ const back=xa+(dir>0?8:242),front=xb+(dir>0?240:10);later(()=>A45.dust(back,494,-dir,3),pre-20);later(()=>A45.dust(back+D*.45,496,-dir,2),pre+SLIDE4*.45);later(()=>{A45.dust(front,495,dir,2);tone(105,0,.12,'sine',.16)},end-10);
+ later(()=>A45.follow(a,SLIDE4),pre-60);RIG.lookAt(a,pre+200,'.mascot');
+ if(!help)return;
+ // The dragon slips out from behind the box, puts its shoulder to it, runs, trips when the box stops, and hides again
+ const d=dragon4(),stay=last?end+470:end+215,mid=xa+125;d.style.zIndex=3;RIG.act(d,dir>0?'e4pushR':'e4pushL');
+ A45.run(d,stay,t=>{const out=go(t/Math.min(170,pre)),hide=go((t-stay+120)/120),slip=t<pre?Math.abs(Math.sin(t/38))*7*go(t/120):0,u=(t-pre)/SLIDE4,run=u>0&&u<1,off=-60+(116+slip)*out-116*hide,trip=t>end?A45.shake(t-end,7,15):0,step=run?Math.abs(Math.sin(t/52)):0,laugh=last&&t>end+190&&t<stay-120?Math.abs(Math.sin((t-end)/46)):0;
+  return {transform:A45.at(mid+D+(t<end?ax(t):dir*16*go((t-end)/90))-dir*(125+off),500-step*7-laugh*8,dir*((t<end?17+(run?Math.sin(t/52)*3:slip*.5):17*(1-go((t-end)/170))+20*trip)*out)*(1-hide),1+.05*(1-step)*out-laugh*.03,1-.07*(run?1-step:slip/9)+laugh*.04),opacity:1}});
+ if(last)later(()=>{RIG.act(d,'giggle');RIG.mood(d,'happy',500);A45.giggle()},end+190)}
+// The lid flies off when a box opens
+function lid4(b,big){const l=b.querySelector('.lid'),s=Math.random()<.5?-1:1;if(A45.calm())return;l.classList.add('off');const ms=big?900:620,a=A45.run(l,ms,t=>{const u=t/ms;return {transform:A45.at(s*(big?120:46)*u,-(big?250:150)*(1-(1-u)*(1-u)),s*(big?200:34)*u),opacity:u<.45?1:Math.max(0,1-(u-.45)*3)}});if(a)a.onfinish=()=>l.classList.remove('off')}
+// The last box bursts open: ta-da!
+function tada4(b){const p=b.querySelector('span'),x=X4[b.dataset.at]+125,m=A45.me();lid4(b,true);
+ A45.run(p,950,t=>{const s=1.45*(1-Math.exp(-t/95)*Math.cos(t/72)),k=.16*A45.ring(t-40,6,19);return {transform:A45.at(0,46*Math.exp(-t/110)-12,A45.shake(t,4,12)*9,Math.max(.1,s*(1-k)),Math.max(.1,Math.min(1.62,s*(1+k*.6))))}},{fill:'forwards'});
+ const C=['#ffd34d','#ff6b5e','#6cc7ff','#5fd39b'];if(!A45.calm())for(let i=0;i<22;i++){const a=-Math.PI*(.04+.92*i/21),r=120+(i*47%90);A45.bit('conf',x,330,Math.cos(a)*r*1.25,Math.sin(a)*r,950+i*22,i%2?420:-380,C[i%4],95)}
+ // Sunbeams behind the dragon, and the other boxes get a fright too
+ if(!A45.calm()){const r=document.createElement('i');r.className='rays4';b.prepend(r);const a=A45.run(r,2600,t=>({transform:`rotate(${t/30}deg) scale(${Math.min(1,t/160)})`,opacity:t<1700?1:(2600-t)/900}),{fill:'both'});if(a)a.onfinish=()=>r.remove();
+  view.querySelectorAll('.box').forEach(k=>{if(k===b)return;const s=X4[k.dataset.at]+125<x?-1:1,w=Math.abs(X4[k.dataset.at]+125-x)/6;later(()=>{A45.run(k,620,t=>{const h=t<260?Math.sin(t/260*Math.PI):0,q=.07*A45.ring(t-260,11,24);return {transform:A45.at(0,-26*h,s*4*h,1+q,1-q)}});const l=k.querySelector('.lid');if(k.classList.contains('shut'))A45.run(l,620,t=>({transform:A45.at(0,-Math.abs(A45.shake(t,5,17))*26,A45.shake(t,5,17)*9*s)}))},w)})}
+ [523,784,1047,1319].forEach((f,i)=>tone(f,i*.07,.3,'triangle',.14));
+ RIG.mood(p,'proud',5000);RIG.act(p,'e4tada');RIG.act(m,'startle');RIG.lookAt(b,2600,'.mascot');RIG.mood(m,'wow',850);
+ later(()=>{RIG.act(p,'giggle');RIG.mood(m,'love',500)},1100);
+ later(()=>{RIG.mood(m,'happy',3000);RIG.act(m,'cheer');RIG.act(p,'dance');if(!p.querySelector('.rig'))A45.run(p,1900,t=>{const h=Math.abs(Math.sin(t/1900*Math.PI*4));return {transform:A45.at(0,-12,Math.sin(t/1900*Math.PI*4)*8*(1-t/1900),1.45*(1.05-.07*h),1.45*(.95+.08*h))}},{fill:'forwards'})},1500)}
+const X4=[396,688,980];
+function boxes(i=0){const paint=shuffle(COLOURS);const last=i===3,X=X4,set=deal(last?2:3);if(last)set.unshift({w:'dragon',svg:DRAGON});const o=set[0],ask=`Where is the ${o.w}?`;let ready=false,done=false;
+ scene(last?'Look! The dragon is hiding too!':'Look and remember!');G.b.style.zIndex=5;RIG.focus=true;
  X.forEach((x,n)=>el('div','num','Box '+(n+1),`left:${x}px`));
  const all=shuffle(set).map((c,n)=>{const[colour,c1,c2]=paint[n],b=el('button','card box',null,`left:${X[n]}px;--c:${c1};--d:${c2}`),p=document.createElement('span'),w=document.createElement('b');if(c.svg)p.innerHTML=c.svg;else{p.className='pic';p.textContent=c.p}setWord(w,c.w);b.append(p,w);b.dataset.at=n;b.dataset.colour=colour;b.setAttribute('aria-label',c.w);
+  const top=document.createElement('i');top.className='lid';b.append(top);
   b.onclick=()=>{const shut=b.classList.contains('shut');if(!ready||done){if(!shut)say(c.w,false);return}if(!shut)return;
-   b.classList.remove('shut');b.setAttribute('aria-label',c.w);
-   if(c!==o){b.classList.add('wrong');hint(`That is the ${c.w}. ${ask}`);return}
-   done=true;b.classList.add('right');win(`The ${o.w} is in the ${colour} box!`);rebar(`Boxes: ${i+1} of 4`,i+1,4);next(last?'We did it!':'Next',()=>last?yourTurn():boxes(i+1))};return b});
+   const open=()=>{b.classList.remove('shut');b.setAttribute('aria-label',c.w)};
+   if(c!==o){open();lid4(b);b.classList.add('wrong');hint(`That is the ${c.w}. ${ask}`);RIG.lookAt(b,700,'.mascot');if(!last)later(()=>{if(!done)peek4(b,X[b.dataset.at],1150)},300);return}
+   done=true;const yes=()=>{open();b.classList.add('right');win(`The ${o.w} is in the ${colour} box!`);rebar(`Boxes: ${i+1} of 4`,i+1,4);next(last?'We did it!':'Next',()=>last?yourTurn():boxes(i+1))};
+   if(!last){yes();lid4(b);RIG.lookAt(b,1500,'.mascot');later(()=>peek4(b,X[b.dataset.at],2300,true),350);return}
+   if(A45.calm()){yes();return}
+   // Something is moving in there. Hold your breath, then: ta-da!
+   RIG.mood('.mascot','e4watch',500);RIG.lookAt(b,500,'.mascot');[0,.13,.26].forEach(t=>tone(150+t*300,t,.09,'triangle',.25));
+   A45.run(b,470,t=>{const k=t/470,h=Math.abs(Math.sin(t/470*Math.PI*3));return {transform:A45.at(0,-h*9*k,Math.sin(t/470*Math.PI*6)*3.5*(.5+k),1+.06*k*(1-h),1-.1*k*(1-h))}});
+   A45.run(b.querySelector('.lid'),470,t=>({transform:A45.at(0,-Math.abs(Math.sin(t/470*Math.PI*3))*(8+t/28),Math.sin(t/470*Math.PI*3)*7)}));
+   later(()=>{yes();tada4(b)},450)};return b});
  const label=b=>b.setAttribute('aria-label',`Closed ${b.dataset.colour} box, number ${+b.dataset.at+1}`);
- const s=next('Close the boxes',()=>{s.remove();all.forEach(b=>{b.classList.add('shut');label(b)});tell('Watch the boxes!');
-  const swaps=i+1;let prev=-1;
-  for(let n=0;n<swaps;n++)later(()=>{let stay;do stay=Math.floor(Math.random()*3);while(stay===prev);prev=stay;const[a,b]=all.filter(k=>+k.dataset.at!==stay);if(!last)shove(all[0],...shuffle([X[a.dataset.at],X[b.dataset.at]]));[a.dataset.at,b.dataset.at]=[b.dataset.at,a.dataset.at];[a,b].forEach(k=>{k.style.left=X[k.dataset.at]+'px';label(k)});tone(300,0,.15,'triangle')},1300+n*1250);
-  later(()=>{ready=true;tell(ask+' Say the colour!',ask+' Say the colour!');sayFirst(all)},1500+swaps*1250)});
+ // While the class remembers, the hero looks at each picture too
+ all.forEach((b,n)=>later(()=>RIG.lookAt(b,800,'.mascot'),1500+n*850));if(last){const p=all.find(b=>b.querySelector('svg')).querySelector('span');later(()=>{RIG.act(p,'wave');A45.run(p,900,t=>({transform:A45.at(0,0,Math.sin(t/900*Math.PI*4)*8*(1-t/900))}))},700)}
+ const s=next('Close the boxes',()=>{s.remove();all.forEach((b,n)=>{b.classList.add('shut');label(b);
+   A45.run(b.querySelector('.lid'),430,t=>({transform:t<130?A45.at(0,-46*(1-(t/130)**2),-9*(1-t/130)):A45.at(0,-Math.abs(A45.shake(t-130,10,24))*7,A45.shake(t-130,10,24)*3)}));A45.run(b,480,t=>{const k=.09*A45.ring(t-120,10,21);return {transform:A45.at(0,0,0,1+k,1-k)}})});tone(190,.12,.09,'triangle',.2);tell('Watch the boxes!');RIG.mood('.mascot','e4watch');
+  const swaps=i+1;let prev=-1;const plan=[],spot=all.map(b=>+b.dataset.at);
+  // The swaps are chosen now, so the dragon can hide behind the box it will push first
+  for(let n=0;n<swaps;n++){let stay;do stay=Math.floor(Math.random()*3);while(stay===prev);prev=stay;let[p,q]=[0,1,2].filter(k=>k!==stay);if(stay===2&&Math.random()<.5)[p,q]=[q,p];const A=spot.indexOf(p),B=spot.indexOf(q);plan.push([all[A],all[B],all[spot.indexOf(stay)],p,q]);spot[A]=q;spot[B]=p}
+  if(!last&&!A45.calm()){later(()=>peek4(plan[0][0],X[plan[0][3]],700),190);later(()=>RIG.lookAt(plan[0][0],700,'.mascot'),620)}
+  else if(last)all.forEach((b,k)=>later(()=>A45.run(b.querySelector('.lid'),360,t=>({transform:A45.at(0,-Math.abs(A45.shake(t,6,22))*12,A45.shake(t,6,22)*6)})),600+k*110));
+  plan.forEach(([a,b,c,p,q],n)=>{const pre=A45.calm()?0:n?150:390;later(()=>{a.dataset.at=q;b.dataset.at=p;swap4(a,b,c,X[p],X[q],pre,n===swaps-1,!last);[a,b].forEach(label)},1300+n*1250-pre);later(()=>tone(300,0,.15,'triangle'),1300+n*1250)});
+  later(()=>{ready=true;RIG.mood('.mascot','rest');all.forEach(b=>b.style.zIndex='');tell(ask+' Say the colour!',ask+' Say the colour!');sayFirst(all)},1500+swaps*1250)});
  bar(`Boxes: ${i} of 4`,i,4)}
 
 // Episode 5: move the torch to look around. The light gets smaller. In the last round the class finds the light switch.
 const ROOM='<svg width="852" height="306" viewBox="0 0 852 374" preserveAspectRatio="none" aria-hidden="true"><rect width="852" height="374" fill="#8f7ce0"/><rect y="290" width="852" height="84" fill="#5b479f"/><rect x="60" y="34" width="150" height="120" rx="12" fill="#bfe3ff" stroke="#fff" stroke-width="10"/><path d="M135 34V154M60 94H210" stroke="#fff" stroke-width="8"/><rect x="330" y="150" width="190" height="14" rx="6" fill="#ffd34d"/><rect x="600" y="210" width="220" height="110" rx="18" fill="#ff9f8f"/><rect x="600" y="180" width="26" height="150" rx="10" fill="#c98238"/><ellipse cx="380" cy="336" rx="130" ry="22" fill="#5fd39b"/></svg>';
 const SWITCH='<svg width="70" height="96" viewBox="0 0 70 96"><rect x="3" y="3" width="64" height="90" rx="12" fill="#fff" stroke="#241d4f" stroke-width="5"/><rect x="22" y="22" width="26" height="52" rx="8" fill="#ffd34d"/></svg>';
-function torch(i=0){const last=i===2,set=deal([2,3,3][i]),R=[170,130,105][i],spots=[...shuffle([[110,80],[530,82],[740,80],[110,226],[320,228],[740,226]]).slice(0,set.length),[320,78],[530,224]],n=set.length+(last?1:0);
+// The torch in the hero's right hand. It points at the light. A big fright throws it in the air.
+const TORCH5=c=>`<g class="e5torch" pointer-events="none"><path class="e5beam" d="M56-13L104-30V30L56 13Z" fill="url(#e5g)" stroke="none"/><g stroke="${INK}" stroke-width="4" stroke-linejoin="round"><rect x="-20" y="-9" width="56" height="18" rx="6" fill="#ffd34d"/><path d="M32-10L52-18V18L32 10Z" fill="#ff6b5e"/><ellipse cx="53" rx="6" ry="17" fill="#fffbe0"/><circle r="12.500" fill="${c}"/></g><defs><linearGradient id="e5g"><stop stop-color="#fff2b0" stop-opacity=".75"/><stop offset="1" stop-color="#fff2b0" stop-opacity="0"/></linearGradient></defs></g>`;
+{const draw=RIG.kinds.hero.draw;RIG.kinds.hero.draw=(n,p,g)=>{draw(n,p,g);if(g._hold)g._hold(p)}}
+function hold5(m){const g=m.querySelector('.rig'),front=g&&g.querySelector('.r-front');if(!front)return {aim(){},toss(){}};front.insertAdjacentHTML('beforebegin',TORCH5(CHARS[S.char]?CHARS[S.char].c:CHARS.alien.c));
+ const t=g.querySelector('.e5torch'),beam=t.querySelector('.e5beam');let want=0,a=0,off=0,hx=0,hy=0;
+ g._hold=p=>{a+=(want-a)*.22;if(!off){hx=98+p.ar[0];hy=82+p.ar[1];t.setAttribute('transform',`translate(${hx.toFixed(1)} ${hy.toFixed(1)}) rotate(${a.toFixed(1)})`);return}
+  const u=(performance.now()-off)/850;if(u>=1){t.remove();g._hold=null;return}t.setAttribute('transform',`translate(${(hx+16*u).toFixed(1)} ${(hy-250*u+330*u*u).toFixed(1)}) rotate(${(a-540*u).toFixed(1)})`);t.setAttribute('opacity',u<.75?1:((1-u)*4).toFixed(2))};
+ return {aim(x,y){want=Math.max(-70,Math.min(70,Math.atan2(236+y-380,380+x-330)*180/Math.PI))},toss(){beam.remove();if(A45.calm()){t.remove();g._hold=null}else off=performance.now()}}}
+// f = fear, 1 to 0. Knees together and shaking, or standing tall. The engine reads the feeling again at every step.
+A45.brave=f=>{const mix=(a,b)=>b+(a-b)*f;Object.assign(RIG.moods.e5dark,{smile:mix(-.7,.8),open:mix(.16,0),brow:mix(-1,.35),pup:mix(.66,1.06),shake:mix(.85,-.25)<0?0:mix(.85,-.25),sq:mix(.085,-.035),head:mix(-5,3),lean:mix(-3,2.5),al:[mix(50,18),mix(-44,-24)],ar:[mix(-24,-14),mix(-38,-62)]})};
+// The lights come on. Dazzled, then a fright, then: it is only Zip! Then everyone jumps for joy.
+function lights5(room,z,sofa,torch,x,y){const m=A45.me(),calm=A45.calm(),rig=!!z.querySelector('.rig');torch.toss();
+ if(calm){RIG.mood(m,'happy');RIG.mood(z,'happy');return}
+ const see=ms=>RIG.lookAt(z,ms,'.mascot'),flash=room.querySelector('.e5cover');flash.classList.add('on');room.append(flash);flash.style.zIndex=1;A45.run(flash,480,t=>({opacity:t<70?.95*t/70:.95*(1-A45.go((t-70)/410))}));
+ RIG.act(m,'land');RIG.mood(m,'e5dazed',330);z.style.opacity=0;
+ // Zip waits behind the sofa, pops up over the back, and drops onto the seat. The sofa bounces.
+ later(()=>{z.style.opacity=1;RIG.mood(z,'joy',900);tone(260,0,.28,'triangle',.22);tone(520,.1,.3,'triangle',.18);tone(1040,.2,.2,'sine',.1);
+  A45.run(z,1150,t=>{const up=t<330,v=t/330,w=(t-330)/250,h=up?66-156*Math.sin(v*Math.PI/2):w<1?-90*(1-w*w):0,k=t>580?.24*A45.ring(t-580,8,21):0;return {transform:A45.at(0,h,up?-7*v:w<1?-7+12*w:5*A45.ring(t-580,7,14),(up?.86+.14*v:1)+k,(up?1.16-.12*v:1.05*(w<1)+(w>=1))-k)}});
+  RIG.act(m,'startle');RIG.mood(m,'scared',820)},300);
+ later(()=>{z.style.zIndex=1},620);later(()=>see(1500),380);
+ later(()=>{RIG.act(z,'land');tone(130,0,.14,'sine',.2);A45.run(sofa,700,t=>({transform:`scale(${1+.012*A45.ring(t,7,24)},${1-.06*A45.ring(t,7,24)})`}))},880);
+ // Oh! It is you!
+ later(()=>{RIG.act(z,'wave');RIG.mood(m,'love',950);see(1200);if(!rig)A45.run(z,850,t=>({transform:A45.at(0,0,Math.sin(t/850*Math.PI*4)*8*(1-t/850))}))},1500);
+ // Together
+ later(()=>{RIG.mood(m,'happy',5000);RIG.act(m,'cheer');RIG.mood(z,'happy',5000);RIG.act(z,'cheer');[659,784,988].forEach((f,i)=>tone(f,i*.1,.25,'triangle',.1));
+  if(!rig)A45.run(z,2000,t=>{const n=Math.min(2,Math.floor(t/2000*3)),u=t/2000*3-n,H=n===2?74:38,v=(u-.2)/.48;return {transform:u<.2?A45.at(0,0,0,1+u*.8,1-u*.8):u<.68?A45.at(0,-H*4*v*(1-v),Math.sin(v*Math.PI)*(n%2?7:-7),.93,1.08):A45.at(0,0,0,1+.16*A45.ring((u-.68)*667,9,22),1-.16*A45.ring((u-.68)*667,9,22))}});
+  for(let k=0;k<3;k++)later(()=>A45.run(sofa,420,t=>({transform:`scaleY(${1-.035*A45.ring(t,8,24)})`})),450+k*667)},2350)}
+// In the last round nothing hides above the sofa, so the class sees Zip jump.
+function torch(i=0){const last=i===2,set=deal([2,3,3][i]),R=[170,130,105][i],spots=[...shuffle([[110,80],...(last?[]:[[530,82]]),[740,80],[110,226],[320,228],[740,226]]).slice(0,set.length),[320,78],[530,224]],n=set.length+(last?1:0);
  let left=[...set],hunt=false,lit=false;
  scene('It is dark! What can you find?');
- const room=el('div','room');room.innerHTML=ROOM+'<img src="art/ep5.webp" alt="" onerror="this.remove()">';mood_('night');const dark=document.createElement('div');dark.className='dark';room.append(dark);
- const aim=(x,y)=>{dark.style.background=`radial-gradient(circle ${R}px at ${x}px ${y}px,transparent 0,transparent 72%,#0b0820 100%)`};
+ const room=el('div','room');room.innerHTML=ROOM+'<img src="art/ep5.webp" alt="" onerror="this.remove()">';mood_('night');const dark=document.createElement('div');dark.className='dark t'+i;dark.innerHTML=`<i style="background:radial-gradient(circle ${R}px at 50% 50%,transparent 0,transparent 72%,#0b0820 100%)"></i>`;room.append(dark);
+ const m=A45.me(),fear=[1,.62,.3][i],hand=hold5(m);m.style.zIndex=1;A45.brave(fear);RIG.mood(m,'e5dark');let seen=0,late=0;
+ // The hero looks where the light goes, at most every 90 ms
+ const gaze=(x,y)=>{seen=performance.now();const r=room.getBoundingClientRect(),s=r.width/852;RIG.look(r.left+x*s,r.top+y*s,5000,m)};
+ const [ex,ey]=spots[set.length+1],eyes=document.createElement('div');
+ const aim=(x,y)=>{dark.style.transform=`translate(${x}px,${y}px)`;hand.aim(x,y);eyes.classList.toggle('shy',Math.hypot(x-ex,y-ey+29)<R*.72+34);if(performance.now()-seen>90)gaze(x,y);else{clearTimeout(late);timers.push(late=setTimeout(()=>gaze(x,y),100))}};
  const at=e=>{const r=room.getBoundingClientRect(),s=r.width/852;return[(e.clientX-r.left)/s,(e.clientY-r.top)/s]};
- room.onpointermove=room.onpointerdown=e=>aim(...at(e));aim(426,153);
- const put=(label,[x,y],fn)=>{const b=document.createElement('button');b.type='button';b.className='pic';b.style.left=x+'px';b.style.top=y+'px';b.setAttribute('aria-label',label);b.onfocus=()=>aim(x,y);b.onclick=e=>{e.stopPropagation();aim(x,y);fn(b)};room.insertBefore(b,dark);return b};
- // Zip's eyes wait where Zip will be when the lights come on. No picture is ever there.
- const [ex,ey]=spots[set.length+1],eyes=document.createElement('div');eyes.className='peep';eyes.style.cssText=`left:${ex-60}px;top:${ey-75}px;width:120px;height:150px`;eyes.innerHTML='<svg viewBox="-90 -112 180 224" width="120" height="150" aria-hidden="true">'+PEEP+'</svg>';room.append(eyes);
+ room.onpointermove=room.onpointerdown=e=>{if(!lit)aim(...at(e))};
+ const put=(label,[x,y],fn)=>{const b=document.createElement('button');b.type='button';b.className='pic';b.style.left=x+'px';b.style.top=y+'px';b.setAttribute('aria-label',label);b.onfocus=()=>{if(!lit)aim(x,y)};b.onclick=e=>{e.stopPropagation();if(!lit)aim(x,y);fn(b)};room.insertBefore(b,dark);return b};
+ // Zip's eyes wait where Zip will be when the lights come on. They duck when the light comes near. No picture is ever there.
+ eyes.className='peep';eyes.style.cssText=`left:${ex-60}px;top:${ey-75}px;width:120px;height:150px`;eyes.innerHTML='<svg viewBox="-90 -112 180 224" width="120" height="150" aria-hidden="true">'+PEEP+'</svg>';room.append(eyes);aim(426,153);
+ // Click! The torch flickers on
+ const cover=document.createElement('div');cover.className='e5cover';room.append(cover);A45.run(cover,560,t=>({opacity:t<170?1:t<230?.15:t<330?.95:t<380?.1:t<440?.6:.6*(1-(t-440)/120)}));if(!A45.calm()){tone(1300,.17,.04,'square',.07);RIG.act(m,i?'yes':'e5peer')}
  const found=k=>rebar(`Found: ${k} of ${n}`,k,n);
- const lights=()=>{if(lit)return;lit=true;room.classList.add('lit');const[x,y]=spots[set.length+1],z=document.createElement('div');z.style.cssText=`position:absolute;left:${x-60}px;top:${y-75}px;width:120px;height:150px`;z.innerHTML=zip(5);room.append(z);mood_();win('The lights are on! Hello, Zip!');found(n);next('We did it!',yourTurn)};
+ const lights=()=>{if(lit)return;lit=true;room.classList.add('lit');const[x,y]=spots[set.length+1],z=document.createElement('div'),sofa=document.createElement('div');z.className='e5zip';z.style.cssText=`left:${x-60}px;top:${y-75}px`;z.innerHTML=zip(5);sofa.className='e5sofa';sofa.innerHTML='<img src="art/ep5.webp" alt="" onerror="this.remove()">';room.append(z);if(!A45.calm())room.append(sofa);
+  mood_();win('The lights are on! Hello, Zip!');lights5(room,z,sofa,hand,x,y);found(n);next('We did it!',yourTurn)};
  set.forEach((c,k)=>{const b=put('Hidden picture',spots[k],()=>{if(!left.includes(c)){say(c.w,false);return}
    left=left.filter(x=>x!==c);const t=document.createElement('b');setWord(t,c.w);b.append(t);b.classList.add('got');b.setAttribute('aria-label',c.w);win(`It is the ${c.w}!`);found(set.length-left.length);
+    // A little braver each time
+    A45.brave(Math.max(0,fear-.32*(1-left.length/set.length)));RIG.act(m,i===0?'e5phew':i===1&&left.length?'yes':'e5brave');RIG.mood(m,'happy',2200);
+    A45.run(b,520,t=>({transform:`translate(-50%,-50%) scale(${(1-.4*A45.ring(t,9,18)).toFixed(3)})`}));
     if(left.length)return;
     if(!last){next('Next',()=>torch(i+1));return}
     hunt=true;put('Light switch',spots[set.length],lights).innerHTML=SWITCH;later(()=>{if(!lit)tell('One more! Where is the light switch?')},2600)});
