@@ -369,7 +369,7 @@ function zip(n){const p=(i,f)=>`<g ${i<n?'':'opacity=".22"'}${i===n-1?' class="p
  return '<svg viewBox="-90 -112 180 224" aria-hidden="true">'+p(2,'left')+p(3,'right')+p(4,'feet')+p(0,'ant')+art('zip-body',-91.7,-112,183.4,224)
  +(n>1?`<g class="zeyes${n===2?' pop':''}" fill="#6cf0c8"><ellipse cx="-19" cy="-39" rx="8.5" ry="10"/><ellipse cx="19" cy="-39" rx="8.5" ry="10"/></g>`+(n>4?'<path d="M-9-22Q0-15 9-22" stroke="#6cf0c8" stroke-width="3.500" fill="none" stroke-linecap="round"/>':'')
   :'<path d="M-26-47L-12-31M-12-47L-26-31M12-47L26-31M26-47L12-31" stroke="#ff9d9d" stroke-width="4.500" stroke-linecap="round"/>')+'</svg>'}
-const DRAGON=`<svg viewBox="-80 -84 160 168" aria-hidden="true">${art('dragon',-84,-84,168,168)}</svg>`;
+const DRAGON=`<svg viewBox="-80 -84 160 168" aria-hidden="true">${dragonInner()}</svg>`;
 const CRACKS=['M0-120L-14-92L8-74L-6-52','M-70-10L-44-22L-30 0L-8-12','M70-4L46 8L34-14L12 2','M-30 60L-12 38L6 56L24 34'];
 function egg(n){if(n>4)return '<svg viewBox="-100 -130 200 260" aria-hidden="true"><g class="pop"><g transform="translate(0 -30) scale(1.08)">'+DRAGON.replace(/<\/?svg[^>]*>/g,'')+'</g></g>'+art('egg-low',-90,-126,180,253)+'</svg>';
  return '<svg viewBox="-100 -130 200 260" aria-hidden="true">'+art('egg',-90,-126,180,253)+(n===4?'<ellipse cy="-26" rx="40" ry="24" fill="#241d4f"/><circle cx="-15" cy="-26" r="10" fill="#fff"/><circle cx="15" cy="-26" r="10" fill="#fff"/><circle cx="-13" cy="-25" r="5" fill="#241d4f"/><circle cx="17" cy="-25" r="5" fill="#241d4f"/>':'')+CRACKS.slice(0,n).map(d=>`<path d="${d}" stroke="#4a2f45" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>`).join('')+'</svg>'}
