@@ -20,10 +20,12 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:5px soli
 .view{position:absolute;inset:0;pointer-events:none}.view>*{pointer-events:auto}
 .mascot{position:absolute;background:none;padding:0}
 .mascot svg{display:block;width:100%;height:100%;overflow:visible}
-.talk .mascot svg{animation:bob .45s ease-in-out infinite alternate}
+.talk:not(.other) .mascot svg,.talk.other .prop svg{animation:bob .45s ease-in-out infinite alternate}
 @keyframes bob{to{transform:translateY(-10px)}}
 .bubble{position:absolute;background:#fff;color:#241d4f;border-radius:30px;padding:24px 34px;font-size:34px;line-height:1.28;font-weight:600}
-.bubble:before{content:"";position:absolute;left:-44px;top:56%;border:22px solid transparent;border-right-color:#fff}
+.bubble:before{content:"";position:absolute;left:-44px;top:50%;margin-top:-22px;border:22px solid transparent;border-right-color:#fff}
+/* .other = Zip or the egg is speaking, so the tail leans right, down to them */
+.other .bubble:before{left:560px;top:calc(100% - 2px);margin:0;border:0;width:78px;height:36px;background:#fff;clip-path:polygon(0 0,58% 0,100% 100%)}
 .go{position:absolute;height:80px;padding:0 48px;border-radius:40px;background:#ff6b5e;color:#241d4f;font-size:32px;font-weight:800;box-shadow:inset 0 -6px 0 rgba(36,29,79,.2);transition:filter .15s}
 .go:hover{filter:brightness(1.08)}.go:active{transform:translateY(3px);box-shadow:none}
 .go svg{width:34px;height:34px;margin-right:14px;vertical-align:-6px;fill:#241d4f}
@@ -40,7 +42,13 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:5px soli
 .grid .card{width:199px;height:172px}.grid.many .card{width:194px}.grid .pic{font-size:72px}
 .pick{position:absolute;left:380px;top:268px;width:852px;display:flex;gap:26px;justify-content:center}
 .pick .card{width:262px;height:270px}.pick .pic{font-size:124px}
-.card.right{background:#c9f5dc;outline:8px solid #5fd39b}.card.wrong{opacity:.4;animation:shake .3s}
+.card.right{background:#c9f5dc;outline:8px solid #5fd39b}.card.wrong{background:#d9d3ea;animation:shake .3s}.card.wrong .pic,.card.wrong svg{opacity:.6}
+.card.right b{transform:scale(clamp(1,calc(11.2/var(--all,20)),1.12));transition:transform .3s}
+.your{box-shadow:0 0 0 15px rgba(95,211,155,.4);animation:your .8s ease-in-out infinite alternate}
+@keyframes your{to{transform:scale(1.045)}}
+.nod{animation:nod .3s}
+@keyframes nod{50%{transform:translateY(5px)}}
+.cue{position:absolute;left:1178px;top:141px;width:70px;height:70px;border-radius:50%;background:#ffd34d;border:5px solid #241d4f;pointer-events:none!important}.cue svg{display:block;width:60px;height:60px}
 @keyframes shake{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
 .bar{position:absolute;left:48px;right:48px;bottom:26px;height:72px;border-radius:20px;background:#241d4f;display:flex;align-items:center;justify-content:space-between;padding:0 28px;font-size:28px;font-weight:700}
 .slots{display:flex;gap:14px;align-items:center}
@@ -56,13 +64,14 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:5px soli
 .mystery .pic{font-size:170px;transition:filter .5s}.mystery .blur{filter:blur(8px)}
 .mystery b{font-size:44px;margin-top:0;min-height:58px}
 .tag{position:absolute;left:275px;top:576px;transform:translateX(-50%);padding:2px 22px 4px;border-radius:20px;background:#241d4f;white-space:nowrap;font-size:26px;font-weight:800;color:#ffd34d}
-.hop{animation:hop .9s}.spin{animation:spin .9s}.wiggle{animation:wiggle .9s}.grow{animation:grow .9s}.oops{animation:oops .6s}
+.lift{animation:lift .7s}.hop{animation:hop .9s}.spin{animation:spin .9s}.wiggle{animation:wiggle .9s}.grow{animation:grow .9s}.oops{animation:oops .6s}
+@keyframes lift{45%{transform:translateY(-16px)}}
 @keyframes hop{25%,75%{transform:translateY(-46px)}50%{transform:none}}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes wiggle{20%,60%{transform:rotate(-14deg)}40%,80%{transform:rotate(14deg)}}
 @keyframes grow{40%{transform:scale(1.18,.86)}70%{transform:scale(.9,1.14)}}
 @keyframes oops{40%{transform:rotate(-9deg)}}
-.yay{position:absolute;left:70px;top:134px;width:270px;text-align:center;font-size:46px;font-weight:800;color:#ffd34d;pointer-events:none!important;animation:pop .4s both}
+.yay{position:absolute;left:70px;top:134px;width:270px;text-align:center;font-size:46px;font-weight:800;color:#ffd34d;pointer-events:none!important;animation:pop .4s both}.yay.small{font-size:30px;top:150px}
 .chars{position:absolute;left:48px;top:176px;width:1184px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
 .chars .card{height:350px;background:#bfe3ff}.chars svg{width:220px;height:264px;overflow:visible}
 .card.on{outline:9px solid #ffd34d}
@@ -72,17 +81,20 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:5px soli
 .items .card{height:250px;background:#bfe3ff}.items.small .card{height:166px}
 .items svg{width:200px;height:140px}.items.small svg{width:150px;height:88px}.items b{font-size:28px}.items.small b{font-size:24px;margin-top:4px}
 .prop{position:absolute;background:none;padding:0}.prop svg{display:block;width:100%;height:100%;overflow:visible}
-.row{position:absolute;left:400px;top:250px;width:540px;height:280px;display:flex;gap:16px}
+.row{position:absolute;left:400px;top:236px;width:556px;height:306px;display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
 .row .card,.pack .card{flex:1 1 0;min-width:0;padding:6px}.card b{max-width:100%;overflow-wrap:anywhere;text-align:center}
-.row .pic{font-size:120px}.row.n3 .pic{font-size:100px}.row.n4 .pic{font-size:84px}.row.n4 b{font-size:26px}
+.row .pic{font-size:120px}.row b{font-size:clamp(24px,calc(410px/var(--all,8)),36px)}.row.n3 .card,.row.n4 .card{flex:0 0 272px;height:147px}.row.n3 .pic,.row.n4 .pic{font-size:74px}.row.n3 b,.row.n4 b{margin-top:0;line-height:1.2}
+.row.n3 .pic,.row.n4 .pic{transition:transform .3s}.hidewords.n3 .pic,.hidewords.n4 .pic{transform:translateY(22px) scale(1.3)}
+.grid b,.pack b{font-size:clamp(20px,calc(305px/var(--len,8)),32px)}.pick b,.box b{font-size:clamp(20px,calc(370px/var(--len,8)),32px)}
 .box{position:absolute;top:278px;width:250px;height:222px;transition:left .95s ease-in-out}
 .box .pic{font-size:104px}.box svg{width:130px;height:130px}
 .box{border:9px solid var(--c)}.box.shut{background:var(--c);border:0;border-top:34px solid var(--d)}.box.shut *{visibility:hidden}.box.shut{box-shadow:0 0 0 5px #2a1a44,inset 0 -18px 0 rgba(42,26,68,.18),inset 0 6px 0 rgba(255,255,255,.28)}.box.shut:hover{transform:none}
 .hidewords b{visibility:hidden}
-.num{position:absolute;top:503px;width:250px;text-align:center;font-size:34px;font-weight:800;color:#ffd34d}
+.num{position:absolute;top:503px;width:250px;text-align:center;font-size:34px;font-weight:800;color:#fff}
 .room{position:absolute;left:380px;top:236px;width:852px;height:306px;border-radius:24px;overflow:hidden;background:#7f6bd8;touch-action:none;cursor:none}
 .room>svg{position:absolute;inset:0}.room button{position:absolute;width:150px;height:150px;margin:-75px 0 0 -75px;background:none;padding:0;font-size:92px;cursor:none;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.room button b{font-size:28px;background:#fff;color:#241d4f;border-radius:12px;padding:0 12px;font-family:"Segoe UI",Arial,sans-serif}
+.room .got{z-index:1;width:auto;min-width:130px;max-width:212px;height:136px;margin:0;padding:0 8px;transform:translate(-50%,-50%);background:#fff;border-radius:20px;font-size:74px;box-shadow:0 0 0 3px #241d4f}.room .got b{font-size:clamp(22px,calc(76px - 4px*var(--all,8)),36px);line-height:1.15;white-space:nowrap}
+.room button b{background:#fff;color:#241d4f;border-radius:12px;font-family:"Segoe UI",Arial,sans-serif}
 .dark{position:absolute;inset:0;pointer-events:none}.room.lit,.room.lit button{cursor:default}.room.lit .dark{display:none}
 .pack{position:absolute;left:380px;top:240px;width:852px;height:296px;display:grid;gap:16px}
 .pack .card{position:relative}.order{position:absolute;left:10px;top:8px;display:flex;gap:6px}.order i{font-style:normal;width:58px;height:58px;border-radius:50%;background:#ff6b5e;color:#241d4f;border:4px solid #241d4f;font-size:36px;font-weight:800;line-height:48px;text-align:center;animation:pop .4s both}.pack .card.picked{background:#c9f5dc}
@@ -228,24 +240,33 @@ const plain=t=>t.toLowerCase().replace(/[^a-z0-9' ]/g,'').trim(), who=p=>p===.55
 function clips(t,pitch){if(!window.VOX)return null;const l=(t.match(/[^.!?]+/g)||[]).map(plain).filter(Boolean).map(x=>{const w=[who(pitch),'d'].find(w=>VOX.c[w+'|'+x]);return w&&[...VOX.c[w+'|'+x],w]});return l.length&&l.every(Boolean)?l:null}
 const canHear=(t,pitch)=>!!(voice||clips(t,pitch));
 const sounds=[];function sound(i){return sounds[i]=sounds[i]||new OfflineAudioContext(1,1,44100).decodeAudioData(Uint8Array.from(atob(VOX.a[i]),c=>c.charCodeAt(0)).buffer)}
-let turn=0,playing=[];
-function hush(){turn++;playing.forEach(n=>{n.onended=null;try{n.stop()}catch(e){}});playing=[];view.classList.remove('talk');if(window.speechSynthesis)speechSynthesis.cancel()}
-function say(t,pitch){hush();const l=clips(t,pitch);if(!l)return speak(t,pitch);const me=turn;
+let turn=0,playing=[],talking=false; // talking = from say() until the voice has ended
+function hush(){turn++;talking=false;playing.forEach(n=>{n.onended=null;try{n.stop()}catch(e){}});playing=[];view.classList.remove('talk');if(window.speechSynthesis)speechSynthesis.cancel()}
+function say(t,pitch){hush();talking=true;view.classList.toggle('other',pitch===.55||pitch===2);const l=clips(t,pitch);if(!l)return speak(t,pitch);const me=turn;
  Promise.all(l.map(c=>sound(c[0]))).then(bufs=>{if(me!==turn)return;ac=ac||new AudioContext();ac.resume();
   const v=pitch===false?1:pitch||(CHARS[S.char]||CHARS.alien).v;let at=ac.currentTime+.04;
   l.forEach(([,from,to,w],i)=>{const rate={z:.92,d:1.12}[w]||(v<1?1-(1-v)*.5:1+(v-1)*.18),n=ac.createBufferSource(),g=ac.createGain(),len=(to-from)/rate;n.buffer=bufs[i];n.playbackRate.value=rate;
    g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(1,at+.01);g.gain.setValueAtTime(1,at+len-.02);g.gain.linearRampToValueAtTime(0,at+len);n.connect(g).connect(ac.destination);n.start(at,from,to-from);playing.push(n);at+=len+.22});
-  view.classList.add('talk');playing[playing.length-1].onended=()=>view.classList.remove('talk')}).catch(()=>{if(me===turn)speak(t,pitch)})}
-function speak(t,pitch){if(!window.speechSynthesis)return;const u=new SpeechSynthesisUtterance(t);
+  view.classList.add('talk');playing[playing.length-1].onended=()=>{talking=false;view.classList.remove('talk')}}).catch(()=>{if(me===turn)speak(t,pitch)})}
+// With no voice at all, wait about as long as a teacher needs to read the line aloud.
+function speak(t,pitch){const me=turn,end=()=>{if(me===turn)talking=false};let on=false;if(!voice)later(()=>on||end(),800+t.length*60);if(!window.speechSynthesis)return;const u=new SpeechSynthesisUtterance(t);
  if(voice)u.voice=voice;u.lang=voice?voice.lang:'en-GB';u.rate=.82;u.pitch=pitch===false?1:pitch||(CHARS[S.char]||CHARS.alien).v;
- u.onstart=()=>view.classList.add('talk');u.onend=u.onerror=()=>{if(!speechSynthesis.speaking)view.classList.remove('talk')};speechSynthesis.speak(u)}
+ u.onstart=()=>{on=true;view.classList.add('talk')};u.onend=u.onerror=()=>{if(on||voice)end();if(!speechSynthesis.speaking)view.classList.remove('talk')};speechSynthesis.speak(u)}
+// Runs f when the voice has been silent for ms. cap is the longest wait, in case the end is never reported. tick gets the silence so far.
+function quiet(f,ms,cap,tick){const from=Date.now();let t=from;(function look(){const now=Date.now();if(talking)t=now;if(now-t>=ms||now-from>=cap)return f();tick(now-t);later(look,100)})()}
+// Say it first: answers wait until the question has been heard and the class has had time to say it. Listening again always works.
+const EAR='<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M17 27C15 7 46 5 46 25C46 38 34 37 34 47C33 56 20 55 20 45" fill="#fff" stroke="#241d4f" stroke-width="5" stroke-linecap="round"/><path d="M25 27C25 16 38 17 37 26C36 32 28 30 29 37" fill="none" stroke="#241d4f" stroke-width="4" stroke-linecap="round"/></svg>',
+ SPEAK='<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M20 10H40Q51 10 51 21V29Q51 40 40 40H30L17 51L19 40Q9 39 9 29V21Q9 10 20 10Z" fill="#fff" stroke="#241d4f" stroke-width="4.500" stroke-linejoin="round"/><path d="M20 21H40Q38 33 30 33Q22 33 20 21Z" fill="#ff6b5e" stroke="#241d4f" stroke-width="3" stroke-linejoin="round"/></svg>';
+let held=[];
+function sayFirst(answers){held=answers;const c=el('div','cue');let now='';quiet(()=>{held=[];c.remove()},1500,7000,s=>{const k=s?SPEAK:EAR;if(k!==now)c.innerHTML=now=k})}
+view.addEventListener('click',e=>{const b=held.find(x=>x.contains(e.target));if(!b)return;e.stopPropagation();b.classList.remove('nod');void b.offsetWidth;b.classList.add('nod')},true);
 let ac;
 function tone(f,at,len,type='sine',vol=.2){try{ac=ac||new AudioContext();ac.resume();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;
  o.type=type;o.frequency.value=f;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len)}catch(e){}}
 const ding=()=>{tone(660,0,.25);tone(880,.12,.35);cheer();flare()}, fanfare=()=>[523,659,784,1047].forEach((f,i)=>tone(f,i*.14,.45,'triangle')), knock=()=>[0,.25,.5].forEach(t=>tone(95,t,.13,'square',.35));
 
 function el(tag,cls,text,style){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;if(style)e.style.cssText=style;if(tag==='button')e.type='button';view.append(e);return e}
-function clear(at=''){timers.forEach(clearTimeout);timers=[];hush();view.replaceChildren();['home','eps'].forEach(k=>{$(k).hidden=!S.char;$(k).classList.toggle('now',k===at)})}
+function clear(at=''){timers.forEach(clearTimeout);timers=[];held=[];hush();view.classList.remove('other');view.replaceChildren();['home','eps'].forEach(k=>{$(k).hidden=!S.char;$(k).classList.toggle('now',k===at)})}
 // All four characters share one body shape, so every outfit item fits every character.
 const EYES='<circle cx="-30" cy="-26" r="25" fill="#fff"/><circle cx="30" cy="-26" r="25" fill="#fff"/><circle cx="-25" cy="-23" r="13" fill="#241d4f"/><circle cx="35" cy="-23" r="13" fill="#241d4f"/><circle cx="-21" cy="-28" r="4" fill="#fff"/><circle cx="39" cy="-28" r="4" fill="#fff"/>';
 const SMILE='<path d="M-20 10Q0 32 20 10Z" fill="#241d4f"/>';
@@ -290,8 +311,9 @@ function heroArt(id=S.char||'alien',worn=S.worn){const c=CHARS[id],on=s=>ITEMS[w
 const heroSvg=(id,worn)=>`<svg viewBox="-125 -150 250 300" aria-hidden="true">${heroArt(id,worn)}</svg>`;
 function hero(line,x,y,w){el('div','under',null,`left:${x+w*.17}px;top:${y+w*1.1}px;width:${w*.66}px;height:${w*.13}px`);const b=el('button','mascot',null,`left:${x}px;top:${y}px;width:${w}px;height:${w*1.2}px`);b.innerHTML=heroSvg();b.setAttribute('aria-label','Hear it again');b.onclick=()=>say(line());return b}
 let mood=0;
-function react(cls){const m=view.querySelector('.mascot');if(!m)return;m.classList.remove('hop','spin','wiggle','grow','oops');void m.offsetWidth;m.classList.add(cls)}
-function cheer(){const k=mood++%4;react(['hop','spin','wiggle','grow'][k]);view.querySelectorAll('.yay').forEach(x=>x.remove());const y=el('div','yay',['Yes!','Wow!','Great!','Super!'][k]);setTimeout(()=>y.remove(),1500)}
+function react(cls){const m=view.querySelector('.mascot');if(!m)return;m.classList.remove('lift','hop','spin','wiggle','grow','oops');void m.offsetWidth;m.classList.add(cls)}
+// Small and gentle while a word is shown, so the word gets the attention. Big at the end of an episode.
+function cheer(big){const k=mood++%4;react(big?['hop','spin','wiggle','grow'][k]:'lift');view.querySelectorAll('.yay').forEach(x=>x.remove());const y=el('div',big?'yay':'yay small',['Yes!','Wow!','Great!','Super!'][k]);setTimeout(()=>y.remove(),1500)}
 
 // Friends in the story
 const art=(f,x,y,w,h)=>`<image href="art/${f}.webp" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="none"/>`;
@@ -307,7 +329,9 @@ const GUEST=['',()=>zip(0),()=>egg(0),()=>DRAGON,()=>zip(5),()=>'📞'];
 function prop(html,x,y,w,h,label){const b=el('button','prop',null,`left:${x}px;top:${y}px;width:${w}px;height:${h}px`);b.innerHTML=html;b.setAttribute('aria-label',label);return b}
 function bar(label,n,total,pics){const b=el('div','bar');const s=document.createElement('span');s.textContent=label;const r=document.createElement('div');r.className='slots';
  for(let i=0;i<total;i++){const d=document.createElement('div');d.className='slot pic'+(i<n?' on':'');d.textContent=i<n?(pics?pics[i]:'✓'):'';r.append(d)}b.append(s,r)}
-function wordCard(o,parent){const b=document.createElement('button');b.type='button';b.className='card';const p=document.createElement('span');p.className='pic';p.textContent=o.p;const t=document.createElement('b');t.textContent=o.w;b.append(p,t);parent.append(b);return b}
+// Word lengths let the styles keep a long word in one piece: --len is the longest part, --all is everything.
+const setWord=(b,w)=>{b.textContent=w;b.style.setProperty('--len',Math.max(...w.split(/\s+/).map(x=>x.length)));b.style.setProperty('--all',w.length)};
+function wordCard(o,parent){const b=document.createElement('button');b.type='button';b.className='card';const p=document.createElement('span');p.className='pic';p.textContent=o.p;const t=document.createElement('b');setWord(t,o.w);b.append(p,t);parent.append(b);return b}
 const name=()=>S.team.replace(/^\d+\s*\w?\s+/,'')||S.team;
 
 function hello(){clear('home');inGame=false;pool=[];run={ep:S.episode,practice:S.practice};setPlace(run.ep);mood_();if(!S.char)return choose();const e=EP[run.ep-1],open=S.lines[run.ep-1][0];
@@ -364,7 +388,7 @@ function mystery(order,i){clear();const o=order[i],pics=order.map(x=>x.p);let li
  hero(()=>line,70,230,270);const b=el('div','bubble',line,'left:400px;top:130px;width:812px');
  const c=el('div','card mystery'),p=document.createElement('span'),w=document.createElement('b');p.className='pic blur';p.textContent=o.p;p.setAttribute('aria-hidden','true');c.append(p,w);
  const r=el('button','go','Reveal',NEXT);
- r.onclick=()=>{p.classList.remove('blur');w.textContent=o.w;c.classList.add('right');ding();line=`It is the ${o.w}!`;b.textContent=line;later(()=>say(line),350);
+ r.onclick=()=>{p.classList.remove('blur');setWord(w,o.w);c.classList.add('right');ding();line=`It is the ${o.w}!`;b.textContent=line;later(()=>say(line),350);
   rebar(`Mystery: ${i+1} of ${order.length}`,i+1,order.length,pics);
   r.textContent='Next';r.onclick=()=>i+1<order.length?mystery(order,i+1):find(shuffle(words),0);auto(r)};
  bar(`Mystery: ${i} of ${order.length}`,i,order.length,pics);say(line)}
@@ -379,7 +403,7 @@ function find(order,i){clear();const o=order[i],pics=order.map(x=>x.p),ask=`Can 
   rebar(`Found: ${i+1} of ${order.length}`,i+1,order.length,pics);
   const n=el('button','go',i+1<order.length?'Next':'We did it!',NEXT);
   n.onclick=()=>i+1<order.length?find(order,i+1):reward();if(i+1<order.length)auto(n);n.focus({preventScroll:true})}});
- bar(`Found: ${i} of ${order.length}`,i,order.length,pics);say(ask)}
+ bar(`Found: ${i} of ${order.length}`,i,order.length,pics);say(ask);sayFirst([...g.children])}
 
 // ---- Shared by Episodes 2 to 6
 let pool=[];
@@ -388,11 +412,11 @@ function deal(n){const out=[];while(out.length<Math.min(n,words.length)){const k
 let G={};
 function scene(text,spoken=text,pitch){clear();G={line:spoken,pitch};hero(()=>'',70,230,270).onclick=()=>say(G.line,G.pitch);G.b=el('div','bubble',text,'left:400px;top:130px;width:812px');say(spoken,pitch)}
 function tell(text,spoken=text,pitch){G.line=spoken;G.pitch=pitch;G.b.textContent=text;say(spoken,pitch)}
-function win(text){ding();G.line=text;G.pitch=undefined;G.b.textContent=text;hush();later(()=>say(text),400)}
+function win(text){ding();view.classList.remove('other');G.line=text;G.pitch=undefined;G.b.textContent=text;hush();later(()=>say(text),400)}
 function hint(text,spoken){react('oops');tone(240,0,.2,'triangle');tell(text,spoken)}
 function next(label,fn){const n=el('button','go',label,NEXT);n.onclick=fn;if(label==='Next')auto(n);return n}
-// After a right answer the game moves on by itself. Tapping Next is faster. It waits while a settings or leave box is open.
-function auto(n){later(()=>{if(!n.isConnected)return;if(document.querySelector('dialog[open]'))auto(n);else n.click()},5000)}
+// After a right answer the game moves on by itself. Tapping Next is faster. The 5 seconds start when the voice has ended, and the right card pulses: your turn to say it. It waits while a settings or leave box is open.
+function auto(n){quiet(()=>{if(!n.isConnected)return;if(document.querySelector('dialog[open]'))auto(n);else n.click()},5000,12000,s=>{if(n.isConnected)view.querySelectorAll('.card.right').forEach(c=>c.classList.toggle('your',s>600))})}
 const first=o=>`It starts with “${o.w[0]}”.`;
 
 // Episode 2: Zip often says the wrong word. Rounds 3 and 4 are listening only. In round 5 Zip looks at our own character.
@@ -406,12 +430,12 @@ function fixZip(i=0){const last=i===4,o=last?null:deal(1)[0],truth=!last&&(i===0
  const pos=(x,wd)=>`left:${x}px;top:552px;height:60px;width:${wd}px;padding:0;font-size:28px;`;
  const yes=el('button','go','Yes, it is!',pos(400,230)+'background:#5fd39b'),no=el('button','go',"No, it isn't!",pos(650,250)),again=el('button','go','Listen again',pos(960,210)+'background:#ffd34d');
  again.onclick=()=>say(line,.55);const drop=()=>[yes,no,again].forEach(x=>x.remove());
- const fix=()=>{w.textContent=last?S.nick:o.w;c.classList.add('right');z.innerHTML=zip(i+1);rebar(`Zip: ${i+1} of 5 parts fixed`,i+1,5);
+ const fix=()=>{setWord(w,last?S.nick:o.w);c.classList.add('right');z.innerHTML=zip(i+1);rebar(`Zip: ${i+1} of 5 parts fixed`,i+1,5);
   win(truth?`Yes, it is the ${o.w}!`:answer);next(last?'We did it!':'Next',()=>last?reward():fixZip(i+1));if(last)z.classList.add('spin')};
  const oops=()=>hint(last?'Look again. Is that a robot?':`Look again. ${first(o)}`);
  yes.onclick=()=>{if(!truth)return oops();drop();fix()};
  no.onclick=()=>{if(truth)return oops();drop();react('hop');tell(last?'Silly Zip! Who is it?':'Silly Zip! What is it?');const r=next('Reveal',()=>{r.remove();fix()})};
- bar(`Zip: ${i} of 5 parts fixed`,i,5)}
+ bar(`Zip: ${i} of 5 parts fixed`,i,5);sayFirst([yes,no])}
 
 // Episode 3: each right answer cracks the egg. In the last round the baby asks for the word itself.
 function hatch(i=0){const last=i===4,set=deal([2,3,3,4,4][i]),o=set[0],ask=last?`I want the ${o.w}, please!`:`Which one is the ${o.w}?`,pitch=last?2:undefined;let done=false;
@@ -422,14 +446,14 @@ function hatch(i=0){const last=i===4,set=deal([2,3,3,4,4][i]),o=set[0],ask=last?
   if(c!==o){k.classList.add('wrong');hint('Not that one. Listen again!',`That is the ${c.w}. ${ask}`);return}
   done=true;again.remove();g.classList.remove('hidewords');k.classList.add('right');e.innerHTML=egg(i+1);tone(900,.1,.06,'square',.12);tone(700,.2,.06,'square',.12);
   win(last?'Hello, baby dragon!':`Yes! It is the ${o.w}!`);rebar(`Egg: ${i+1} of 5 cracks`,i+1,5);next(last?'We did it!':'Next',()=>last?reward():hatch(i+1))}});
- bar(`Egg: ${i} of 5 cracks`,i,5)}
+ bar(`Egg: ${i} of 5 cracks`,i,5);sayFirst([...g.children])}
 
 // Episode 4: the numbers stay on the floor while the boxes move. In the last round the dragon hides in a box too.
 const COLOURS=[['red','#ee4b40','#a92a22'],['blue','#3f97f0','#1f5fa8'],['yellow','#ffd34d','#c98a12']];
 function boxes(i=0){const paint=shuffle(COLOURS);const last=i===3,X=[396,688,980],set=deal(last?2:3);if(last)set.unshift({w:'dragon',svg:DRAGON});const o=set[0],ask=`Where is the ${o.w}?`;let ready=false,done=false;
  scene(last?'Look! The dragon is hiding too!':'Look and remember!');
  X.forEach((x,n)=>el('div','num','Box '+(n+1),`left:${x}px`));
- const all=shuffle(set).map((c,n)=>{const[colour,c1,c2]=paint[n],b=el('button','card box',null,`left:${X[n]}px;--c:${c1};--d:${c2}`),p=document.createElement('span'),w=document.createElement('b');if(c.svg)p.innerHTML=c.svg;else{p.className='pic';p.textContent=c.p}w.textContent=c.w;b.append(p,w);b.dataset.at=n;b.dataset.colour=colour;b.setAttribute('aria-label',c.w);
+ const all=shuffle(set).map((c,n)=>{const[colour,c1,c2]=paint[n],b=el('button','card box',null,`left:${X[n]}px;--c:${c1};--d:${c2}`),p=document.createElement('span'),w=document.createElement('b');if(c.svg)p.innerHTML=c.svg;else{p.className='pic';p.textContent=c.p}setWord(w,c.w);b.append(p,w);b.dataset.at=n;b.dataset.colour=colour;b.setAttribute('aria-label',c.w);
   b.onclick=()=>{const shut=b.classList.contains('shut');if(!ready||done){if(!shut)say(c.w,false);return}if(!shut)return;
    b.classList.remove('shut');b.setAttribute('aria-label',c.w);
    if(c!==o){b.classList.add('wrong');hint(`That is the ${c.w}. ${ask}`);return}
@@ -438,7 +462,7 @@ function boxes(i=0){const paint=shuffle(COLOURS);const last=i===3,X=[396,688,980
  const s=next('Close the boxes',()=>{s.remove();all.forEach(b=>{b.classList.add('shut');label(b)});tell('Watch the boxes!');
   const swaps=i+1;let prev=-1;
   for(let n=0;n<swaps;n++)later(()=>{let stay;do stay=Math.floor(Math.random()*3);while(stay===prev);prev=stay;const[a,b]=all.filter(k=>+k.dataset.at!==stay);[a.dataset.at,b.dataset.at]=[b.dataset.at,a.dataset.at];[a,b].forEach(k=>{k.style.left=X[k.dataset.at]+'px';label(k)});tone(300,0,.15,'triangle')},1300+n*1250);
-  later(()=>{ready=true;tell(ask+' Say the colour!',ask+' Say the colour!')},1500+swaps*1250)});
+  later(()=>{ready=true;tell(ask+' Say the colour!',ask+' Say the colour!');sayFirst(all)},1500+swaps*1250)});
  bar(`Boxes: ${i} of 4`,i,4)}
 
 // Episode 5: move the torch to look around. The light gets smaller. In the last round the class finds the light switch.
@@ -455,7 +479,7 @@ function torch(i=0){const last=i===2,set=deal([2,3,3][i]),R=[170,130,105][i],spo
  const found=k=>rebar(`Found: ${k} of ${n}`,k,n);
  const lights=()=>{if(lit)return;lit=true;room.classList.add('lit');const[x,y]=spots[set.length+1],z=document.createElement('div');z.style.cssText=`position:absolute;left:${x-60}px;top:${y-75}px;width:120px;height:150px`;z.innerHTML=zip(5);room.append(z);mood_();win('The lights are on! Hello, Zip!');found(n);next('We did it!',reward)};
  set.forEach((c,k)=>{const b=put('Hidden picture',spots[k],()=>{if(!left.includes(c)){say(c.w,false);return}
-   left=left.filter(x=>x!==c);const t=document.createElement('b');t.textContent=c.w;b.append(t);b.setAttribute('aria-label',c.w);win(`It is the ${c.w}!`);found(set.length-left.length);
+   left=left.filter(x=>x!==c);const t=document.createElement('b');setWord(t,c.w);b.append(t);b.classList.add('got');b.setAttribute('aria-label',c.w);win(`It is the ${c.w}!`);found(set.length-left.length);
     if(left.length)return;
     if(!last){next('Next',()=>torch(i+1));return}
     hunt=true;put('Light switch',spots[set.length],lights).innerHTML=SWITCH;later(()=>tell('One more! Where is the light switch?'),2600)});
@@ -496,7 +520,7 @@ function reward(){clear();inGame=false;mood_();const won=!run.practice&&!S.done.
  el('div',null,null,'position:absolute;left:800px;top:120px;width:330px;height:470px;background:radial-gradient(closest-side,rgba(23,18,51,.88) 45%,transparent)').innerHTML=rocket(n,won?n-1:-1);
  hero(()=>line,60,230,270);el('div','bubble',line,'left:390px;top:190px;width:400px');
  const gift=!run.practice&&!S.picks[run.ep];el('button','go',gift?'Choose an outfit!':run.ep===6?'Launch!':'What happens next?','left:390px;top:490px;height:76px;padding:0 34px;font-size:30px').onclick=gift?outfit:cliff;
- bar(`Our rocket: ${n} of 6 parts found`,n,6);fanfare();cheer();later(()=>say(line),800)}
+ bar(`Our rocket: ${n} of 6 parts found`,n,6);fanfare();cheer(true);later(()=>say(line),800)}
 
 const SOUND=[knock,()=>[0,.3,.45].forEach(t=>tone(900,t,.06,'square',.12)),()=>[0,.3,.6,.9].forEach(t=>tone(160,t,.1,'triangle',.4)),()=>[500,350,200].forEach((f,i)=>tone(f,i*.18,.3,'triangle')),()=>[0,.12,.24,.7,.82,.94].forEach(t=>tone(t%.24?1050:850,t,.1,'sine',.2)),()=>{for(let i=0;i<14;i++)tone(60+i*6,i*.3,.4,'sawtooth',.16)}];
 const NUT='<svg viewBox="-32 -32 64 64" width="62" height="62" aria-hidden="true"><path d="M-28 0L-14-25H14L28 0L14 25H-14Z" fill="#d8dfec" stroke="#241d4f" stroke-width="5" stroke-linejoin="round"/><circle r="11" fill="#46398c" stroke="#241d4f" stroke-width="5"/></svg>';
