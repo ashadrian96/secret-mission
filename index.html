@@ -207,7 +207,9 @@ small{font-weight:400;font-size:16px}input[type=checkbox]{width:26px;height:26px
 .sign.dim .wink{animation-delay:1.8s}
 .sign.trail g g{animation:none;transform-box:fill-box;transform-origin:50% 60%}
 .m6ring{width:64px;height:120px;opacity:0}.m6ring svg{width:100%;height:100%;display:block;overflow:visible}
-.homecoming{animation-duration:.6s}.homecoming .m6glow{border-radius:50%;background:radial-gradient(circle,rgba(255,226,150,.85),rgba(255,196,96,.28) 45%,transparent 70%);opacity:.4;animation:m6lamp 3.2s ease-in-out infinite alternate}
+.homecoming{animation-duration:.6s}.homecoming .m6glow{border-radius:50%;background:radial-gradient(circle,rgba(255,226,150,.85),rgba(255,196,96,.28) 45%,transparent 70%);opacity:.45}.homecoming .m6glow.on{animation:m6lamp 3.2s ease-in-out infinite alternate}
+/* The place behind the last picture is covered, so it rests. */
+#stage:has(.homecoming.full) #bg{visibility:hidden}
 @keyframes m6lamp{from{opacity:.22}to{opacity:.72}}
 .homecoming .m6steam{width:26px;height:44px;border-radius:50%;opacity:0;background:radial-gradient(closest-side,rgba(255,255,255,.7),transparent);animation:m6steam 3.6s ease-out infinite}
 @keyframes m6steam{0%{opacity:0;transform:translateY(10px) scale(.6)}30%{opacity:.75}100%{opacity:0;transform:translate(var(--x),-62px) scale(1.7)}}
@@ -434,13 +436,14 @@ const HOME={rocket:[430,340,190,289],mum:[617,201,215,258],hero:[796,263,170,204
 const SPOON='<g transform="translate(-108 -10) rotate(24)" stroke="#2a1a44" stroke-width="3"><rect x="-4" y="-40" width="8" height="52" rx="4" fill="#d8dfec"/><ellipse cy="-52" rx="12" ry="16" fill="#eef2fa"/></g>';
 const LAMPS=[[461,261,60],[508,259,60],[556,246,60],[599,230,60],[672,231,104],[736,247,104],[805,259,104],[879,268,104],[953,266,104],[1024,260,104],[1093,245,104],[1157,228,104]];
 function homecoming(){const put=(k,h,c='')=>{const[x,y,w,t]=HOME[k];return `<div class="m6-${k} ${c}" style="left:${x}px;top:${y}px;width:${w}px;height:${t}px">${h}</div>`},wrap=s=>`<div class="m6in">${s}</div>`,h=el('div','homecoming'),{pet:p,...worn}=S.worn,quietly=still6.matches;
- h.innerHTML=pic('home')+LAMPS.map(([x,y,z],i)=>`<div class="m6glow" style="left:${x-z/2}px;top:${y-z/2}px;width:${z}px;height:${z}px;animation-delay:-${(i*1.37%6.4).toFixed(2)}s"></div>`).join('')+put('rocket','<div class="m6land">'+(quietly?rocket(6,-1).replace(art(...PAINT[5]),''):crew6().replace(/m6w/g,'m6v'))+'</div>')
-  +put('dragon',wrap(DRAGON))+put('zip',wrap(zip(5)))+put('hero',wrap(heroSvg(S.char,worn)))+put('mum',wrap(mum(MITT.replace('class="mitt"',''))))+'<div class="table">'+pic('home')+'</div>'
+ h.innerHTML=pic('home')+LAMPS.map(([x,y,z],i)=>`<div class="m6glow${i%3?"":" on"}" style="left:${x-z/2}px;top:${y-z/2}px;width:${z}px;height:${z}px;animation-delay:-${(i*1.37%6.4).toFixed(2)}s"></div>`).join('')+put('rocket','<div class="m6land">'+(quietly?rocket(6,-1).replace(art(...PAINT[5]),''):crew6().replace(/m6w/g,'m6v'))+'</div>')
+  +put('dragon',wrap(DRAGON))+put('zip',wrap(zip(5)))+put('mum',wrap(mum(MITT.replace('class="mitt"',''))))+put('hero',wrap(heroSvg(S.char,worn)))+'<div class="table">'+pic('home')+'</div>'
   +shuffle(words).slice(0,4).map((o,i)=>`<div class="m6food pic" style="left:${[743,683,878,1090][i]}px;top:${[448,433,448,433][i]}px">${o.p}</div>`).join('')+put('lunch',pic('lunch-shut'))+(p?put('pet',wrap(itemArt(p))):'')
-  +[888,904,920].map((x,i)=>`<div class="m6steam" style="left:${x-13}px;top:366px;--x:${[-10,6,14][i]}px;animation-delay:${i*1.2}s"></div>`).join('')+'<div class="big theend">The End</div>';
+  +[892,914].map((x,i)=>`<div class="m6steam" style="left:${x-13}px;top:366px;--x:${[-10,6,14][i]}px;animation-delay:${i*1.8}s"></div>`).join('')+'<div class="big theend">The End</div>';
  view.querySelectorAll('.m6puff,.m6ship').forEach(x=>later(()=>x.remove(),700));view.insertBefore(h,view.querySelector('.go'));view.querySelector('.ending')?.classList.add('gone');
  const $6=k=>h.querySelector('.m6-'+k),M=$6('mum'),A=$6('hero'),Z=$6('zip'),D=$6('dragon'),K=$6('rocket'),all=[M,A,Z,D],inn=e=>e.firstChild,table=h.querySelector('.table'),title=h.querySelector('.theend'),tie=x=>{const m=x.querySelector('.r-mitt'),f=x.querySelector('.r-b3');if(m&&f)f.append(m)};
  dress6(M);tie(M);tie(A);A.querySelector('.r-mitt').innerHTML=SPOON;
+ later(()=>h.classList.add('full'),900);
  if(quietly){all.forEach(x=>RIG.mood(x,'happy'));return}
  const ship=K.firstChild,fire=K.querySelector('.m6fire'),off=[['.m6pilot',A],['.m6r',Z],['.m6l',D]];
  // 0 to 1.5 s: Mum hears it, looks up and cannot believe it. The rocket sinks, brakes, touches down, bounces and settles.
@@ -696,13 +699,13 @@ function bag(){scene('The bag is moving! Who is inside?');G.b.classList.add('m6t
   tone(180,0,.18,'sine',.3);tone(420,.07,.2,'sine',.25);tone(860,.16,.25,'sine',.2);
   mv(inn,[{transform:T6(0,0,.8,1.26)},{transform:T6(0,0,1.22,.78),offset:.2},{transform:T6(0,0,.93,1.08),offset:.45},{transform:T6(0,0,1.03,.97),offset:.7},{transform:'none'}],760);
   // Boo! It stands tall in the bag and holds it, then crouches and leaps over to its friend.
-  mv(d,[[0,0,150,.6,.7],[130,0,-2,.86,1.03,'ease-out'],[230,0,4,1.1,.9],[340,0,0,.97,1.02],[720,0,0,1,1],[860,0,16,1.14,.8],[930,-20,-2,.9,1.1],[1040,-110,-8,1,1,-10,'linear'],[1150,-190,6,1,1,-8,'linear'],[1260,-255,36,.95,1.06,-3,'linear'],[1360,-300,81,.92,1.08],[1430,-300,81,1.2,.78],[1560,-300,72,.95,1.06],[1680,-300,81,1.05,.95],[1800,-300,81,1,1]].map(([t,x,y,a,c,r=0,easing])=>typeof r==='string'?{offset:t/1800,transform:T6(x,y,a,c),easing:r}:{offset:t/1800,transform:T6(x,y,a,c,r),...(easing?{easing}:{})}),1800);
+  mv(d,[[0,0,70,.6,.7],[130,0,-2,.86,1.03,'ease-out'],[230,0,4,1.1,.9],[340,0,0,.97,1.02],[720,0,0,1,1],[860,0,16,1.14,.8],[930,-20,-2,.9,1.1],[1040,-110,-8,1,1,-10,'linear'],[1150,-190,6,1,1,-8,'linear'],[1260,-255,36,.95,1.06,-3,'linear'],[1360,-300,81,.92,1.08],[1430,-300,81,1.2,.78],[1560,-300,72,.95,1.06],[1680,-300,81,1.05,.95],[1800,-300,81,1,1]].map(([t,x,y,a,c,r=0,easing])=>typeof r==='string'?{offset:t/1800,transform:T6(x,y,a,c),easing:r}:{offset:t/1800,transform:T6(x,y,a,c,r),...(easing?{easing}:{})}),1800);
   if(still6.matches)d.style.zIndex=1;const sh=el('div','under',null,'left:480px;top:526px;width:162px;height:26px');view.insertBefore(sh,b);mv(sh,[{opacity:0,transform:'scale(.4)'},{opacity:0,transform:'scale(.4)',offset:.55},{opacity:1,transform:'none'}],1400);
   later(()=>d.style.zIndex=1,860);later(()=>{tone(300,0,.14,'sine',.2);tone(520,.08,.16,'sine',.16)},900);
   // The lunch flies out both ways and drops behind the bag's feet.
-  const pics=shuffle(words).slice(0,8).map(w=>w.p);pics.forEach((p,i)=>{const s=i%2?1:-1,x=s*(120+(i>>1)*38),top=-58-(i%3)*26,c=el('div','m6bit pic',p,'left:780px;top:352px');view.insertBefore(c,b);const a=mv(c,[{opacity:1,transform:T6(0,30,.4,.4),easing:'cubic-bezier(.2,.7,.5,1)'},{opacity:1,transform:T6(x*.62,top,1.15,1.15,s*150),offset:.36,easing:'cubic-bezier(.5,0,.8,.5)'},{opacity:1,transform:T6(x,136,1,1,s*330),offset:.68},{opacity:1,transform:T6(x*1.12,112,1,1,s*350),offset:.8},{opacity:0,transform:T6(x*1.2,138,.9,.9,s*360)}],1500+i*50,{delay:i*22});if(a)a.onfinish=()=>c.remove();else c.remove()});
+  const pics=shuffle(words).slice(0,8).map(w=>w.p);pics.forEach((p,i)=>{const s=i%2?1:-1,x=s*(120+(i>>1)*38),top=-58-(i%3)*26,c=el('div','m6bit pic',p,'left:780px;top:352px');view.insertBefore(c,b);const a=mv(c,[{opacity:1,transform:T6(0,30,.4,.4),easing:'cubic-bezier(.2,.7,.5,1)'},{opacity:1,transform:T6(x*.9,top,1.15,1.15,s*150),offset:.36,easing:'cubic-bezier(.5,0,.8,.5)'},{opacity:1,transform:T6(x,136,1,1,s*330),offset:.68},{opacity:1,transform:T6(x*1.12,112,1,1,s*350),offset:.8},{opacity:0,transform:T6(x*1.2,138,.9,.9,s*360)}],1500+i*50,{delay:i*22});if(a)a.onfinish=()=>c.remove();else c.remove()});
   // Everyone jumps, stares for a moment, and then nobody can stop laughing.
-  RIG.act(h,'startle');RIG.act(z,'startle');RIG.mood(h,'wow',1500);RIG.mood(z,'wow',1500);RIG.lookAt(b,1300,h);RIG.lookAt(b,1300,z);RIG.act(b,'cheer');RIG.mood(b,'joy',1500);
+  RIG.act(h,'startle');RIG.act(z,'startle');RIG.mood(h,'wow',1500);RIG.mood(z,'wow',1500);RIG.lookAt(b,1300,h);RIG.lookAt(b,1300,z);RIG.act(b,'clap');RIG.mood(b,'joy',1500);
   mv(z,[{transform:'none'},{transform:T6(34,-34,.95,1.06,9),offset:.35,easing:'ease-in'},{transform:T6(26,0,1.08,.92,5),offset:.7},{transform:'none'}],700);
   later(()=>{thud(.25);dust(561,534,b,.8);RIG.act(b,'land');RIG.act(h,'startle');RIG.mood(h,'joy',900);RIG.lookAt(d,1200,h);RIG.lookAt(d,1600,z)},1370);later(()=>{RIG.lookAt(h,1500,b);RIG.act(h,'laugh');RIG.mood(h,'happy')},2150);later(()=>{RIG.act(b,'laugh');RIG.mood(b,'happy')},2300);later(()=>{RIG.act(z,'laugh');RIG.mood(z,'happy')},2450);
   // Still giggling now and then until the class moves on.
