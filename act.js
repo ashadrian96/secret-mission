@@ -140,3 +140,14 @@ R.kinds.hero={
   // the little pet hops along in its own time
   set(n.pet,{transform:`translate(0 ${r2(-Math.abs(sin(n.ph2=(n.ph2||p.seed*9)+dt*(2+p.buzz*5)))*(2+p.buzz*16)-p.y*.55)}) rotate(${r2(sin(p.t*3)*4)} 112 138)`})}};
 })();
+
+// ---- Episode 6 and the endings: dinner manners, hanging on, and peeking.
+Object.assign(RIG.moves,(()=>{const sin=Math.sin,PI=Math.PI,k=u=>u<0?0:u>1?1:u*u*(3-2*u);return {
+ // Reach down to the plate, open wide, bite, then chew with happy closed eyes.
+ eat:[2700,(u,q)=>{const down=k(u/.14)*(1-k((u-.2)/.12)),up=k((u-.2)/.13)*(1-k((u-.5)/.14)),chew=k((u-.42)/.06)*(1-k((u-.9)/.1));q.al=[46*down+76*up,-4*down-12*up];q.lean+=5*down-2*up;q.head+=6*down;q.ly=.9*down+.3*up;q.lx=-.35*down;q.open=.95*up*(1-k((u-.38)/.05));q.brow=.7*up;q.joy=chew>.5?1:0;q.smile=1;q.dsq+=chew*.035*sin(u*PI*22);q.head+=chew*4*sin(u*PI*7)}],
+ // Laughing hard, holding the tummy.
+ laugh:[2200,(u,q)=>{const f=k(u*8)*(1-k((u-.78)/.22)),b=Math.abs(sin(u*PI*9));q.dy-=b*11*f;q.dsq+=(.09*(1-b)-.03)*f;q.al=[62*f,-20*f];q.ar=[-62*f,-20*f];q.lean+=sin(u*PI*4)*6*f;q.head-=6*f;q.joy=1;q.smile=1;q.open=(.45+.3*b)*f+.1}],
+ // Lean over to see, ready to run away.
+ peek:[1900,(u,q)=>{const f=k(u*4)*(1-k((u-.8)/.2));q.lean+=10*f;q.head+=5*f;q.lx=1;q.brow=.5;q.dsq-=.06*f;q.al=[-8*f,-30*f];q.ar=[-22*f,-34*f]}],
+ // Two open arms for someone you missed.
+ hug:[1900,(u,q)=>{const f=k(u*5)*(1-k((u-.82)/.18)),b=sin(u*PI*6)*f;q.al=[(-14+b*8)*f,-58*f];q.ar=[(14-b*8)*f,-58*f];q.lean+=b*4;q.dy-=Math.abs(b)*8;q.joy=1;q.smile=1;q.open=.5*f;q.buzz=1}]}})());
