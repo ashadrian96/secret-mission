@@ -79,7 +79,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:5px soli
 .namebox input{width:320px;height:72px;font-size:32px;font-weight:700;margin:0;border-radius:18px;padding:0 20px}
 .items{position:absolute;left:470px;top:236px;width:762px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .items .card{height:250px;background:#bfe3ff}.items.small .card{height:166px}
-.items svg{width:200px;height:140px}.items.small svg{width:150px;height:88px}.items b{font-size:28px}.items.small b{font-size:24px;margin-top:4px}
+.items.many{grid-template-columns:repeat(6,1fr);gap:12px}.items.many .card{height:112px}
+.items svg{width:200px;height:140px}.items.small svg{width:150px;height:88px}.items b{font-size:28px}.items.small b{font-size:24px;margin-top:4px}.items.many svg{width:100px;height:58px}.items.many b{font-size:18px;margin-top:2px}
 .prop{position:absolute;background:none;padding:0}.prop svg{display:block;width:100%;height:100%;overflow:visible}
 .row{position:absolute;left:400px;top:236px;width:556px;height:306px;display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
 .row .card,.pack .card{flex:1 1 0;min-width:0;padding:6px}.card b{max-width:100%;overflow-wrap:anywhere;text-align:center}
@@ -196,7 +197,7 @@ small{font-weight:400;font-size:16px}input[type=checkbox]{width:26px;height:26px
 .homecoming .table{inset:0}.table svg.paint{clip-path:polygon(690px 438px,1110px 438px,1184px 550px,1184px 610px,616px 610px,616px 550px)}
 .table img.paint{clip-path:polygon(690px 437px,733px 437px,733px 428px,753px 428px,754px 437px,766px 438px,766px 418px,774px 406px,776px 401px,787px 401px,790px 408px,797px 418px,797px 440px,807px 440px,806px 430px,822px 434px,840px 436px,855px 440px,866px 440px,868px 430px,855px 424px,856px 416px,868px 414px,872px 407px,900px 403px,925px 405px,936px 390px,947px 391px,946px 398px,937px 412px,948px 417px,949px 425px,938px 430px,937px 438px,966px 438px,966px 430px,985px 427px,1000px 427px,1010px 416px,1018px 418px,1012px 430px,1011px 438px,1026px 438px,1026px 418px,1032px 408px,1036px 401px,1046px 401px,1050px 408px,1056px 418px,1056px 438px,1063px 438px,1063px 425px,1080px 425px,1081px 437px,1110px 438px,1125px 442px,1178px 488px,1184px 550px,1156px 552px,1156px 606px,1128px 606px,1128px 552px,1114px 552px,1114px 568px,1092px 568px,1092px 548px,714px 548px,714px 568px,692px 568px,692px 548px,676px 548px,676px 604px,650px 604px,650px 552px,618px 548px,630px 490px)}
 .homecoming .theend{top:96px;animation:none}.mitt{animation:mitt .7s ease-in-out 1s 9 alternate;transform-origin:-88px 22px}@keyframes mitt{from{transform:rotate(-9deg)}to{transform:rotate(13deg)}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.box{transition:left .95s ease-in-out!important}.launch{opacity:.0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.box{transition:left .95s ease-in-out!important}}
 </style></head><body>
 <div id="stage">
  <div id="bg"><svg width="1280" height="720" viewBox="0 0 1280 720" aria-hidden="true">
@@ -301,13 +302,14 @@ function speak(t,pitch){const me=turn,end=()=>{if(me===turn)talking=false};let o
  if(voice)u.voice=voice;u.lang=voice?voice.lang:'en-GB';u.rate=.82;u.pitch=pitch===false?1:pitch||(CHARS[S.char]||CHARS.alien).v;
  u.onstart=()=>{on=true;view.classList.add('talk')};u.onend=u.onerror=()=>{if(on||voice)end();if(!speechSynthesis.speaking)view.classList.remove('talk')};speechSynthesis.speak(u)}
 // Runs f when the voice has been silent for ms. cap is the longest wait, in case the end is never reported. tick gets the silence so far.
-function quiet(f,ms,cap,tick){const from=Date.now();let t=from;(function look(){const now=Date.now();if(talking)t=now;if(now-t>=ms||now-from>=cap)return f();tick(now-t);later(look,100)})()}
+function quiet(f,ms,cap,tick){let from=Date.now(),t=from,seen=from;(function look(){const now=Date.now();if(now-seen>1000){from+=now-seen;t=now}seen=now;if(talking)t=now;if(now-t>=ms||now-from>=cap)return f();tick(now-t);later(look,100)})()}
 // Say it first: answers wait until the question has been heard and the class has had time to say it. Listening again always works.
 const EAR='<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M17 27C15 7 46 5 46 25C46 38 34 37 34 47C33 56 20 55 20 45" fill="#fff" stroke="#241d4f" stroke-width="5" stroke-linecap="round"/><path d="M25 27C25 16 38 17 37 26C36 32 28 30 29 37" fill="none" stroke="#241d4f" stroke-width="4" stroke-linecap="round"/></svg>',
  SPEAK='<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M20 10H40Q51 10 51 21V29Q51 40 40 40H30L17 51L19 40Q9 39 9 29V21Q9 10 20 10Z" fill="#fff" stroke="#241d4f" stroke-width="4.500" stroke-linejoin="round"/><path d="M20 21H40Q38 33 30 33Q22 33 20 21Z" fill="#ff6b5e" stroke="#241d4f" stroke-width="3" stroke-linejoin="round"/></svg>';
 let held=[];
 // A quick second tap must not press the next button that appears in the same place.
-let lastTap=-1e4;view.addEventListener('click',e=>{if(!e.isTrusted||!e.target.closest('.go'))return;if(e.timeStamp-lastTap<450){e.stopPropagation();e.preventDefault()}else lastTap=e.timeStamp},true);
+// It must not press anything on a screen that has only just appeared, either (fresh is set in clear).
+let lastTap=-1e4,fresh=-1e4;view.addEventListener('click',e=>{if(!e.isTrusted)return;const go=e.target.closest('.go');if(e.timeStamp-fresh<450||go&&e.timeStamp-lastTap<450){e.stopPropagation();e.preventDefault()}else if(go)lastTap=e.timeStamp},true);
 function sayFirst(answers){held=answers;const c=el('div','cue');let now='';quiet(()=>{held=[];c.remove()},1500,7000,s=>{const k=s?SPEAK:EAR;if(k!==now)c.innerHTML=now=k})}
 view.addEventListener('click',e=>{const b=held.find(x=>x.contains(e.target));if(!b)return;e.stopPropagation();b.classList.remove('nod');void b.offsetWidth;b.classList.add('nod')},true);
 let ac;
@@ -316,7 +318,7 @@ function tone(f,at,len,type='sine',vol=.2){try{ac=ac||new AudioContext();ac.resu
 const ding=()=>{tone(660,0,.25);tone(880,.12,.35);cheer();flare()}, fanfare=()=>[523,659,784,1047].forEach((f,i)=>tone(f,i*.14,.45,'triangle')), knock=()=>[0,.25,.5].forEach(t=>tone(95,t,.13,'square',.35));
 
 function el(tag,cls,text,style){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;if(style)e.style.cssText=style;if(tag==='button')e.type='button';view.append(e);return e}
-function clear(at=''){$('stage').classList.remove('flying');timers.forEach(clearTimeout);timers=[];held=[];hush();view.classList.remove('other');view.replaceChildren();['home','eps'].forEach(k=>{$(k).hidden=!S.char;$(k).classList.toggle('now',k===at)})}
+function clear(at=''){fresh=performance.now();$('stage').classList.remove('flying');timers.forEach(clearTimeout);timers=[];held=[];hush();view.classList.remove('other');view.replaceChildren();['home','eps'].forEach(k=>{$(k).hidden=!S.char;$(k).classList.toggle('now',k===at)})}
 // All four characters share one body shape, so every outfit item fits every character.
 const EYES='<circle cx="-30" cy="-26" r="25" fill="#fff"/><circle cx="30" cy="-26" r="25" fill="#fff"/><circle cx="-25" cy="-23" r="13" fill="#241d4f"/><circle cx="35" cy="-23" r="13" fill="#241d4f"/><circle cx="-21" cy="-28" r="4" fill="#fff"/><circle cx="39" cy="-28" r="4" fill="#fff"/>';
 const SMILE='<path d="M-20 10Q0 32 20 10Z" fill="#241d4f"/>';
@@ -435,7 +437,7 @@ function hello(){$('stage').classList.remove('titled');clear('home');inGame=fals
  $('ep').textContent=`Episode ${run.ep}: ${e.t}`;if(run.practice){const s=document.createElement('span');s.className='practice';s.textContent='  (Practice)';$('ep').append(s)}
  const line=`Hello, ${name()}! ${open}`;
  hero(()=>line,110,190,330);
- const b=el('div','bubble',null,'left:500px;top:120px;width:640px');const h=document.createElement('div');h.style.fontWeight=800;h.textContent=`Hello, ${name()}!`;const p=document.createElement('div');p.textContent=open;b.append(h,p);
+ const b=el('div','bubble',null,'left:500px;top:120px;width:640px');const h=document.createElement('div');h.style.fontWeight=800;h.textContent=`Hello, ${name()}!`;const p=document.createElement('div');p.textContent=open;b.append(h,p);b.classList.toggle('long',line.length>95);
  const start=el('button','go','Start mission','left:500px;top:376px;width:570px;height:96px;padding:0;font-size:38px');start.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.500V20.500L20 12Z"/></svg>');start.onclick=()=>{inGame=true;mood_('quiet');GAMES[run.ep-1]()};
  [['Say hello',()=>say(line),'#ffd34d'],['Episodes',episodes,'#bfe3ff'],['Wardrobe',wardrobe,'#bfe3ff']].forEach(([label,fn,colour],i)=>{el('button','go',label,`left:${500+i*195}px;top:490px;width:180px;height:76px;padding:0;font-size:28px;background:${colour}`).onclick=fn});
  el('div','tag',S.nick);
@@ -462,7 +464,7 @@ function choose(){clear();inGame=false;mood_('quiet');$('team').textContent=S.te
 function itemCard(k,parent,on){const b=document.createElement('button');b.type='button';b.className='card'+(on?' on':'');b.innerHTML=itemArt(k);const t=document.createElement('b');t.textContent=ITEMS[k].n;b.append(t);parent.append(b);return b}
 function wardrobe(){clear();inGame=false;mood_();const line=S.owned.length?'What can I wear today?':'Finish an episode to win new clothes!';hero(()=>line,110,210,310);
  el('div','bubble',line,'left:470px;top:120px;width:762px;padding:18px 34px');
- const g=el('div','items small');S.owned.forEach(k=>{const s=ITEMS[k].s,on=S.worn[s]===k;const b=itemCard(k,g,on);b.setAttribute('aria-pressed',on);b.onclick=()=>{if(on)delete S.worn[s];else S.worn[s]=k;save();wardrobe();react('wiggle')}});
+ const g=el('div','items small'+(S.owned.length>6?' many':''));S.owned.forEach(k=>{const s=ITEMS[k].s,on=S.worn[s]===k;const b=itemCard(k,g,on);b.setAttribute('aria-pressed',on);b.onclick=()=>{if(on)delete S.worn[s];else S.worn[s]=k;save();wardrobe();react('wiggle')}});
  el('button','go','Change character','left:470px;top:618px;height:72px;font-size:28px;background:#bfe3ff').onclick=choose;
  el('button','go','Done','right:48px;top:618px;height:72px').onclick=hello}
 // One new item for each finished episode. The class tries them on, then chooses.
@@ -593,15 +595,15 @@ function torch(i=0){const last=i===2,set=deal([2,3,3][i]),R=[170,130,105][i],spo
 
 // Episode 6: remember the list and pack in order. The last bag has a surprise inside.
 function packing(i=0){const len=i+2,last=i===2,seq=deal(len);while(seq.length<len)seq.push(seq[seq.length-3]);
- const extra=shuffle(words.filter(w=>!seq.includes(w))).slice(0,2),cards=shuffle([...new Set(seq),...extra]),many=cards.length>4,pics=seq.map(o=>o.p);let k=0;
+ const extra=shuffle(words.filter(w=>!seq.includes(w))).slice(0,2),cards=shuffle([...new Set(seq),...extra]),many=cards.length>4,pics=seq.map(o=>o.p);let k=0,hit=null,hitAt=0;
  const list=seq.map((o,n)=>(n?'Then the ':'Pack the ')+o.w+'.').join(' ');
- const hear=canHear(list);scene(hear?'Listen! Pack them in order.':list,list);if(!hear)G.b.style.cssText+=';top:112px;padding:14px 30px;font-size:32px';
+ const hear=canHear(list);scene(hear?'Listen! Pack them in order.':list,list);if(!hear)G.b.style.cssText+=';top:112px;padding:14px 30px;font-size:'+(list.length>90?26:32)+'px';
  const g=el('div','pack'+(many?' many':'')+(last&&hear?' hidewords':''));g.style.gridTemplateColumns=`repeat(${many?3:cards.length},1fr)`;
  const again=next('Listen again',()=>say(list));again.style.background='#ffd34d';const sack=stand(30,el('div','bag'));sack.setAttribute('aria-hidden','true');
  sack.innerHTML=`<div class="body twitch" style="--a:${[2,4,7][i]}deg;--t:${[4.6,3.4,2.4][i]}s">${last?TAIL:''}<div class="body">${pic('bag')}</div></div>`;const sway=sack.firstChild,shell=sway.lastChild;
- cards.forEach(c=>{const b=wordCard(c,g);b.onclick=()=>{if(k>=len)return;
+ cards.forEach(c=>{const b=wordCard(c,g);b.onclick=()=>{if(k>=len||b===hit&&performance.now()-hitAt<450)return;
   if(c!==seq[k]){shell.classList.remove('no');void shell.offsetWidth;shell.classList.add('no');b.classList.add('wrong');setTimeout(()=>b.classList.remove('wrong'),900);hint(`Not yet! ${first(seq[k])}`,`Not yet! Listen again. ${list}`);return}
-  k++;let tag=b.querySelector('.order');if(!tag){tag=document.createElement('span');tag.className='order';b.append(tag)}const num=document.createElement('i');num.textContent=k;tag.append(num);const fall=document.createElement('span');fall.className='in pic go-in';fall.textContent=c.p;sack.insertBefore(fall,sway);from(fall,b);b.classList.add('picked');rebar(`In the bag: ${k} of ${len}`,k,len,pics);numberSlots();
+  k++;hit=b;hitAt=performance.now();let tag=b.querySelector('.order');if(!tag){tag=document.createElement('span');tag.className='order';b.append(tag)}const num=document.createElement('i');num.textContent=k;tag.append(num);const fall=document.createElement('span');fall.className='in pic go-in';fall.textContent=c.p;sack.insertBefore(fall,sway);from(fall,b);b.classList.add('picked');rebar(`In the bag: ${k} of ${len}`,k,len,pics);numberSlots();
   if(k<len){tone(660,0,.2);react('hop');tell(`Yes, the ${c.w}! What is next?`);return}
   again.remove();g.classList.remove('hidewords');win(`Good packing! ${len} things are in the bag!`);next('Next',()=>last?bag():packing(i+1))}});
  bar(`In the bag: 0 of ${len}`,0,len);numberSlots()}
