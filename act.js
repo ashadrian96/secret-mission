@@ -60,8 +60,9 @@ R.ear=ac=>{if(!ear||ear.context!==ac){ear=ac.createAnalyser();ear.fftSize=512;wa
 const loud=()=>{if(!ear)return 0;ear.getFloatTimeDomainData(wave);let s=0;for(let i=0;i<512;i+=2)s+=wave[i]*wave[i];return Math.sqrt(s/256)};
 
 // Quiet moments run at 30 pictures a second, action at full speed. A slow computer gets 30 for everything.
-let last=0,seen=0,slow=0,busy=false;
-function frame(now){requestAnimationFrame(frame);if(document.hidden)return;const gap=now-seen;seen=now;slow+=((gap>26&&gap<200?1:0)-slow)*.03;if(now-last<(busy&&slow<.5?0:30))return;busy=false;const dt=Math.min(.04,(now-last)/1000||.016);last=now;
+// A computer that stays slow gets the light version: no glow, steam or fireflies, and calmer drawing.
+let last=0,seen=0,slow=0,busy=false,lite=false;
+function frame(now){requestAnimationFrame(frame);if(document.hidden)return;const gap=now-seen;seen=now;slow+=((gap>26&&gap<200?1:0)-slow)*.03;if(slow>.55&&!lite){lite=true;document.body.classList.add('lite')}if(now-last<(lite?45:busy&&slow<.5?0:30))return;busy=false;const dt=Math.min(.05,(now-last)/1000||.016);last=now;
  const v=document.getElementById('view'),on=v&&v.classList.contains('talk'),other=v&&v.classList.contains('other');
  let l=on?loud():0;if(on&&l<.0005&&!(ear&&R.live))l=.045+.05*Math.max(0,sin(now/62)*sin(now/171));level+=(l-level)*(l>level?.55:.25);const mouth=clamp((level-.008)*9,0,1);
  for(let i=0;i<all.length;i++){const el=all[i],s=state.get(el)||born(el);if(!s)continue;step(s,now,dt,on&&(other?s.prop:s.main)?mouth:-1)}}
@@ -78,6 +79,7 @@ function step(s,now,dt,talk){const t=now/1000,q={...BASE,al:[0,0],ar:[0,0],shake
  if(talk>=0){q.open=Math.max(talk,.04);q.smile=Math.max(q.smile,.35);q.head+=sin(t*5.2)*3.5*talk+sin(t*1.7)*3;q.dsq-=talk*.035;q.al[1]-=22+sin(t*3.1)*18;q.al[0]-=6;q.ar[1]-=14+sin(t*2.6+2)*16;q.brow+=.25+talk*.3}
  if(s.act||talk>=0||Math.abs(s.lag[1])>60)busy=true;if(s.act){const u=Math.max(0,(now-s.act.at)/s.act.m[0]);if(u>=1)s.act=null;else s.act.m[1](u,q,s)}
  else if(now>s.idle){s.idle=now+8000+Math.random()*9000;if(!R.focus&&talk<0&&s.mood==='rest'){const k=IDLE[Math.floor(Math.random()*IDLE.length)];if(k==='think')R.mood(s.el,'think',2200);else R.act(s.el,k);s.idle=now+9000+Math.random()*9000}}
+ if(talk>=0)q.open=Math.max(talk,.04); // a move must not hold the mouth open while the voice speaks
  if(q.shake)q.dx+=sin(t*46)*1.6*q.shake;
  const K=armK[s.kind]||1,J=jumpK[s.kind]||1,o=s.sp,g=(n,to)=>spring(o[n],to,SP[n][0],SP[n][1],dt),still=calm.matches;
  if(still){q.dy=q.dsq=q.dx=q.lean=q.head=0}

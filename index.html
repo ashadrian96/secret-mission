@@ -187,7 +187,7 @@ small{font-weight:400;font-size:16px}input[type=checkbox]{width:26px;height:26px
 @keyframes push{0%{opacity:1;transform:translateY(56px)}20%,78%{opacity:1;transform:none}100%{opacity:1;transform:translateY(56px)}}
 .flying .tools{visibility:hidden}.flying .glow,.flying .fly{animation-play-state:paused}
 .homecoming{position:absolute;inset:0;overflow:hidden;background:#3a2c74;animation:fade 1s both}.homecoming>*{position:absolute}.homecoming .paint{position:absolute;inset:0;width:1280px;height:720px;object-fit:cover}.homecoming svg:not(.paint),.homecoming div>img:not(.paint){display:block;width:100%;height:100%;overflow:visible;object-fit:contain}
-.homecoming .table{inset:0}.table svg.paint{clip-path:polygon(690px 438px,1110px 438px,1184px 550px,1184px 610px,616px 610px,616px 550px)}
+.homecoming .table{left:616px;top:388px;width:571px;height:221px}.table img{display:block;width:100%;height:100%}.homecoming .table.whole{inset:0;width:auto;height:auto}.table svg.paint{clip-path:polygon(690px 438px,1110px 438px,1184px 550px,1184px 610px,616px 610px,616px 550px)}
 .table img.paint{clip-path:polygon(690px 437px,733px 437px,733px 428px,753px 428px,754px 437px,766px 438px,766px 418px,774px 406px,776px 401px,787px 401px,790px 408px,797px 418px,797px 440px,807px 440px,806px 430px,822px 434px,840px 436px,855px 440px,866px 440px,868px 430px,855px 424px,856px 416px,868px 414px,872px 407px,900px 403px,925px 405px,936px 390px,947px 391px,946px 398px,937px 412px,948px 417px,949px 425px,938px 430px,937px 438px,966px 438px,966px 430px,985px 427px,1000px 427px,1010px 416px,1018px 418px,1012px 430px,1011px 438px,1026px 438px,1026px 418px,1032px 408px,1036px 401px,1046px 401px,1050px 408px,1056px 418px,1056px 438px,1063px 438px,1063px 425px,1080px 425px,1081px 437px,1110px 438px,1125px 442px,1178px 488px,1184px 550px,1156px 552px,1156px 606px,1128px 606px,1128px 552px,1114px 552px,1114px 568px,1092px 568px,1092px 548px,714px 548px,714px 568px,692px 568px,692px 548px,676px 548px,676px 604px,650px 604px,650px 552px,618px 548px,630px 490px)}
 .homecoming .theend{top:92px;right:370px;animation:none}.mitt{animation:mitt .7s ease-in-out 1s 9 alternate;transform-origin:-88px 22px}@keyframes mitt{from{transform:rotate(-9deg)}to{transform:rotate(13deg)}}
 /* Episodes 2 and 3: acting */
@@ -253,6 +253,8 @@ small{font-weight:400;font-size:16px}input[type=checkbox]{width:26px;height:26px
 .opstar{background:#ffd34d;clip-path:polygon(50% 0,63% 34%,98% 36%,71% 58%,80% 93%,50% 73%,20% 93%,29% 58%,2% 36%,37% 34%)}
 .opfly svg{display:block;width:100%;height:100%;overflow:visible}
 .optop{z-index:1;pointer-events:none!important}
+.lite .glow,.lite .fly,.lite .m6glow,.lite .m6steam{display:none}
+.lite .m6puff:nth-of-type(2n){display:none}
 </style></head><body>
 <div id="stage">
  <div id="bg"><svg width="1280" height="720" viewBox="0 0 1280 720" aria-hidden="true">
@@ -343,7 +345,8 @@ pickVoice(); if(window.speechSynthesis)speechSynthesis.onvoiceschanged=pickVoice
 const plain=t=>t.toLowerCase().replace(/[^a-z0-9' ]/g,'').trim(), who=p=>p===.55?'z':p===2?'d':'g';
 function clips(t,pitch){if(!window.VOX)return null;const l=(t.match(/[^.!?]+/g)||[]).map(plain).filter(Boolean).map(x=>{const w=[who(pitch),'d'].find(w=>VOX.c[w+'|'+x]);return w&&[...VOX.c[w+'|'+x],w]});return l.length&&l.every(Boolean)?l:null}
 const canHear=(t,pitch)=>!!(voice||clips(t,pitch));
-const sounds=[];function sound(i){return sounds[i]=sounds[i]||new OfflineAudioContext(1,1,44100).decodeAudioData(Uint8Array.from(atob(VOX.a[i]),c=>c.charCodeAt(0)).buffer)}
+const sounds=[];function sound(i){return sounds[i]=sounds[i]||new OfflineAudioContext(1,1,44100).decodeAudioData(bytes(VOX.a[i]).buffer)}
+function bytes(b){const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u}
 let turn=0,playing=[],talking=false; // talking = from say() until the voice has ended
 function hush(){turn++;talking=false;playing.forEach(n=>{n.onended=null;try{n.stop()}catch(e){}});playing=[];view.classList.remove('talk');if(window.speechSynthesis)speechSynthesis.cancel()}
 function say(t,pitch){hush();talking=true;view.classList.toggle('other',pitch===.55||pitch===2);const l=clips(t,pitch);if(!l)return speak(t,pitch);const me=turn;
@@ -540,7 +543,7 @@ function e1HugLunch(b){const m=e1Me(),svg=m&&m.querySelector('svg'),front=svg&&s
  later(()=>{put();tone(330,0,.12,'triangle',.2);tone(494,.09,.2,'triangle',.18);e1Burst(m.offsetLeft+m.offsetWidth/2,m.offsetTop+110,6,{shape:'heart',size:64,colours:['#ff6b8e','#ff9ecb'],from:-Math.PI*.95,to:-Math.PI*.05,speed:210,g:-40,ms:1900,wait:150})},640)}
 // The last food makes the box too full. It bulges, wobbles, and at last it snaps shut.
 function e1FullLunch(b){const m=e1Me();
- later(()=>{RIG.mood(m,'e1-brace');RIG.lookAt(b,900,m);e1Go(b,[0,1,-1,1.3,-1.4,1.7,-1.8,2,0].map((a,i)=>({transform:i?`rotate(${a*3.2}deg) scale(${1.05+i*.013},${i%2?.9:1.09})`:'none'})),1650-E1_LAND-260,{easing:'linear'});[0,.13,.25,.36,.46].forEach((t,i)=>tone(190+i*45,t,.07,'triangle',.16))},E1_LAND+230);
+ later(()=>{RIG.mood(m,'e1-brace');RIG.lookAt(b,900,m);e1Go(b,[0,1,-1,1.3,-1.4,1.7,-1.8,2,0].map((a,i)=>({transform:i?`rotate(${a*3.2}deg) scale(${1.05+i*.013},${i%2?.9:1.09})`:'none'})),1650-E1_LAND-260,{easing:'linear'});[0,.13,.25,.36,.46].forEach((t,i)=>tone(190+i*45,t,.07,'triangle',.07))},E1_LAND+230);
  later(()=>{shutLunch(b);click();tone(85,.02,.2,'sine',.4);e1Go(b,e1Squash(1.3,.66),650);e1Burst(b.offsetLeft+75,b.offsetTop+100,10,{speed:600,size:44,ms:850});RIG.mood(m,'e1-better');RIG.act(m,'e1-flinch');
   later(()=>RIG.act(m,'e1-phew'),480);later(()=>e1HugLunch(b),1500)},1650)}
 // How the hero feels while the lunch is still missing: hungry and worried at first, happier with every food.
@@ -566,7 +569,7 @@ const SPOON='<g transform="translate(-108 -10) rotate(24)" stroke="#2a1a44" stro
 const LAMPS=[[461,261,60],[508,259,60],[556,246,60],[599,230,60],[672,231,104],[736,247,104],[805,259,104],[879,268,104],[953,266,104],[1024,260,104],[1093,245,104],[1157,228,104]];
 function homecoming(){const put=(k,h,c='')=>{const[x,y,w,t]=HOME[k];return `<div class="m6-${k} ${c}" style="left:${x}px;top:${y}px;width:${w}px;height:${t}px">${h}</div>`},wrap=s=>`<div class="m6in">${s}</div>`,h=el('div','homecoming'),{pet:p,...worn}=S.worn,quietly=still6.matches;
  h.innerHTML=pic('home')+LAMPS.map(([x,y,z],i)=>`<div class="m6glow${i%3?"":" on"}" style="left:${x-z/2}px;top:${y-z/2}px;width:${z}px;height:${z}px;animation-delay:-${(i*1.37%6.4).toFixed(2)}s"></div>`).join('')+put('rocket','<div class="m6land">'+(quietly?rocket(6,-1).replace(art(...PAINT[5]),''):crew6().replace(/m6w/g,'m6v'))+'</div>')
-  +put('dragon',wrap(DRAGON))+put('zip',wrap(zip(5)))+put('mum',wrap(mum(MITT.replace('class="mitt"',''))))+put('hero',wrap(heroSvg(S.char,worn)))+'<div class="table">'+pic('home')+'</div>'
+  +put('dragon',wrap(DRAGON))+put('zip',wrap(zip(5)))+put('mum',wrap(mum(MITT.replace('class="mitt"',''))))+put('hero',wrap(heroSvg(S.char,worn)))+'<div class="table"><img src="art/home-table.webp" alt="" onerror="this.parentNode.classList.add(\'whole\');this.outerHTML=pic(\'home\')"></div>'
   +shuffle(words).slice(0,4).map((o,i)=>`<div class="m6food pic" style="left:${[743,683,878,1090][i]}px;top:${[448,433,448,433][i]}px">${o.p}</div>`).join('')+put('lunch',pic('lunch-shut'))+(p?put('pet',wrap(itemArt(p))):'')
   +[892,914].map((x,i)=>`<div class="m6steam" style="left:${x-13}px;top:366px;--x:${[-10,6,14][i]}px;animation-delay:${i*1.8}s"></div>`).join('')+'<div class="big theend">The End</div>';
  view.querySelectorAll('.m6puff,.m6ship').forEach(x=>later(()=>x.remove(),700));view.insertBefore(h,view.querySelector('.go'));view.querySelector('.ending')?.classList.add('gone');
@@ -795,7 +798,7 @@ function opWear(m,k,card,was,now,off){const slot=ITEMS[k].s,[x,y,w,h]=ICON[slot]
  const foot=()=>{opDust(m.offsetLeft+m.offsetWidth/2,m.offsetTop+m.offsetHeight*.97,5,1,m);opThud(.4)};
  if(off){dress(now);fly(0,1,430);RIG.act(m,'opTwirl');spin(1,480,26);opLook(fx,fy,1100,m);opSeq([[480,()=>{foot();RIG.act(m,'giggle')}]]);return}
  dress(was);RIG.act(m,'opReach');opLook(fx,fy,300,m);fly(1,0,400);
- opSeq([[200,()=>opLook(cx,cy-60,300,m)],[395,()=>{dress(now);RIG.act(m,'opThunk');opStars(cx,cy,9,150,m,26);opTone(784,0,.12,'triangle');opTone(1175,.08,.2,'triangle')}],[620,()=>{RIG.act(m,'opTwirl');spin(2,700,46)}],[1310,()=>{foot();show()}],[3300,()=>RIG.act(m,'yes')]])}
+ opSeq([[200,()=>opLook(cx,cy-60,300,m)],[395,()=>{dress(now);RIG.act(m,'opThunk');opStars(cx,cy,9,150,m,26);opTone(784,0,.12,'triangle',.05);opTone(1175,.08,.2,'triangle',.05)}],[620,()=>{RIG.act(m,'opTwirl');spin(2,700,46)}],[1310,()=>{foot();show()}],[3300,()=>RIG.act(m,'yes')]])}
 // One new item for each finished episode. The class tries them on, then chooses.
 function outfit(){clear();const line='Choose one thing to wear!';let pick='',on={...S.worn},sure=false;const m=hero(()=>line,110,210,310);
  el('div','bubble',line,'left:470px;top:120px;width:762px;padding:18px 34px');const g=el('div','items'),go=el('button','go','Wear it!','left:740px;top:530px;height:76px');go.hidden=true;
@@ -977,8 +980,8 @@ function born23(e,m,won){RIG.focus=false;if(calm23.matches){e.innerHTML=egg(5);w
   bit(POW23,ex23(0)-190,ey23(-20)-190,380,380,[{transform:'scale(.25)',opacity:1},{transform:'scale(1) rotate(12deg)',opacity:.95,offset:.4},{transform:'scale(1.15) rotate(20deg)',opacity:0}],340,{back:1,ease:'ease-out'});
   SHELL23.forEach(([p,x,y,vx,vy,r,back],k)=>bit(shard23(p),980,236,230,299,toss23(vx,vy,r,back?900:ey23(118)-ey23(y)+k%3*9,2300),2300,{back,css:`transform-origin:${(x+100)/2}% ${(y+130)/2.6}%`}));chips23(-62,4,4);chips23(62,4,4)},1000);
  later(()=>{RIG.mood(e,'rest');RIG.act(e,'peekround');tone(1320,0,.1,'sine',.06)},1500);
- later(()=>{RIG.lookAt(m,3000,e);RIG.mood(e,'wow',480);RIG.mood(m,'wow',480);tone(988,0,.16,'sine',.1)},2350);
- later(()=>{RIG.mood(e,'love',1300);RIG.mood(m,'love',1300);RIG.lookAt(e,3000,m);hearts23(ex23(0),244,4);hearts23(300,250,4);[784,988,1175].forEach((f,k)=>tone(f,k*.09,.3,'triangle',.1))},2750);
+ later(()=>{RIG.lookAt(m,3000,e);RIG.mood(e,'wow',480);RIG.mood(m,'wow',480);tone(988,0,.16,'sine',.04)},2350);
+ later(()=>{RIG.mood(e,'love',1300);RIG.mood(m,'love',1300);RIG.lookAt(e,3000,m);hearts23(ex23(0),244,4);hearts23(300,250,4);[784,988,1175].forEach((f,k)=>tone(f,k*.09,.3,'triangle',.04))},2750);
  later(()=>{RIG.mood(e,'happy');RIG.mood(m,'happy');play23(e,'jump');RIG.act(m,'cheer')},3500)}
 
 // Episode 4: the numbers stay on the floor while the boxes move. In the last round the dragon hides in a box too.
@@ -1247,13 +1250,13 @@ function reward(){clear();inGame=false;mood_();const won=!run.practice&&!S.done.
  hero(()=>line,60,230,270);let box;if(run.ep===1)shutLunch(box=stand(60,el('div','lunch')));el('div','bubble',line,'left:390px;top:190px;width:400px');
  const gift=!run.practice&&!S.picks[run.ep];el('button','go',gift?'Choose an outfit!':run.ep===6?'Launch!':'What happens next?','left:390px;top:490px;height:76px;padding:0 34px;font-size:30px').onclick=gift?outfit:cliff;
  bar(`Our rocket: ${n} of 6 parts found`,n,6);if(n<6)mood_('quiet');
- const m=e1Me(),party=()=>{fanfare();cheer(true);RIG.mood(m,'proud');RIG.mood(m,'joy',2600);e1Burst(965,330,12,{speed:640,size:40,ms:1300});e1Burst(205,400,10,{from:-Math.PI,to:0,speed:640,size:34,ms:1200,wait:120});[300,1000,1700].forEach(t=>e1Go(box,E1_HOP,520,{delay:t}));later(()=>{RIG.lookAt(ship,1700,m);RIG.mood(m,'love',1700)},2700);later(()=>RIG.act(m,'jump'),4600)};
- if(!won||e1Still.matches){ship.querySelector('.pop')?.classList.remove('pop');party();later(()=>say(line),800);return}
+ const m=e1Me(),party=()=>{cheer(true);RIG.mood(m,'proud');RIG.mood(m,'joy',2600);e1Burst(965,330,12,{speed:640,size:40,ms:1300});e1Burst(205,400,10,{from:-Math.PI,to:0,speed:640,size:34,ms:1200,wait:120});[300,1000,1700].forEach(t=>e1Go(box,E1_HOP,520,{delay:t}));later(()=>{RIG.lookAt(ship,1700,m);RIG.mood(m,'love',1700)},2700);later(()=>RIG.act(m,'jump'),4600)};
+ if(!won||e1Still.matches){ship.querySelector('.pop')?.classList.remove('pop');fanfare();party();later(()=>say(line),800);return}
  // The new part comes flying in and hits the rocket with its whole weight. First the look, then the crash, then the party.
  const part=ship.querySelector('.pop'),[x,y,r,z]=E1_ARRIVE[n-1],T=560,HIT=220+T;part.setAttribute('class','ep1-part');
  e1Go(part,[{transform:`translate(${x}px,${y}px) rotate(${r}deg) scale(${z})`,opacity:0},{opacity:1,offset:.12},{transform:'none',opacity:1}],T,{delay:220,easing:'cubic-bezier(.45,.05,.9,.55)'});
  RIG.mood(m,'e1-eager');RIG.look(...e1Spot(965+x*1.4,Math.max(20,330+y*1.4)),420,m);[0,1,2,3].forEach(i=>tone(900-i*150,.22+i*.13,.12,'sine',.07));later(()=>RIG.lookAt(ship,900,m),440);
- later(()=>{tone(62,0,.35,'sine',.5);tone(120,0,.12,'square',.14);e1Go(ship.firstChild,e1Squash(1.12,.86),720);e1Go(part,[{transform:'none'},{transform:'scale(1.16,.84)',offset:.2},{transform:'scale(.94,1.08)',offset:.5},{transform:'none'}],480);e1Go(box,E1_HOP,480);
+ later(()=>{fanfare();tone(62,0,.35,'sine',.5);tone(120,0,.12,'square',.14);e1Go(ship.firstChild,e1Squash(1.12,.86),720);e1Go(part,[{transform:'none'},{transform:'scale(1.16,.84)',offset:.2},{transform:'scale(.94,1.08)',offset:.5},{transform:'none'}],480);e1Go(box,E1_HOP,480);
   e1Burst(965,560,8,{shape:'puff',colours:['#fff3e2','#ffe2b8'],from:-Math.PI*1.02,to:Math.PI*.02,speed:380,g:30,size:70,ms:800});RIG.act(m,'e1-amazed')},HIT);
  later(party,HIT+850);later(()=>say(line),HIT+900)}
 const E1_HOP=[{transform:'none'},{transform:'scale(1.12,.84)',offset:.14},{transform:'translateY(-26px) scale(.95,1.07)',offset:.45,easing:'ease-in'},{transform:'scale(1.13,.84)',offset:.76},{transform:'none'}];
@@ -1343,7 +1346,7 @@ function launch6(sound){const st=$('stage'),box=el('div','m6ship launch6');box.i
  const y=560,A=[],B=[];for(let i=0;i<9;i++){const d=i%3-1;A.push([640+d*34,y-2,150+(i%4)*16,d*(90+i*17),-8-(i%3)*10,1220+i*165,1700+i*50])}
  for(let i=0;i<9;i++){const d=i%2?1:-1,w=i>>1;B.push([640+d*(20+w*8),y-22,240+(i%4)*36,i<8?d*(70+w*82):0,-34-(i%3)*26,2820+i*36,2700+i*50])}for(let i=0;i<4;i++)B.push([640+(i%2?14:-14),440-i*104,190-i*14,i%2?34:-34,24,3420+i*250,1900]);
  puffs(A,box);puffs(B,box);puffs([[590,y+22,150,-120,-4,1500,2000],[690,y+22,150,120,-4,1650,2000]],null);
- later(()=>{for(let i=0;i<8;i++)tone(62+i*13,i*.13,.5,'sawtooth',.12);thud(.45)},2850);
+ later(()=>{for(let i=0;i<8;i++)tone(62+i*13,i*.13,.5,'sawtooth',.05);thud(.45)},2850);
  later(()=>{st.classList.remove('flying');homecoming()},5400);
  el('button','go','Watch again','right:48px;top:112px;height:60px;width:200px;padding:0;font-size:26px;background:#ffd34d').onclick=cliff}
 
