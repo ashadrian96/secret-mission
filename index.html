@@ -375,10 +375,7 @@ function cheer(big){const k=mood++%4;RIG.focus=false;react(big?['cheer','dance',
 
 // Friends in the story
 const art=(f,x,y,w,h)=>`<image href="art/${f}.webp" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="none"/>`;
-function zip(n){const p=(i,f)=>`<g ${i<n?'':'opacity=".22"'}${i===n-1?' class="pop"':''}>${art('zip-'+f,-91.7,-112,183.4,224)}</g>`;
- return '<svg viewBox="-90 -112 180 224" aria-hidden="true">'+p(2,'left')+p(3,'right')+p(4,'feet')+p(0,'ant')+art('zip-body',-91.7,-112,183.4,224)
- +(n>1?`<g class="zeyes${n===2?' pop':''}" fill="#6cf0c8"><ellipse cx="-19" cy="-39" rx="8.5" ry="10"/><ellipse cx="19" cy="-39" rx="8.5" ry="10"/></g>`+(n>4?'<path d="M-9-22Q0-15 9-22" stroke="#6cf0c8" stroke-width="3.500" fill="none" stroke-linecap="round"/>':'')
-  :'<path d="M-26-47L-12-31M-12-47L-26-31M12-47L26-31M26-47L12-31" stroke="#ff9d9d" stroke-width="4.500" stroke-linecap="round"/>')+'</svg>'}
+function zip(n){return '<svg viewBox="-90 -112 180 224" aria-hidden="true">'+zipInner(n)+'</svg>'}
 const DRAGON=`<svg viewBox="-80 -84 160 168" aria-hidden="true">${dragonInner()}</svg>`;
 // The egg is a puppet too: it rolls on its round bottom and has eyes that peep out of the hole. n = cracks so far, fresh = the newest crack opens now.
 const CRACKS=[[[[0,-124],[-9,-108],[7,-95],[-11,-80],[3,-68],[-4,-55]],[[-11,-80],[-27,-77],[-37,-63]],[[7,-95],[22,-90],[28,-79]]],
