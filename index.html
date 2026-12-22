@@ -192,6 +192,13 @@ small{font-weight:400;font-size:16px}input[type=checkbox]{width:26px;height:26px
 .homecoming .table{inset:0}.table svg.paint{clip-path:polygon(690px 438px,1110px 438px,1184px 550px,1184px 610px,616px 610px,616px 550px)}
 .table img.paint{clip-path:polygon(690px 437px,733px 437px,733px 428px,753px 428px,754px 437px,766px 438px,766px 418px,774px 406px,776px 401px,787px 401px,790px 408px,797px 418px,797px 440px,807px 440px,806px 430px,822px 434px,840px 436px,855px 440px,866px 440px,868px 430px,855px 424px,856px 416px,868px 414px,872px 407px,900px 403px,925px 405px,936px 390px,947px 391px,946px 398px,937px 412px,948px 417px,949px 425px,938px 430px,937px 438px,966px 438px,966px 430px,985px 427px,1000px 427px,1010px 416px,1018px 418px,1012px 430px,1011px 438px,1026px 438px,1026px 418px,1032px 408px,1036px 401px,1046px 401px,1050px 408px,1056px 418px,1056px 438px,1063px 438px,1063px 425px,1080px 425px,1081px 437px,1110px 438px,1125px 442px,1178px 488px,1184px 550px,1156px 552px,1156px 606px,1128px 606px,1128px 552px,1114px 552px,1114px 568px,1092px 568px,1092px 548px,714px 548px,714px 568px,692px 568px,692px 548px,676px 548px,676px 604px,650px 604px,650px 552px,618px 548px,630px 490px)}
 .homecoming .theend{top:96px;animation:none}.mitt{animation:mitt .7s ease-in-out 1s 9 alternate;transform-origin:-88px 22px}@keyframes mitt{from{transform:rotate(-9deg)}to{transform:rotate(13deg)}}
+/* Episodes 2 and 3: acting */
+.bit23{position:absolute;pointer-events:none!important;will-change:transform}.fixing .pop{animation:none}
+.eg-hot{opacity:0}.hot .eg-hot{animation:ep23-hot 1s ease-in both}@keyframes ep23-hot{0%,35%{opacity:0}60%{opacity:.7}70%{opacity:.35}100%{opacity:1}}
+.eg-run{animation:ep23-run .05s linear both}@keyframes ep23-run{from{opacity:0}}
+.eg-peep{animation:ep23-peep .5s cubic-bezier(.3,1.5,.5,1) 1.05s both}@keyframes ep23-peep{from{transform:translateY(58px)}}
+.eg-rise{animation:ep23-rise .62s linear both;transform-origin:0 60px}@keyframes ep23-rise{0%{transform:translateY(46px) scale(.62,.4);animation-timing-function:cubic-bezier(.1,.7,.4,1)}38%{transform:translateY(-16px) scale(.9,1.14);animation-timing-function:ease-in-out}62%{transform:translateY(4px) scale(1.09,.9);animation-timing-function:ease-in-out}82%{transform:translateY(-2px) scale(.98,1.03)}100%{transform:none}}
+.eg-low{animation:ep23-low .6s ease-out both;transform-origin:0 126px}@keyframes ep23-low{0%{transform:scale(1.1,.86)}25%{transform:rotate(-5deg)}50%{transform:rotate(4deg)}75%{transform:rotate(-2deg)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.box{transition:left .95s ease-in-out!important}}
 </style></head><body>
 <div id="stage">
@@ -370,9 +377,30 @@ function zip(n){const p=(i,f)=>`<g ${i<n?'':'opacity=".22"'}${i===n-1?' class="p
  +(n>1?`<g class="zeyes${n===2?' pop':''}" fill="#6cf0c8"><ellipse cx="-19" cy="-39" rx="8.5" ry="10"/><ellipse cx="19" cy="-39" rx="8.5" ry="10"/></g>`+(n>4?'<path d="M-9-22Q0-15 9-22" stroke="#6cf0c8" stroke-width="3.500" fill="none" stroke-linecap="round"/>':'')
   :'<path d="M-26-47L-12-31M-12-47L-26-31M12-47L26-31M26-47L12-31" stroke="#ff9d9d" stroke-width="4.500" stroke-linecap="round"/>')+'</svg>'}
 const DRAGON=`<svg viewBox="-80 -84 160 168" aria-hidden="true">${art('dragon',-84,-84,168,168)}</svg>`;
-const CRACKS=['M0-120L-14-92L8-74L-6-52','M-70-10L-44-22L-30 0L-8-12','M70-4L46 8L34-14L12 2','M-30 60L-12 38L6 56L24 34'];
-function egg(n){if(n>4)return '<svg viewBox="-100 -130 200 260" aria-hidden="true"><g class="pop"><g transform="translate(0 -30) scale(1.08)">'+DRAGON.replace(/<\/?svg[^>]*>/g,'')+'</g></g>'+art('egg-low',-90,-126,180,253)+'</svg>';
- return '<svg viewBox="-100 -130 200 260" aria-hidden="true">'+art('egg',-90,-126,180,253)+(n===4?'<ellipse cy="-26" rx="40" ry="24" fill="#241d4f"/><circle cx="-15" cy="-26" r="10" fill="#fff"/><circle cx="15" cy="-26" r="10" fill="#fff"/><circle cx="-13" cy="-25" r="5" fill="#241d4f"/><circle cx="17" cy="-25" r="5" fill="#241d4f"/>':'')+CRACKS.slice(0,n).map(d=>`<path d="${d}" stroke="#4a2f45" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>`).join('')+'</svg>'}
+// The egg is a puppet too: it rolls on its round bottom and has eyes that peep out of the hole. n = cracks so far, fresh = the newest crack opens now.
+const CRACKS=[[[[0,-124],[-9,-108],[7,-95],[-11,-80],[3,-68],[-4,-55]],[[-11,-80],[-27,-77],[-37,-63]],[[7,-95],[22,-90],[28,-79]]],
+ [[[-82,-13],[-70,-10],[-63,-27],[-51,-19],[-43,-31]],[[-63,-27],[-69,-43],[-60,-57]],[[-70,-10],[-66,8],[-75,20]]],
+ [[[82,4],[71,-9],[62,5],[52,-9],[43,-5]],[[62,5],[57,22],[67,35]],[[71,-9],[74,-27],[64,-38]]],
+ [[[-12,5],[-22,20],[-9,31],[-17,48]],[[20,2],[29,17],[19,29],[27,44]],[[-22,20],[-38,24],[-44,36]]]],
+ HOLE23='-45,-31 -34,-47 -17,-42 -4,-57 12,-44 31,-51 43,-34 36,-17 45,-4 21,3 6,-5 -12,7 -27,-5 -42,-9',
+ // The top of the shell in six big pieces: outline, middle, and how each one flies (sideways, up, turn, behind the cards).
+ SHELL23=[['0,-127 -45,-104 -74,-55 -40,-48 -14,-60 -8,-95',-32,-84,-360,-900,-420,1],['0,-127 45,-104 74,-50 38,-44 12,-58 -8,-95',32,-84,150,-980,380,1],['-74,-55 -91,-5 -91,31 -57,51 -44,10 -40,-20 -40,-48',-66,-4,-190,-560,-260,1],
+  ['74,-50 91,-5 91,31 61,51 46,14 40,-16 38,-44',66,-2,95,-560,250,0],['-42,-6 -57,51 -30,25 0,54 0,6 -20,0',-26,26,-22,-280,-110,0],['0,6 0,54 30,25 61,51 46,14 22,-2',30,26,62,-350,200,0]];
+// A crack is a thin wedge23 that gets narrower. It is cut in three, so it can run across the shell.
+const wedge23=(pts,w)=>{const N=pts.length-1,L=[],R=[];pts.forEach(([x,y],i)=>{const a=pts[Math.max(0,i-1)],b=pts[Math.min(N,i+1)],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1,k=w*(1-i/N*.85)/2,nx=-(b[1]-a[1])/l*k,ny=(b[0]-a[0])/l*k;L.push([x+nx,y+ny]);R.push([x-nx,y-ny])});
+ return L.slice(1).map((_,i)=>'M'+[L[i],L[i+1],R[i+1],R[i]].map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')+'Z')};
+const crackArt23=(c,fresh)=>{const d=[[],[],[]];c.forEach((pts,k)=>wedge23(pts,k?6:9).forEach((q,i)=>d[Math.min(2,k?i+1:Math.floor(i/2))].push(q)));
+ return d.map((q,i)=>`<g${fresh?` class="eg-run" style="animation-delay:${.24+i*.07}s"`:''}><path d="${q.join('')}" transform="translate(2 2.500)" fill="#fffaf0" stroke="#fffaf0"/><path d="${q.join('')}" fill="#4a2f45" stroke="#4a2f45" stroke-width="1.500" stroke-linejoin="round"/></g>`).join('')};
+const PEEPER23=x=>`<g class="eg-eye" transform="translate(${x} -25)"><ellipse rx="12" ry="13" fill="#fff"/><g class="eg-p"><circle r="7.500" fill="#5a2330"/><circle r="4.500" fill="#241330"/><circle cx="2.500" cy="-3" r="2.600" fill="#fff"/></g></g>`;
+function egg(n,fresh){if(n>4)return `<svg viewBox="-100 -130 200 260" aria-hidden="true"><path d="M-88 34Q0 8 88 34Q0 66-88 34Z" fill="#8f6f58"/><g class="${fresh?'eg-rise':''}">${DRAGON.replace('<svg','<svg x="-86.4" y="-120.7" style="width:172.8px;height:181.4px;overflow:visible"')}</g><g class="${fresh?'eg-low':''}"><path d="M-86 34L-57 53L-30 28L0 56L30 28L61 53L86 34C86 90 48 123 0 123S-86 90-86 34Z" fill="#e6cfae"/>${art('egg-low',-90,-126,180,253)}</g></svg>`;
+ return `<svg viewBox="-100 -130 200 260" aria-hidden="true"><g class="rig" data-rig="egg" data-n="${n}"><g class="eg"><path d="M0-122C44-122 86-42 86 28C86 90 48 123 0 123S-86 90-86 28C-86-42-44-122 0-122Z" fill="#f3e4c8"/>${art('egg',-90,-126,180,253)}`
+ +CRACKS.slice(0,n).map((c,i)=>crackArt23(c,fresh&&i===n-1)).join('')
+ +(n===4?`<g${fresh?' class="eg-run" style="animation-delay:.3s"':''}><polygon points="${HOLE23}" fill="#fffaf0" stroke="#4a2f45" stroke-width="4" stroke-linejoin="round"/><polygon points="${HOLE23}" transform="translate(1.500 1.500) scale(.9 .88)" fill="#241330"/><clipPath id="eghole"><polygon points="${HOLE23}" transform="translate(1.500 1.500) scale(.9 .88)"/></clipPath><g clip-path="url(#eghole)"><g class="${fresh?'eg-peep':''}"><g class="eg-look"><ellipse cy="-8" rx="38" ry="34" fill="#6d2a3c"/>${PEEPER23(-16)}${PEEPER23(16)}</g></g></g></g>`
+  +`<g class="eg-hot" fill="#ffe27a" stroke="#ffe27a" stroke-width="3">${CRACKS.flat().map(p=>`<path d="${wedge23(p,6).join('')}"/>`).join('')}</g>`:'')+'</g></g></svg>'}
+RIG.kinds.egg={make(g){return{root:g.querySelector('.eg'),look:g.querySelector('.eg-look'),eyes:[...g.querySelectorAll('.eg-eye')],pups:[...g.querySelectorAll('.eg-p')]}},
+ // p.x is used as extra tilt in degrees. The egg rolls, so tilting also moves it along the floor.
+ draw(n,p){const f=v=>v.toFixed(2),a=p.lean*.9+p.x+Math.sin(p.t*39)*p.open*1.8,sx=1+p.sq*.8;n.root.setAttribute('transform',`translate(${f(a*1.48)} ${f(p.y)}) rotate(${f(a)} 0 42) translate(0 127) scale(${f(sx)} ${f(1/sx)}) translate(0 -127)`);
+  if(!n.look)return;n.look.setAttribute('transform',`translate(${f(p.lx*6)} ${f(p.ly*4+p.open*3)})`);const o=Math.max(.07,1-Math.max(p.lid,p.joy*.8));n.eyes.forEach((e,i)=>e.setAttribute('transform',`translate(${i?16:-16} -25) scale(1 ${f(o)})`));n.pups.forEach(e=>e.setAttribute('transform',`translate(${f(p.lx*4)} ${f(p.ly*4)}) scale(${f(p.pup)})`))}};
 // ---- Story props. Each painted picture in art/ has a simple drawing here, used if the picture is missing.
 const HANDLE='<path d="M48 40V30Q48 24 54 24H76Q82 24 82 30V40" stroke="#1f5fa8" stroke-width="6" fill="none"/>',CATCH='<rect x="57" y="55" width="16" height="15" rx="4" fill="#ffd34d" stroke="#a9761a" stroke-width="2"/>';
 const SPARE={
@@ -517,34 +545,124 @@ function next(label,fn){const n=el('button','go',label,NEXT);n.onclick=fn;if(lab
 function auto(n){quiet(()=>{if(!n.isConnected)return;if(document.querySelector('dialog[open]'))auto(n);else n.click()},5000,12000,s=>{if(n.isConnected)view.querySelectorAll('.card.right').forEach(c=>c.classList.toggle('your',s>600))})}
 const first=o=>`It starts with “${o.w[0]}”.`;
 
+// ---- Acting for Episodes 2 and 3. Everything here is decoration on top of the game: the answer, the words and Next never wait for it.
+const calm23=matchMedia('(prefers-reduced-motion:reduce)');
+Object.assign(RIG.moods,{hope23:{smile:.45,brow:-.55,pup:1.18,head:4,al:[44,-30],ar:[-44,-30]},
+ hold23:{smile:.05,brow:.95,pup:1.3,sq:-.08,lid:0,al:[46,-52],ar:[-46,-52]}});
+Object.assign(RIG.moves,{
+ // Zip tries each new part.
+ tryant:[1500,(u,q)=>{const f=Math.sin(u*Math.PI);q.ly=-.9*f;q.head+=Math.sin(u*Math.PI*6)*13*f;q.lean+=Math.sin(u*Math.PI*6)*5*f;q.buzz=1;q.brow=.8;q.smile=.7}],
+ tryeyes:[1700,(u,q)=>{q.lid=u<.12?1:u>.2&&u<.26?1:0;q.pup=1.3;q.brow=.9;q.lx=u<.3?0:u<.5?-1:u<.72?1:-.8;q.head=q.lx*7;q.smile=u<.5?.4:1;q.open=u>.6?.4:.15}],
+ tryleft:[1700,(u,q)=>{const f=Math.min(1,u*7)*Math.min(1,(1-u)*6);q.al=[-24*f+Math.sin(u*34)*20*f,-104*f];q.lx=u<.45?-.9:0;q.ly=u<.45?-.6:0;q.head-=6*f;q.smile=1;q.brow=.7;q.open=.3*f;q.dy-=Math.abs(Math.sin(u*17))*5*f}],
+ tryboth:[1700,(u,q)=>{if(u<.35){const f=Math.min(1,u*9);q.ar=[24*f+Math.sin(u*40)*16,-104*f];q.lx=.9;q.ly=-.5;q.brow=.8}else{const v=(u-.35)/.65,c=Math.abs(Math.sin(v*Math.PI*5));q.al=[74-c*42,-62];q.ar=[-74+c*42,-62];q.dy-=c*8;q.dsq+=.05*(1-c);q.joy=1;q.open=.4}q.smile=1}],
+ // The egg: a kick from inside, stronger with every crack. Then a small nudge, and the shaking before it opens.
+ eggkick:[1500,(u,q,s)=>{const n=+s.el.dataset.n||1,A=[0,9,13,17,20][n];if(u<.13){q.dsq+=.15*Math.sin(u/.13*Math.PI/2);return}const v=(u-.13)/.87,e=Math.exp(-3.2*v);q.dx+=A*e*Math.sin(v*Math.PI*(5+n));q.dsq-=.13*Math.exp(-9*v)*Math.cos(v*30);if(v<.26)q.dy-=(8+n*4)*4*(v/.26)*(1-v/.26);if(n>2&&v>.55)q.dx+=Math.sin(u*150)*(n-1.6)*Math.sin((v-.55)/.45*Math.PI)}],
+ eggnudge:[900,(u,q,s)=>{q.dx+=(1.6+(+s.el.dataset.n||0)*.9)*Math.exp(-3*u)*Math.sin(u*Math.PI*5)}],
+ eggswell:[1100,(u,q)=>{const k=Math.max(0,(u-.42)/.58);q.dsq-=.1*Math.min(1,u*3)-.1*k;q.dx+=Math.sin(u*170)*k*k*7;q.lid=u>.12&&u<.3?1:0;q.pup=1.35;q.lx=u<.35?-.8:0}],
+ peekround:[900,(u,q)=>{q.lx=u<.12?0:u<.52?.95:-.5;q.ly=u<.52?-.15:.1;q.head=q.lx*9;q.brow=.6;q.pup=1.1;q.smile=.35}]});
+const boss23=()=>view.querySelector('.mascot');
+// A little piece that flies and is then thrown away. back = behind the words and cards.
+function bit(html,x,y,w,h,frames,ms,o={}){if(calm23.matches)return;const b=document.createElement('div');b.className='bit23';b.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h}px;`+(o.css||'');b.innerHTML=html;if(o.back)G.b.before(b);else view.append(b);b.animate(frames,{duration:ms,delay:o.wait||0,fill:'both',easing:o.ease||'linear'});later(()=>b.remove(),ms+(o.wait||0)+60);return b}
+// Thrown with real weight: up, down, a bounce or two, then it lies still and fades. fall = how far below the start the floor is.
+function toss23(vx,vy,turn,fall,ms){const F=[],N=36,dt=ms/1000/N;let x=0,y=0,r=0;for(let i=0;i<=N;i++){const u=i/N;F.push({transform:`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${r.toFixed(1)}deg)`,opacity:u<.86?1:(1-u)/.14});for(let k=0;k<4;k++){const d=dt/4;vy+=2700*d;x+=vx*d;y+=vy*d;r+=turn*d;if(y>fall){y=fall;vy=vy>160?-vy*.34:0;vx*=.55;turn*=.4}}}return F}
+const POW23='<svg viewBox="-50 -50 100 100"><path d="M0-50L9-14L36-36L14-9L50 0L14 9L36 36L9 14L0 50L-9 14L-36 36L-14 9L-50 0L-14-9L-36-36L-9-14Z" fill="#fff3b8"/></svg>',LOVE23='<svg viewBox="-16 -16 32 32"><path d="M0 13C-22-2-13-16-5-13Q-1-12 0-7Q1-12 5-13C13-16 22-2 0 13Z" fill="#ff5f86" stroke="#fff" stroke-width="2.500"/></svg>';
+function sparks23(x,y,n=8,c='#ffe27a',back){bit(POW23,x-45,y-45,90,90,[{transform:'scale(.2)',opacity:1},{transform:'scale(1.15) rotate(20deg)',opacity:1,offset:.35},{transform:'scale(.5) rotate(40deg)',opacity:0}],300,{back});
+ for(let i=0;i<n;i++){const a=i*360/n+Math.random()*24,d=62+Math.random()*34;bit('',x-13,y-3,26,6,[{transform:`rotate(${a}deg) translateX(12px) scaleX(.3)`,opacity:1},{transform:`rotate(${a}deg) translateX(${d*.75}px) scaleX(1.1)`,opacity:1,offset:.4},{transform:`rotate(${a}deg) translateX(${d}px) scaleX(.1)`,opacity:.6}],360,{css:`border-radius:3px;background:${i%2?'#fff':c}`,ease:'ease-out',back})}}
+function hearts23(x,y,n=4){for(let i=0;i<n;i++){const s=i%2?1:-1,w=26+i%3*8;bit(LOVE23,x-w/2+s*(14+i*9),y,w,w,[{transform:'translateY(16px) scale(0)',opacity:1},{transform:`translate(${s*6}px,-8px) scale(1.25)`,offset:.2,opacity:1},{transform:`translate(${s*-5}px,-34px) scale(1)`,offset:.6,opacity:1},{transform:`translate(${s*7}px,-62px) scale(.8)`,opacity:0}],1300,{wait:i*110,ease:'ease-out',back:1})}}
+// The lights of the place go down for a moment. It lies under everything on the screen, so words and cards stay bright.
+function dip23(ms,dark){if(calm23.matches)return;const d=document.createElement('div');d.className='bit23';d.style.cssText='inset:0;background:#0b0722';view.prepend(d);d.animate([{opacity:0},{opacity:dark,offset:.2},{opacity:dark,offset:.72},{opacity:0}],{duration:ms,fill:'both'});later(()=>d.remove(),ms+60)}
+// A push on the whole picture, for example when a part hits. It also moves a picture that is not a puppet.
+const shove23=(b,x,y,r)=>calm23.matches||b.firstElementChild.animate([{transform:'none'},{transform:`translate(${x}px,${y}px) rotate(${r}deg)`,offset:.22},{transform:`translate(${-x*.4}px,${-y*.3}px) rotate(${-r*.45}deg)`,offset:.55},{transform:'none'}],{duration:380,easing:'ease-out'});
+const HOP23=[{transform:'none'},{transform:'scale(1.1,.86)',offset:.18},{transform:'translateY(-44px) scale(.95,1.07)',offset:.48},{transform:'scale(1.12,.85)',offset:.78},{transform:'none'}];
+const play23=(b,m,ms=800)=>{if(b.querySelector('.rig'))RIG.act(b,m);else if(!calm23.matches){b.firstElementChild.style.transformOrigin='50% 100%';b.firstElementChild.animate(HOP23,ms)}};
+// The class is about to answer: the hero goes back to how the story feels now, not to an empty face.
+const feel23=(m,k)=>quiet(()=>{if(m.isConnected&&held.length===0&&RIG.focus)RIG.mood(m,k)},1500,7100,()=>{});
+
+// Zip's parts in the order they come: picture, its middle, where it joins on, which way the hit pushes him, what he tries, what the hero does.
+const ZPART23=[['ant',0,-92,0,-76,0,9,0,'tryant','yes'],['',0,-39,0,-39,0,-5,-5,'tryeyes','jump'],['left',-61,45,-36,12,12,0,5,'tryleft','wave'],['right',61,45,36,12,-12,0,-5,'tryboth','clap'],['feet',0,89,0,72,0,-12,0,'','']];
+const zx23=x=>940+(x+90)*1.3333,zy23=y=>240+(y+112)*1.3393;
+// The new part jumps out from behind the card, turns in the air and clunks on. then() runs when it hits.
+function flyPart23(i,z,then){const[f,x,y,jx,jy,px,py,pr]=ZPART23[i],on=()=>{z.innerHTML=zip(i+1);then()};z.classList.add('fixing');if(calm23.matches)return on();
+ const X=700-zx23(x),Y=400-zy23(y),up=i<2?.3:1,T=(k,h,s,r)=>`translate(${(X*k).toFixed(1)}px,${(Y*k+h).toFixed(1)}px) rotate(${r}deg) scale(${s})`,ox=(x+90)/1.8,oy=(y+112)/2.24;
+ bit(`<svg viewBox="-90 -112 180 224" style="overflow:visible;width:100%;height:100%">${f?art('zip-'+f,-91.7,-112,183.4,224):'<g fill="#6cf0c8"><ellipse cx="-19" cy="-39" rx="8.500" ry="10"/><ellipse cx="19" cy="-39" rx="8.500" ry="10"/></g>'}</svg>`,940,240,240,300,
+  [{transform:T(1,0,.5,-300)},{transform:T(.72,-46*up,1.25,-190),offset:.3},{transform:T(.3,-74*up,1.4,-60),offset:.62},{transform:T(.1,-52*up,1.35,-6),offset:.8},{transform:T(0,0,1,0)}],470,{css:`transform-origin:${ox}% ${oy}%`});
+ tone(300,0,.4,'triangle',.05);tone(560,.12,.3,'triangle',.05);
+ later(()=>{on();shove23(z,px,py,pr);sparks23(zx23(jx),zy23(jy));tone(150,0,.09,'square',.2);tone(1250,.02,.07,'square',.09);bit(NUT.replace(/"62"/g,'"24"'),zx23(jx)-11,zy23(jy)-11,22,22,toss23(jx<0?-70:80,-430,500,zy23(112)-zy23(jy)-8,1100),1100,{css:'transform-origin:50% 50%'})},470)}
+
 // Episode 2: Zip often says the wrong word. Rounds 3 and 4 are listening only. In round 5 Zip looks at our own character.
 function fixZip(i=0){const last=i===4,o=last?null:deal(1)[0],truth=!last&&(i===0||(i===3&&Math.random()<.5));
  const said=last?'robot':truth?o.w:shuffle(words.filter(x=>x.w!==o.w))[0].w,line=last?'It is a robot!':`It is the ${said}!`,answer=last?`It is ${S.nick}!`:`It is the ${o.w}!`;
  scene(canHear(line,.55)&&(i===2||i===3)?'Listen to Zip! Is Zip right?':`Zip says: “${line}”`,line,.55);
- const c=el('div','card',null,'position:absolute;left:430px;top:246px;width:310px;height:290px'),p=document.createElement('span'),w=document.createElement('b');
+ G.b.style.zIndex=1;const c=el('div','card',null,'position:absolute;z-index:1;left:430px;top:246px;width:310px;height:290px'),p=document.createElement('span'),w=document.createElement('b');
  if(last){p.innerHTML=heroSvg();p.firstChild.style.cssText='width:175px;height:210px;overflow:visible'}else{p.className='pic';p.textContent=o.p;p.style.fontSize='150px'}
  w.style.minHeight='42px';c.append(p,w);
  const z=prop(zip(i),940,240,240,300,'Hear Zip again');z.onclick=()=>say(line,.55);
  const pos=(x,wd)=>`left:${x}px;top:552px;height:60px;width:${wd}px;padding:0;font-size:28px;`;
  const yes=el('button','go','Yes, it is!',pos(400,230)+'background:#5fd39b'),no=el('button','go',"No, it isn't!",pos(650,250)),again=el('button','go','Listen again',pos(960,210)+'background:#ffd34d');
  again.onclick=()=>say(line,.55);const drop=()=>[yes,no,again].forEach(x=>x.remove());
- const fix=()=>{setWord(w,last?S.nick:o.w);c.classList.add('right');z.innerHTML=zip(i+1);rebar(`Zip: ${i+1} of 5 parts fixed`,i+1,5);
-  win(truth?`Yes, it is the ${o.w}!`:answer);next(last?'We did it!':'Next',()=>last?yourTurn():fixZip(i+1));if(last)z.classList.add('spin')};
+ // The hero starts worried and gets more hopeful with every part. Zip gets less sad.
+ const m=boss23(),mine=['worry','worry','hope23','hope23','happy'][i],his=['sad','worry','worry','rest','happy'][i];RIG.mood(m,mine);RIG.mood(z,his);RIG.lookAt(z,2200,m);
+ const won=()=>win(truth?`Yes, it is the ${o.w}!`:answer);
+ const fix=()=>{setWord(w,last?S.nick:o.w);c.classList.add('right');rebar(`Zip: ${i+1} of 5 parts fixed`,i+1,5);next(last?'We did it!':'Next',()=>last?yourTurn():fixZip(i+1));
+  if(last)return powerUp23(z,m,won);
+  won();RIG.mood(m,'hope23',480);RIG.act(m,'point');RIG.lookAt(z,2600,m);RIG.look(560,390,420,z);
+  flyPart23(i,z,()=>{const[,,,,,,,,his,mine]=ZPART23[i];RIG.mood(z,i?'happy':'rest');play23(z,his);RIG.act(m,mine);RIG.mood(m,'happy',3200);if(!i)later(()=>{sparks23(zx23(0),zy23(-98),6,'#6cf0c8',1);tone(1560,0,.3,'sine',.07)},420);later(()=>{RIG.lookAt(m,1800,z);RIG.lookAt(z,1800,m)},1500)})};
  const oops=()=>hint(last?'Look again. Is that a robot?':`Look again. ${first(o)}`);
  yes.onclick=()=>{if(!truth)return oops();drop();fix()};
- no.onclick=()=>{if(truth)return oops();drop();react('hop');tell(last?'Silly Zip! Who is it?':'Silly Zip! What is it?');const r=next('Reveal',()=>{r.remove();fix()})};
- bar(`Zip: ${i} of 5 parts fixed`,i,5);sayFirst([yes,no])}
+ no.onclick=()=>{if(truth)return oops();drop();react('hop');RIG.act(z,'oops');tell(last?'Silly Zip! Who is it?':'Silly Zip! What is it?');const r=next('Reveal',()=>{r.remove();fix()})};
+ bar(`Zip: ${i} of 5 parts fixed`,i,5);sayFirst([yes,no]);feel23(m,mine)}
+// The last part: his feet click on, the lights go down, light climbs up through him, his eyes flicker on, his first hop, and then he sees his friend.
+function powerUp23(z,m,won){RIG.focus=false;if(calm23.matches){z.innerHTML=zip(5);won();RIG.mood(z,'happy');RIG.mood(m,'happy');return}
+ const rig=()=>z.querySelector('.rig');RIG.mood(m,'hope23');RIG.act(m,'point');RIG.lookAt(z,2400,m);
+ flyPart23(4,z,()=>{const s=z.firstElementChild;RIG.mood(z,'sleepy',900);RIG.mood(m,'hold23',1300);RIG.act(m,'land');dip23(1250,.8);tone(190,.05,.45,'triangle',.16);tone(95,.25,.5,'triangle',.18);
+  s.animate([{opacity:1},{opacity:.42,offset:.13},{opacity:.42,offset:.36},{opacity:.7,offset:.5},{opacity:.5,offset:.56},{opacity:.9,offset:.66},{opacity:.62,offset:.7},{opacity:1,offset:.78},{opacity:1}],{duration:1250});
+  const full=RIG.moves.powerup&&rig(),meet=full?2350:1850;if(full)RIG.act(z,'powerup');
+  // A ring of light climbs from the floor to the antenna: one half behind him, one half in front.
+  [['M12 34A118 24 0 0 1 248 34',1],['M12 34A118 24 0 0 0 248 34',0]].forEach(([d,back])=>{const r=bit(`<svg viewBox="0 0 260 68" style="width:260px;height:68px"><path d="${d}" fill="none" stroke="#6cf0c8" stroke-width="13" stroke-linecap="round" opacity=".55"/><path d="${d}" fill="none" stroke="#f2fffb" stroke-width="5" stroke-linecap="round"/></svg>`,930,490,260,68,[{transform:'translateY(6px) scale(.2)',opacity:0},{transform:'translateY(0) scale(1)',opacity:1,offset:.22},{transform:'translateY(-120px) scale(.86)',opacity:1,offset:.6},{transform:'translateY(-232px) scale(.6)',opacity:1,offset:.9},{transform:'translateY(-256px) scale(.05)',opacity:0}],640,{wait:300,ease:'ease-in'});if(back)z.before(r)});
+  for(let i=0;i<8;i++)bit('',955+i*29,520,9,9,[{transform:'translateY(0) scale(0)',opacity:1},{transform:'translateY(-60px) scale(1)',opacity:1,offset:.3},{transform:`translateY(${-190-i%3*36}px) scale(.3)`,opacity:0}],620,{wait:330+i*37%190,css:'border-radius:50%;background:#aef9e2'});
+  [330,440,550,660,770,880].forEach((t,k)=>tone([262,330,392,523,659,784][k],t/1000,.16,'triangle',.11));
+  later(()=>{sparks23(zx23(0),zy23(-98),8,'#6cf0c8',1);tone(1568,0,.35,'sine',.12)},930);
+  later(()=>{RIG.mood(z,'wow',500);if(!full)play23(z,'jump');RIG.act(m,'startle');won();RIG.act(m,'startle');RIG.mood(m,'wow',900)},1200);
+  // He sees his friend.
+  later(()=>{RIG.lookAt(m,2600,z);RIG.lookAt(z,2600,m);RIG.mood(z,'love',900);RIG.mood(m,'love',900);hearts23(zx23(0),250,3);hearts23(300,250,3)},meet);
+  later(()=>{RIG.mood(z,'happy');RIG.mood(m,'happy');play23(z,'cheer',900);RIG.act(m,'cheer')},meet+600)})}
 
 // Episode 3: each right answer cracks the egg. In the last round the baby asks for the word itself.
 function hatch(i=0){const last=i===4,set=deal([2,3,3,4,4][i]),o=set[0],ask=last?`I want the ${o.w}, please!`:`Which one is the ${o.w}?`,pitch=last?2:undefined;let done=false;
- scene(!canHear(ask,pitch)?ask:last?'The egg is talking! What does it want?':'Listen! Which picture is it?',ask,pitch);
- const g=el('div','row hidewords n'+set.length),e=prop(egg(i),980,236,230,300,'Hear it again');if(last)e.classList.add('wiggle');e.onclick=()=>say(ask,pitch);
+ const first23=!canHear(ask,pitch)?ask:last?'The egg is talking! What does it want?':'Listen! Which picture is it?';scene(first23,ask,pitch);G.b.style.zIndex=1;
+ const g=el('div','row hidewords n'+set.length),e=prop(egg(i),980,236,230,300,'Hear it again');e.onclick=()=>say(ask,pitch);
  const again=next('Listen again',()=>say(ask,pitch));again.style.background='#ffd34d';
+ // Now and then the baby moves a little. It moves more when there are more cracks.
+ const m=boss23(),mine=['think','hope23','hope23','hope23','love'][i];if(i)RIG.mood(m,mine);RIG.lookAt(e,1800,m);RIG.lookAt(m,2600,e);(function nudge(t){later(()=>{if(done)return;if(!talking)RIG.act(e,'eggnudge');nudge(5200)},t)})(700);
  shuffle(set).forEach(c=>{const k=wordCard(c,g);k.onclick=()=>{if(done)return;
   if(c!==o){k.classList.add('wrong');hint('Not that one. Listen again!',`That is the ${c.w}. ${ask}`);return}
-  done=true;again.remove();g.classList.remove('hidewords');k.classList.add('right');e.innerHTML=egg(i+1);tone(900,.1,.06,'square',.12);tone(700,.2,.06,'square',.12);
-  win(last?'Hello, baby dragon!':`Yes! It is the ${o.w}!`);rebar(`Egg: ${i+1} of 5 cracks`,i+1,5);next(last?'We did it!':'Next',()=>last?yourTurn():hatch(i+1))}});
- bar(`Egg: ${i} of 5 cracks`,i,5);sayFirst([...g.children])}
+  done=true;again.remove();g.classList.remove('hidewords');k.classList.add('right');rebar(`Egg: ${i+1} of 5 cracks`,i+1,5);
+  if(last){G.b.textContent=first23;born23(e,m,()=>win('Hello, baby dragon!'))}else{win(`Yes! It is the ${o.w}!`);crack23(i+1,e,m)}
+  next(last?'We did it!':'Next',()=>last?yourTurn():hatch(i+1))}});
+ bar(`Egg: ${i} of 5 cracks`,i,5);sayFirst([...g.children]);if(i)feel23(m,mine)}
+const ex23=x=>980+(x+100)*1.15,ey23=y=>236.5+(y+130)*1.15;
+const shard23=(pts,cls='')=>{const id='sh'+(shard23.n=(shard23.n||0)+1);return `<svg viewBox="-100 -130 200 260" style="width:230px;height:299px;overflow:visible"><clipPath id="${id}"><polygon points="${pts}"/></clipPath><g clip-path="url(#${id})"><rect x="-100" y="-130" width="200" height="260" fill="#f3e4c8"/>${art('egg',-90,-126,180,253)}</g><polygon points="${pts}" fill="none" stroke="#7d5f4a" stroke-width="4" stroke-linejoin="round"/></svg>`};
+// Small chips23 of shell jump off where the crack starts and drop to the floor.
+function chips23(x,y,n){for(let k=0;k<n;k++){const s=9+Math.random()*9,d=x<-20?-1:x>20?1:k%2?1:-1;const F=toss23(d*(12+Math.random()*50),-200-Math.random()*170,d*500,ey23(124)-ey23(y)+Math.random()*14,1200);F[0].opacity=0;bit('<svg viewBox="0 0 20 20" style="width:100%;height:100%"><path d="M2 5L13 1L19 12L8 19Z" fill="#fff3dc" stroke="#7d5f4a" stroke-width="2.500" stroke-linejoin="round"/></svg>',ex23(x)-s/2,ey23(y)-s/2,s,s,F,1200,{wait:250+k*22})}}
+// One crack: it crouches, kicks, the crack runs over the shell, chips23 fall. The hero feels each one differently.
+function crack23(n,e,m){e.innerHTML=egg(n,true);RIG.act(e,'eggkick');RIG.mood(m,'hold23',300);RIG.act(m,'land');RIG.lookAt(e,3000,m);tone(900,.24,.06,'square',.12);tone(700,.33,.06,'square',.12);tone(110,.2,.12,'triangle',.3);
+ const[x,y]=[[0,-118],[-84,-14],[84,2],[0,-30]][n-1];chips23(x,y,n+2);
+ later(()=>{const[a,f]=[['startle','wow'],['jump','happy'],['giggle','love'],['startle','wow']][n-1];RIG.act(m,a);RIG.mood(m,f,n===4?2400:2000)},300);
+ if(n<4)return;
+ // A piece falls out. It is dark inside... and somebody looks back.
+ const F=toss23(46,-420,260,ey23(118)-ey23(-26),1700);F[0].opacity=0;bit(shard23(HOLE23),980,236,230,299,F,1700,{wait:300,css:'transform-origin:50% 40%'});
+ later(()=>{RIG.mood(e,'wow',2200);RIG.lookAt(m,2600,e);tone(880,0,.12,'sine',.07);tone(1175,.1,.16,'sine',.07)},1150);
+ later(()=>{RIG.act(m,'wave');RIG.mood(m,'love',2400)},1700)}
+// The egg opens: everybody holds their breath, it shakes, it bursts, the baby comes up, blinks, looks round and finds a friend.
+function born23(e,m,won){RIG.focus=false;if(calm23.matches){e.innerHTML=egg(5);won();RIG.mood(e,'happy');RIG.mood(m,'love',4000);return}
+ RIG.mood(m,'hold23');RIG.lookAt(e,3000,m);RIG.act(e,'eggswell');e.classList.add('hot');dip23(1250,.62);tone(660,0,.16,'sine',.1);[.45,.58,.69,.78,.86,.93].forEach((t,k)=>tone(120+k*26,t,.07,'triangle',.18+k*.03));
+ later(()=>{e.classList.remove('hot');e.innerHTML=egg(5,true);RIG.mood(e,'sleepy');won();RIG.act(m,'startle');RIG.mood(m,'wow',1300);tone(85,0,.3,'triangle',.4);tone(1100,0,.05,'square',.14);tone(760,.05,.06,'square',.12);
+  bit(POW23,ex23(0)-190,ey23(-20)-190,380,380,[{transform:'scale(.25)',opacity:1},{transform:'scale(1) rotate(12deg)',opacity:.95,offset:.4},{transform:'scale(1.15) rotate(20deg)',opacity:0}],340,{back:1,ease:'ease-out'});
+  SHELL23.forEach(([p,x,y,vx,vy,r,back],k)=>bit(shard23(p),980,236,230,299,toss23(vx,vy,r,back?900:ey23(118)-ey23(y)+k%3*9,2300),2300,{back,css:`transform-origin:${(x+100)/2}% ${(y+130)/2.6}%`}));chips23(-62,4,4);chips23(62,4,4)},1000);
+ later(()=>{RIG.mood(e,'rest');RIG.act(e,'peekround');tone(1320,0,.1,'sine',.06)},1500);
+ later(()=>{RIG.lookAt(m,3000,e);RIG.mood(e,'wow',480);RIG.mood(m,'wow',480);tone(988,0,.16,'sine',.1)},2350);
+ later(()=>{RIG.mood(e,'love',1300);RIG.mood(m,'love',1300);RIG.lookAt(e,3000,m);hearts23(ex23(0),244,4);hearts23(300,250,4);[784,988,1175].forEach((f,k)=>tone(f,k*.09,.3,'triangle',.1))},2750);
+ later(()=>{RIG.mood(e,'happy');RIG.mood(m,'happy');play23(e,'jump');RIG.act(m,'cheer')},3500)}
 
 // Episode 4: the numbers stay on the floor while the boxes move. In the last round the dragon hides in a box too.
 const COLOURS=[['red','#ee4b40','#a92a22'],['blue','#3f97f0','#1f5fa8'],['yellow','#ffd34d','#c98a12']];
