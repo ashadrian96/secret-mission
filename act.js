@@ -40,7 +40,8 @@ const IDLE=['wave','lookround','stretch','giggle','think'];
 
 const all=document.getElementsByClassName('rig'),state=new WeakMap(),armK={hero:1,zip:.6,dragon:.4},jumpK={hero:1,zip:.8,dragon:.62};
 // Spring: s = [value, speed]
-const spring=(s,to,w,z,dt)=>{s[1]+=(w*w*(to-s[0])-2*z*w*s[1])*dt;s[0]+=s[1]*dt;return s[0]};
+// Small steps, so a slow computer with long frames never makes a spring overshoot and explode.
+const spring=(s,to,w,z,dt)=>{const n=Math.ceil(dt/.012)||1,h=dt/n;for(let i=0;i<n;i++){s[1]+=(w*w*(to-s[0])-2*z*w*s[1])*h;s[0]+=s[1]*h}if(!(Math.abs(s[0])<1e4)){s[0]=to;s[1]=0}return s[0]};
 const SP={sq:[13,.55],lean:[9,.5],head:[10,.5],lx:[17,.75],ly:[17,.75],joy:[22,1],brow:[17,.65],pup:[15,.55],open:[26,.9],smile:[15,.7],lid:[24,1],buzz:[8,1],alx:[13,.55],aly:[13,.55],arx:[13,.55],ary:[13,.55]};
 const BASE={sq:0,lean:0,head:0,lx:0,ly:0,joy:0,brow:0,pup:1,open:0,smile:.6,lid:0,buzz:0};
 function born(el){const kind=el.dataset.rig,k=R.kinds[kind];if(!k)return null;const seed=Math.random(),b=el.closest('.mascot,.prop,.cast'),now=performance.now(),s={el,k,kind,seed,n:k.make(el),sp:{},mood:el.dataset.mood||'rest',until:0,act:null,blink:now+800+seed*3000,shut:0,glance:now+600+seed*1500,gx:0,gy:0,idle:now+5000+seed*7000,look:null,lag:[0,0],py:0,pl:0,host:b,main:!!b&&b.classList.contains('mascot')&&!b.classList.contains('prop'),prop:!!b&&b.classList.contains('prop'),sh:b&&b.previousElementSibling&&b.previousElementSibling.classList.contains('under')?b.previousElementSibling:null};
