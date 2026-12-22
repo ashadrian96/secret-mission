@@ -33,7 +33,7 @@ Every episode ends with **Your turn**: a character asks the class one question a
 - Open **Settings** to change the team name, the words (3 to 8) and the story lines.
 - **Practice run** lets you try an episode without changing the class's progress.
 - Progress is saved only in the browser you play in. Nothing is sent anywhere.
-- To play without internet, choose **Code → Download ZIP**, unzip it and open `index.html`. Keep `voices.js` and the `art` folder next to it.
+- To play without internet, choose **Code → Download ZIP**, unzip it and open `index.html`. Keep all the other files and the `art` folder next to it.
 
 ## Files
 
@@ -42,6 +42,8 @@ Every episode ends with **Your turn**: a character asks the class one question a
 | `index.html` | The whole game: design, characters and code |
 | `teacher-guide.html` | Learning standards, how to run an episode, and a checklist to print |
 | `art/` | The logo, painted places, characters and story objects |
+| `act.js` | How the characters act: feelings, blinking, talking, jumping |
+| `dragon.js`, `zip.js` | The dragon and Zip as puppets with moving parts |
 | `voices.js` | The recorded voices (large, not made to be edited) |
 | `images/` | Pictures for this page |
 
@@ -56,9 +58,10 @@ Everything is plain HTML, CSS and JavaScript, with no build step and no librarie
 | Colours, sizes, animations | the `<style>` block |
 | Painted places | `art/ep1.webp` to `ep6.webp` (1280 × 720) |
 | Glowing lights and fireflies | `PLACE`, `setPlace` |
-| Characters | `CHARS`, `EYES`, `SMILE`, `heroArt` |
+| Characters | `CHARS`, `heroArt`, and `R.kinds.hero` in `act.js` |
+| Feelings and moves | `R.moods` and `R.moves` in `act.js` |
 | Clothes | `ITEMS`, `OFFERS` |
-| Robot, dragon, egg | `zip`, `DRAGON`, `egg`, and their pictures in `art/` |
+| Robot, dragon, egg | `zip.js`, `dragon.js`, `egg`, and their pictures in `art/` |
 | Title screen | `title` |
 | The questions in Your turn | `TURN` |
 | The ending at home | `HOME`, `homecoming` |
