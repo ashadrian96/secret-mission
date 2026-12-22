@@ -17,6 +17,9 @@ window.zipInner=n=>{n=clamp(Math.round(+n||0),0,5);
  +`<g${n===2?' class="pop"':''}><g class="r-face">${eye(-19,n>1)}${eye(19,n>1)}<path class="r-m" d="M-9-22Q0-15 9-22" stroke="${LED}" stroke-width="3.500" fill="none" stroke-linecap="round" stroke-linejoin="round"${n>4?'':' display="none"'}/></g></g></g></g>`
  +`<g class="r-b3">${p(2,arm('l','f'))}${p(3,arm('r','f'))}</g></g></g>`};
 
+// The same parts one by one, for when each new part flies onto him in Episode 2.
+window.zipPart={ant:pic('bulb')+pic('dome'),left:pic('fore-l')+pic('hand-l')+pic('arm-l'),right:pic('fore-r')+pic('hand-r')+pic('arm-r'),feet:pic('leg-l')+pic('leg-r')};
+
 // ---- Arms: two bones from the shoulder. Worked out for the left arm, the right one is its mirror.
 const S=[-38.1,19.2],E=[-62.8,38.6],W=[-67.6,54],H=[-69.8,66.2],L1=Math.hypot(E[0]-S[0],E[1]-S[1]),L2=Math.hypot(H[0]-E[0],H[1]-E[1]),A0=Math.atan2(E[1]-S[1],E[0]-S[0])*DEG,F0=Math.atan2(H[1]-E[1],H[0]-E[0])*DEG,wrap=a=>((a+180)%360+360)%360-180;
 function drawArm(n,i,off,works,both,dt){const s=i?1:-1,a=n.arms[i],k=works?1:.3,tx=H[0]-off[0]*s*1.5*k,ty=H[1]+off[1]*(off[1]<0?1.8-both*.55:1)*k,dx=tx-S[0],dy=ty-S[1],d=clamp(Math.hypot(dx,dy),15,(L1+L2)*.965),base=Math.atan2(dy,dx)*DEG;

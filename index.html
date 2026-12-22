@@ -271,7 +271,7 @@ small{font-weight:400;font-size:16px}input[type=checkbox]{width:26px;height:26px
 </div>
 
 <dialog id="dlg"><form id="form"><h2>Teacher settings</h2>
- <label>Class team name<input name="team" maxlength="32" required></label>
+ <label>Class team name<input name="team" maxlength="24" required></label>
  <label>Mission Captain <small>(first name only, or leave empty)</small><input name="captain" maxlength="20"></label>
  <h3>Lesson words</h3>
  <label>3 to 8 words, one per line <small>(word, space, picture. Press Windows + . for pictures)</small><textarea name="words" rows="7" required></textarea></label>
@@ -307,6 +307,8 @@ const OLD=['','It is Zip, my robot friend! Zip lost some things. Can you help?',
 let S={team:'1A Space Explorers',captain:'',words:'apple 🍎\nbanana 🍌\negg 🥚\nbread 🍞\nmilk 🥛\ncake 🍰',parts:0,episode:0,practice:false,char:'',nick:'',owned:[],worn:{},picks:{},lines:EP.map(e=>[e.open,e.end])};
 try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');S={...S,...d};
  if(!d.lines){if(d.problem)S.lines[0][0]=d.problem;if(d.ending)S.lines[0][1]=d.ending}}catch(e){}
+// A save from an older version can miss some lines or be past the last episode.
+S.lines=EP.map((e,i)=>(S.lines||[])[i]||[e.open,e.end]);S.episode=Math.max(1,Math.min(6,+S.episode||1));
 OLD.forEach((o,i)=>{if(o&&S.lines[i][0]===o)S.lines[i][0]=EP[i].open});
 // ---- Painted places. g = glowing lights [x, y, size], f = fireflies [x, y].
 const PLACE=[{g:[[80,415,230],[915,495,250]],f:[[300,560],[470,470],[700,520],[1010,360],[1180,520]]},
@@ -334,7 +336,9 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const parse=t=>t.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const i=l.lastIndexOf(' ');return i<1||/^[\w'-]+$/.test(l.slice(i+1))?null:{w:l.slice(0,i).trim(),p:l.slice(i+1)}});
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 let words=parse(S.words), timers=[];
-const later=(f,ms)=>timers.push(setTimeout(function run(){if(document.querySelector('dialog[open]'))timers.push(setTimeout(run,250));else f()},ms));
+// While a box (settings, leave) is open, everything waits. Afterwards each step still comes at its own time and in the right order.
+let off=0,since=0;new MutationObserver(()=>{const o=document.querySelector('dialog[open]');if(o&&!since)since=Date.now();else if(!o&&since){off+=Date.now()-since;since=0}}).observe(document.body,{subtree:true,attributeFilter:['open']});
+const later=(f,ms)=>{const was=off,due=(since||Date.now())+ms;timers.push(setTimeout(function run(){const left=due+off-was-Date.now();if(document.querySelector('dialog[open]'))timers.push(setTimeout(run,100));else if(off>was&&left>1)timers.push(setTimeout(run,left));else f()},ms))};
 
 // Voice: recorded lines come first. Words or lines without a recording use the computer's own English voice.
 let voice=null;
@@ -722,7 +726,7 @@ const opOwn=e=>{const r=e.querySelector('.rig');return r&&OPMOVE[r.dataset.id]||
 addEventListener('pointermove',e=>{const T=opTitle,n=performance.now();if(!T||!T.ready||n-T.moved<90)return;T.moved=n;RIG.look(e.clientX,e.clientY,1100)});
 addEventListener('pointerdown',e=>{const T=opTitle;if(!T||!T.ready||!view.contains(e.target)&&e.target.closest('button,dialog'))return;const c=T.cast.find(c=>{const b=c.getBoundingClientRect();return e.clientX>b.left&&e.clientX<b.right&&e.clientY>b.top&&e.clientY<b.bottom});if(!c||T.b.contains(e.target))return;RIG.act(c,opOwn(c));opTone(520,0,.12);opTone(780,.08,.16)});
 
-function hello(){$('stage').classList.remove('titled');clear('home');inGame=false;pool=[];run={ep:S.episode,practice:S.practice};setPlace(run.ep);mood_();if(!S.char)return choose();const e=EP[run.ep-1],open=S.lines[run.ep-1][0];
+function hello(){opTitle=null;$('stage').classList.remove('titled');clear('home');inGame=false;pool=[];run={ep:S.episode,practice:S.practice};setPlace(run.ep);mood_();if(!S.char)return choose();const e=EP[run.ep-1],open=S.lines[run.ep-1][0];
  $('team').textContent=S.team;$('captain').textContent='Captain '+S.captain;$('captain').hidden=!S.captain;
  $('ep').textContent=`Episode ${run.ep}: ${e.t}`;if(run.practice){const s=document.createElement('span');s.className='practice';s.textContent='  (Practice)';$('ep').append(s)}
  const line=`Hello, ${name()}! ${open}`;
@@ -904,7 +908,7 @@ const zx23=x=>940+(x+90)*1.3333,zy23=y=>240+(y+112)*1.3393;
 // The new part jumps out from behind the card, turns in the air and clunks on. then() runs when it hits.
 function flyPart23(i,z,then){const[f,x,y,jx,jy,px,py,pr]=ZPART23[i],on=()=>{z.innerHTML=zip(i+1);then()};z.classList.add('fixing');if(calm23.matches)return on();
  const X=700-zx23(x),Y=400-zy23(y),up=i<2?.3:1,T=(k,h,s,r)=>`translate(${(X*k).toFixed(1)}px,${(Y*k+h).toFixed(1)}px) rotate(${r}deg) scale(${s})`,ox=(x+90)/1.8,oy=(y+112)/2.24;
- bit(`<svg viewBox="-90 -112 180 224" style="overflow:visible;width:100%;height:100%">${f?art('zip-'+f,-91.7,-112,183.4,224):'<g fill="#6cf0c8"><ellipse cx="-19" cy="-39" rx="8.500" ry="10"/><ellipse cx="19" cy="-39" rx="8.500" ry="10"/></g>'}</svg>`,940,240,240,300,
+ bit(`<svg viewBox="-90 -112 180 224" style="overflow:visible;width:100%;height:100%">${f?zipPart[f]:'<g fill="#6cf0c8"><ellipse cx="-19" cy="-39" rx="8.500" ry="10"/><ellipse cx="19" cy="-39" rx="8.500" ry="10"/></g>'}</svg>`,940,240,240,300,
   [{transform:T(1,0,.5,-300)},{transform:T(.72,-46*up,1.25,-190),offset:.3},{transform:T(.3,-74*up,1.4,-60),offset:.62},{transform:T(.1,-52*up,1.35,-6),offset:.8},{transform:T(0,0,1,0)}],470,{css:`transform-origin:${ox}% ${oy}%`});
  tone(300,0,.4,'triangle',.05);tone(560,.12,.3,'triangle',.05);
  later(()=>{on();shove23(z,px,py,pr);sparks23(zx23(jx),zy23(jy));tone(150,0,.09,'square',.2);tone(1250,.02,.07,'square',.09);bit(NUT.replace(/"62"/g,'"24"'),zx23(jx)-11,zy23(jy)-11,22,22,toss23(jx<0?-70:80,-430,500,zy23(112)-zy23(jy)-8,1100),1100,{css:'transform-origin:50% 50%'})},470)}
@@ -1056,7 +1060,7 @@ function tada4(b){const p=b.querySelector('span'),x=X4[b.dataset.at]+125,m=A45.m
  later(()=>{RIG.act(p,'giggle');RIG.mood(m,'love',500)},1100);
  later(()=>{RIG.mood(m,'happy',3000);RIG.act(m,'cheer');RIG.act(p,'dance');if(!p.querySelector('.rig'))A45.run(p,1900,t=>{const h=Math.abs(Math.sin(t/1900*Math.PI*4));return {transform:A45.at(0,-12,Math.sin(t/1900*Math.PI*4)*8*(1-t/1900),1.45*(1.05-.07*h),1.45*(.95+.08*h))}},{fill:'forwards'})},1500)}
 const X4=[396,688,980];
-function boxes(i=0){const paint=shuffle(COLOURS);const last=i===3,X=X4,set=deal(last?2:3);if(last)set.unshift({w:'dragon',svg:DRAGON});const o=set[0],ask=`Where is the ${o.w}?`;let ready=false,done=false;
+function boxes(i=0){const paint=shuffle(COLOURS);const last=i===3,X=X4,set=last?deal(3).filter(x=>x.w.toLowerCase()!=='dragon').slice(0,2):deal(3);if(last)set.unshift({w:'dragon',svg:DRAGON});const o=set[0],ask=`Where is the ${o.w}?`;let ready=false,done=false;
  scene(last?'Look! The dragon is hiding too!':'Look and remember!');G.b.style.zIndex=5;RIG.focus=true;
  X.forEach((x,n)=>el('div','num','Box '+(n+1),`left:${x}px`));
  const all=shuffle(set).map((c,n)=>{const[colour,c1,c2]=paint[n],b=el('button','card box',null,`left:${X[n]}px;--c:${c1};--d:${c2}`),p=document.createElement('span'),w=document.createElement('b');if(c.svg)p.innerHTML=c.svg;else{p.className='pic';p.textContent=c.p}setWord(w,c.w);b.append(p,w);b.dataset.at=n;b.dataset.colour=colour;b.setAttribute('aria-label',c.w);
@@ -1359,7 +1363,9 @@ $('home').onclick=()=>leave(hello);$('eps').onclick=()=>leave(episodes);
 $('stay').onclick=()=>$('leave').close();$('go').onclick=()=>{$('leave').close();leaving()};
 $('reset').onclick=()=>$('wipe').showModal();$('keep').onclick=()=>$('wipe').close();
 $('wipeit').onclick=()=>{Object.assign(S,{parts:0,done:[],episode:1,char:'',nick:'',owned:[],worn:{},picks:{}});save();$('wipe').close();$('dlg').close();hello()};
-$('gear').onclick=()=>{hush();const f=$('form').elements;FIELDS.forEach(k=>f[k].value=S[k]);f.practice.checked=S.practice;S.lines.forEach((l,i)=>{f['open'+i].value=l[0];f['end'+i].value=l[1]});$('err').textContent='';$('dlg').showModal()};
+// Settings stops the voice. If it was talking in a game, the line is said again after Cancel.
+let cut=false;$('dlg').addEventListener('close',()=>{const m=cut&&inGame&&view.querySelector('.mascot');cut=false;if(m)m.onclick()});
+$('gear').onclick=()=>{cut=talking;hush();const f=$('form').elements;FIELDS.forEach(k=>f[k].value=S[k]);f.practice.checked=S.practice;S.lines.forEach((l,i)=>{f['open'+i].value=l[0];f['end'+i].value=l[1]});$('err').textContent='';$('dlg').showModal()};
 $('cancel').onclick=()=>$('dlg').close();
 $('form').onsubmit=e=>{e.preventDefault();const f=e.target.elements,w=parse(f.words.value);
  if(w.includes(null)){$('err').textContent='Each line needs a word, a space, then a picture. Example: apple 🍎';return}
