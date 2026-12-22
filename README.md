@@ -21,10 +21,6 @@ An English story game for young learners (about 7 to 8 years old). The class pic
 
 ![Episode 6: packing in order](images/game.png)
 
-## The sock hunt
-
-One silly sock turns up in every episode. Let the class spot it: under the blanket (1), on Zip (2), on the baby dragon (3), in the dragon's box (4), on Zip's foot (5) and flying from the rocket (6).
-
 ## For teachers
 
 - Made for one big classroom screen. It works with a mouse or touch.
@@ -38,7 +34,7 @@ One silly sock turns up in every episode. Let the class spot it: under the blank
 | File | What it is |
 |---|---|
 | `index.html` | The whole game: design, characters and code |
-| `art/` | The six painted places, the sock and Zip's hand |
+| `art/` | The six painted places and Zip's hand |
 | `voices.js` | The recorded voices (large, not made to be edited) |
 | `images/` | Pictures for this page |
 
@@ -53,7 +49,6 @@ Everything is plain HTML, CSS and JavaScript, with no build step and no librarie
 | Colours, sizes, animations | the `<style>` block |
 | Painted places | `art/ep1.webp` to `ep6.webp` (1280 × 720) |
 | Glowing lights and fireflies | `PLACE`, `setPlace` |
-| The travelling sock | `SOCK`, `hangSock`, `sockPic` |
 | Characters | `CHARS`, `EYES`, `SMILE`, `heroArt` |
 | Clothes | `ITEMS`, `OFFERS` |
 | Robot, dragon, egg | `zip`, `DRAGON`, `egg` |
@@ -72,4 +67,4 @@ Everything is plain HTML, CSS and JavaScript, with no build step and no librarie
 
 ## Credits
 
-Voices made with [ElevenLabs](https://elevenlabs.io). Background paintings and props made with Google Gemini.
+Voices made with [ElevenLabs](https://elevenlabs.io). Background paintings and Zip's hand made with Google Gemini.
