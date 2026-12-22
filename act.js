@@ -109,7 +109,7 @@ const arm=(S,H,side)=>{const mx=(S[0]+H[0])/2,my=(S[1]+H[1])/2,dx=H[0]-S[0],dy=H
 R.kinds.hero={
  make(g){const a=s=>[...g.querySelectorAll(s)],o=s=>g.querySelector(s),id=g.dataset.id,n={id,root:o('.r-root'),bod:[o('.r-b1'),o('.r-b2'),o('.r-b3')],ears:[o('.r-e0'),o('.r-e1')],feet:[o('.r-f0'),o('.r-f1')],shoes:[...o('.r-shoes').children],cape:o('.r-cape'),tail:a('.r-tail path'),back:a('.r-arms>path'),front:a('.r-front path'),mitt:o('.r-mitt'),face:o('.r-face'),glass:o('.r-glass'),hat:o('.r-hat'),pet:o('.r-pet'),cheek:o('.r-cheek'),arcs:a('.r-arc'),brows:a('.r-brow'),m:o('.r-m'),tongue:o('.r-tongue'),teeth:o('.r-teeth'),skin:o('.r-body').getAttribute('fill')};
   n.eyes=a('.r-eye').map(e=>({g:e,w:e.querySelector('.w'),p:e.querySelector('.p'),s:e.querySelector('.s'),s2:e.querySelector('.s2'),l:e.querySelector('.l')}));n.eyes.forEach(e=>set(e.l,{fill:n.skin}));return n},
- draw(n,p){const sx=1+p.sq,sy=1/sx,r3=v=>Math.round(v*1000)/1000,air=Math.min(1,-p.y/40);
+ draw(n,p){const dt=Math.min(.05,Math.max(0,p.t-(n.t0||p.t)));n.t0=p.t;const sx=1+p.sq,sy=1/sx,r3=v=>Math.round(v*1000)/1000,air=Math.min(1,-p.y/40);
   set(n.root,{transform:`translate(${r2(p.x)} ${r2(p.y)})`});
   const T=`translate(0 130) rotate(${r2(p.lean)}) skewX(${r2(-p.head*.62)}) scale(${r3(sx)} ${r3(sy)}) translate(0 -130)`;n.bod.forEach(b=>set(b,{transform:T}));
   // feet dangle in the air and stay flat on the ground
@@ -117,7 +117,7 @@ R.kinds.hero={
   // ears, tail and cape trail behind
   const tw=sin(p.t*1.3+p.seed*40)>.985?sin(p.t*40)*7:0;
   [-1,1].forEach((s,i)=>set(n.ears[i],{transform:`rotate(${r2(-p.lag*(s<0?-1:1)*(n.id==='monster'?.12:n.id==='cat'?.35:.85)+p.brow*-3*s+(n.id==='bunny'&&p.brow<0?p.brow*-26*s:0)+(i?tw:0)+sin(p.t*1.7+i)*(n.id==='alien'?4:1.5))} ${(n.id==='alien'?34:44)*s} -80)`}));
-  if(n.tail.length){const w=sin(p.t*(2.2+p.buzz*7))*(14+p.buzz*12),d=`M-66 96Q${r2(-124-w*.2)} ${r2(112-p.lag*.4)} ${r2(-106+w)} ${r2(58+p.lag*1.1)}`;n.tail.forEach(x=>set(x,{d}))}
+  if(n.tail.length){const w=sin(n.ph1=(n.ph1||p.seed*9)+dt*(2.2+p.buzz*7))*(14+p.buzz*12),d=`M-66 96Q${r2(-124-w*.2)} ${r2(112-p.lag*.4)} ${r2(-106+w)} ${r2(58+p.lag*1.1)}`;n.tail.forEach(x=>set(x,{d}))}
   set(n.cape,{transform:`translate(0 -4) skewX(${r2(sin(p.t*1.6)*2.5+p.lean*.5)}) scale(${r3(1+Math.abs(p.lag)*.006)} ${r3(clamp(1-p.lag*.012,.55,1.25))}) translate(0 4)`});
   // arms
   const HL=[-98+p.al[0],82+p.al[1]],HR=[98+p.ar[0],82+p.ar[1]],A=arm([-62,42],HL,-1),B=arm([62,42],HR,1),f0=HL[0]>-70,f1=HR[0]<70;
@@ -138,5 +138,5 @@ R.kinds.hero={
   if(n.id==='bunny')set(n.teeth,{d:`M-8 ${r2(y0+top*(o<.06?.8:.5))}V${r2(y0+top*.5+12)}H8V${r2(y0+top*(o<.06?.8:.5))}M0 ${r2(y0+top*.5+1)}V${r2(y0+top*.5+12)}`,display:p.smile>-.1?'inline':'none'});
   if(n.id==='monster')set(n.teeth,{d:o>.12?`M-20 ${r2(y0+2)}L-14 ${r2(y0+13)}L-8 ${r2(y0+2+top*.4)}ZM20 ${r2(y0+2)}L14 ${r2(y0+13)}L8 ${r2(y0+2+top*.4)}Z`:''});
   // the little pet hops along in its own time
-  set(n.pet,{transform:`translate(0 ${r2(-Math.abs(sin(p.t*(2+p.buzz*5)))*(2+p.buzz*16)-p.y*.55)}) rotate(${r2(sin(p.t*3)*4)} 112 138)`})}};
+  set(n.pet,{transform:`translate(0 ${r2(-Math.abs(sin(n.ph2=(n.ph2||p.seed*9)+dt*(2+p.buzz*5)))*(2+p.buzz*16)-p.y*.55)}) rotate(${r2(sin(p.t*3)*4)} 112 138)`})}};
 })();
