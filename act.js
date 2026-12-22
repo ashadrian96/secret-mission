@@ -3,7 +3,7 @@
 // RIG.act(who,'jump') plays a move once. RIG.mood(who,'worry',ms) sets a feeling. RIG.look(x,y,ms) makes everyone look at a point on the page.
 window.RIG=window.RIG||{kinds:{}};
 (()=>{
-const R=window.RIG,calm=matchMedia('(prefers-reduced-motion:reduce)'),sin=Math.sin,PI=Math.PI,clamp=(v,a,b)=>v<a?a:v>b?b:v,r2=v=>Math.round(v*100)/100,ease=u=>u<0?0:u>1?1:u*u*(3-2*u);
+const R=window.RIG,calm=matchMedia('(prefers-reduced-motion:reduce)'),sin=Math.sin,PI=Math.PI,clamp=(v,a,b)=>v<a?a:v>b?b:v,r2=v=>Math.round(v*10)/10,ease=u=>u<0?0:u>1?1:u*u*(3-2*u);
 // ---- Feelings: what differs from rest.
 R.moods={rest:{},
  happy:{smile:1,brow:.3,pup:1.08},
@@ -59,8 +59,9 @@ let ear=null,wave=null,level=0;
 R.ear=ac=>{if(!ear||ear.context!==ac){ear=ac.createAnalyser();ear.fftSize=512;wave=new Float32Array(512)}return ear};
 const loud=()=>{if(!ear)return 0;ear.getFloatTimeDomainData(wave);let s=0;for(let i=0;i<512;i+=2)s+=wave[i]*wave[i];return Math.sqrt(s/256)};
 
-let last=0;
-function frame(now){requestAnimationFrame(frame);if(document.hidden)return;const dt=Math.min(.034,(now-last)/1000||.016);last=now;
+// Quiet moments run at 30 pictures a second, action at full speed. A slow computer gets 30 for everything.
+let last=0,seen=0,slow=0,busy=false;
+function frame(now){requestAnimationFrame(frame);if(document.hidden)return;const gap=now-seen;seen=now;slow+=((gap>26&&gap<200?1:0)-slow)*.03;if(now-last<(busy&&slow<.5?0:30))return;busy=false;const dt=Math.min(.04,(now-last)/1000||.016);last=now;
  const v=document.getElementById('view'),on=v&&v.classList.contains('talk'),other=v&&v.classList.contains('other');
  let l=on?loud():0;if(on&&l<.0005&&!(ear&&R.live))l=.045+.05*Math.max(0,sin(now/62)*sin(now/171));level+=(l-level)*(l>level?.55:.25);const mouth=clamp((level-.008)*9,0,1);
  for(let i=0;i<all.length;i++){const el=all[i],s=state.get(el)||born(el);if(!s)continue;step(s,now,dt,on&&(other?s.prop:s.main)?mouth:-1)}}
@@ -75,7 +76,7 @@ function step(s,now,dt,talk){const t=now/1000,q={...BASE,al:[0,0],ar:[0,0],shake
  if(now>s.blink){s.shut=now+110;s.blink=now+(Math.random()<.2?260:1700+Math.random()*3200)}
  // Talking: the mouth follows the sound, the body follows the rhythm
  if(talk>=0){q.open=Math.max(talk,.04);q.smile=Math.max(q.smile,.35);q.head+=sin(t*5.2)*3.5*talk+sin(t*1.7)*3;q.dsq-=talk*.035;q.al[1]-=22+sin(t*3.1)*18;q.al[0]-=6;q.ar[1]-=14+sin(t*2.6+2)*16;q.brow+=.25+talk*.3}
- if(s.act){const u=Math.max(0,(now-s.act.at)/s.act.m[0]);if(u>=1)s.act=null;else s.act.m[1](u,q,s)}
+ if(s.act||talk>=0||Math.abs(s.lag[1])>60)busy=true;if(s.act){const u=Math.max(0,(now-s.act.at)/s.act.m[0]);if(u>=1)s.act=null;else s.act.m[1](u,q,s)}
  else if(now>s.idle){s.idle=now+8000+Math.random()*9000;if(!R.focus&&talk<0&&s.mood==='rest'){const k=IDLE[Math.floor(Math.random()*IDLE.length)];if(k==='think')R.mood(s.el,'think',2200);else R.act(s.el,k);s.idle=now+9000+Math.random()*9000}}
  if(q.shake)q.dx+=sin(t*46)*1.6*q.shake;
  const K=armK[s.kind]||1,J=jumpK[s.kind]||1,o=s.sp,g=(n,to)=>spring(o[n],to,SP[n][0],SP[n][1],dt),still=calm.matches;
@@ -84,12 +85,12 @@ function step(s,now,dt,talk){const t=now/1000,q={...BASE,al:[0,0],ar:[0,0],shake
  // Loose parts trail behind the body and swing when it stops
  const vy=(p.y-s.py)/dt,vl=(p.lean-s.pl)/dt;s.py=p.y;s.pl=p.lean;spring(s.lag,clamp(vy*.05+vl*.16,-34,34),15,.28,dt);p.lag=still?0:clamp(s.lag[0],-42,42);p.vy=vy;
  s.k.draw(s.n,p,s.el);
- if(s.sh){const f=1+p.y/260;s.sh.style.transform=`translateX(${r2(p.x)}px) scale(${r2(clamp(f+p.sq*.4,.45,1.25))})`;s.sh.style.opacity=r2(clamp(f,.35,1))}}
+ if(s.sh){const f=1+p.y/260;s.sh.style.transform=`translateX(${r2(p.x)}px) scale(${Math.round(clamp(f+p.sq*.4,.45,1.25)*100)/100})`;s.sh.style.opacity=r2(clamp(f,.35,1))}}
 requestAnimationFrame(frame);
 addEventListener('pointerdown',e=>R.look(e.clientX,e.clientY,1400),true);
 
 // ---- The four heroes: one bean body, rubber arms, a face that can do anything.
-const INK='#2a1a44',set=(n,o)=>{if(n)for(const k in o)n.setAttribute(k,o[k])},line=(c,w,cls)=>`<path class="${cls}k" stroke="${INK}" stroke-width="${w+8}" fill="none" stroke-linecap="round"/><path class="${cls}c" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`;
+const INK='#2a1a44',set=(n,o)=>{if(!n)return;const c=n._c||(n._c={});for(const k in o){const v=''+o[k];if(c[k]!==v)n.setAttribute(k,c[k]=v)}},line=(c,w,cls)=>`<path class="${cls}k" stroke="${INK}" stroke-width="${w+8}" fill="none" stroke-linecap="round"/><path class="${cls}c" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`;
 const EAR={
  alien:(s,c)=>`<path d="M${34*s} -80Q${50*s}-116 ${60*s}-126" stroke="${INK}" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M${34*s} -80Q${50*s}-116 ${60*s}-126" stroke="${c.d}" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="${62*s}" cy="-130" r="11" fill="#ffd34d"/>`,
  cat:(s,c)=>`<path d="M${76*s}-40L${70*s}-126L${16*s}-84Z" fill="${c.c}"/><path d="M${64*s}-66L${61*s}-106L${36*s}-84Z" fill="#ffb9b9" stroke="none"/>`,
@@ -108,16 +109,16 @@ const arm=(S,H,side)=>{const mx=(S[0]+H[0])/2,my=(S[1]+H[1])/2,dx=H[0]-S[0],dy=H
 R.kinds.hero={
  make(g){const a=s=>[...g.querySelectorAll(s)],o=s=>g.querySelector(s),id=g.dataset.id,n={id,root:o('.r-root'),bod:[o('.r-b1'),o('.r-b2'),o('.r-b3')],ears:[o('.r-e0'),o('.r-e1')],feet:[o('.r-f0'),o('.r-f1')],shoes:[...o('.r-shoes').children],cape:o('.r-cape'),tail:a('.r-tail path'),back:a('.r-arms>path'),front:a('.r-front path'),mitt:o('.r-mitt'),face:o('.r-face'),glass:o('.r-glass'),hat:o('.r-hat'),pet:o('.r-pet'),cheek:o('.r-cheek'),arcs:a('.r-arc'),brows:a('.r-brow'),m:o('.r-m'),tongue:o('.r-tongue'),teeth:o('.r-teeth'),skin:o('.r-body').getAttribute('fill')};
   n.eyes=a('.r-eye').map(e=>({g:e,w:e.querySelector('.w'),p:e.querySelector('.p'),s:e.querySelector('.s'),s2:e.querySelector('.s2'),l:e.querySelector('.l')}));n.eyes.forEach(e=>set(e.l,{fill:n.skin}));return n},
- draw(n,p){const sx=1+p.sq,sy=1/sx,air=Math.min(1,-p.y/40);
+ draw(n,p){const sx=1+p.sq,sy=1/sx,r3=v=>Math.round(v*1000)/1000,air=Math.min(1,-p.y/40);
   set(n.root,{transform:`translate(${r2(p.x)} ${r2(p.y)})`});
-  const T=`translate(0 130) rotate(${r2(p.lean)}) skewX(${r2(-p.head*.62)}) scale(${r2(sx)} ${r2(sy)}) translate(0 -130)`;n.bod.forEach(b=>set(b,{transform:T}));
+  const T=`translate(0 130) rotate(${r2(p.lean)}) skewX(${r2(-p.head*.62)}) scale(${r3(sx)} ${r3(sy)}) translate(0 -130)`;n.bod.forEach(b=>set(b,{transform:T}));
   // feet dangle in the air and stay flat on the ground
   [-1,1].forEach((s,i)=>{const f=`rotate(${r2(s*air*22+p.lag*.3*air)})`,x=s*(32+p.sq*16),y=128+air*9;set(n.feet[i],{transform:`translate(${r2(x)} ${r2(y)}) ${f} translate(${-32*s} -128)`});set(n.shoes[i],{transform:`translate(${r2(x)} ${r2(y)}) ${f}`})});
   // ears, tail and cape trail behind
   const tw=sin(p.t*1.3+p.seed*40)>.985?sin(p.t*40)*7:0;
   [-1,1].forEach((s,i)=>set(n.ears[i],{transform:`rotate(${r2(-p.lag*(s<0?-1:1)*(n.id==='monster'?.12:n.id==='cat'?.35:.85)+p.brow*-3*s+(n.id==='bunny'&&p.brow<0?p.brow*-26*s:0)+(i?tw:0)+sin(p.t*1.7+i)*(n.id==='alien'?4:1.5))} ${(n.id==='alien'?34:44)*s} -80)`}));
   if(n.tail.length){const w=sin(p.t*(2.2+p.buzz*7))*(14+p.buzz*12),d=`M-66 96Q${r2(-124-w*.2)} ${r2(112-p.lag*.4)} ${r2(-106+w)} ${r2(58+p.lag*1.1)}`;n.tail.forEach(x=>set(x,{d}))}
-  set(n.cape,{transform:`translate(0 -4) skewX(${r2(sin(p.t*1.6)*2.5+p.lean*.5)}) scale(${r2(1+Math.abs(p.lag)*.006)} ${r2(clamp(1-p.lag*.012,.55,1.25))}) translate(0 4)`});
+  set(n.cape,{transform:`translate(0 -4) skewX(${r2(sin(p.t*1.6)*2.5+p.lean*.5)}) scale(${r3(1+Math.abs(p.lag)*.006)} ${r3(clamp(1-p.lag*.012,.55,1.25))}) translate(0 4)`});
   // arms
   const HL=[-98+p.al[0],82+p.al[1]],HR=[98+p.ar[0],82+p.ar[1]],A=arm([-62,42],HL,-1),B=arm([62,42],HR,1),f0=HL[0]>-70,f1=HR[0]<70;
   [n.back,n.front].forEach((q,k)=>q.forEach((x,i)=>{const L=i<2,vis=(L?f0:f1)===!!k;set(x,{d:L?A:B,display:vis?'inline':'none'})}));
@@ -129,7 +130,7 @@ R.kinds.hero={
   n.eyes.forEach((e,i)=>{set(e.g,{display:happy?'none':'inline'});if(happy)return;const px=5*0+p.lx*9,py=3+p.ly*8,r=13*p.pup;set(e.w,{ry:r2(25*big),rx:r2(25*(2-big)*.5+12.5)});set(e.p,{cx:r2(px),cy:r2(py),r:r2(r)});set(e.s,{cx:r2(px+4.500),cy:r2(py-5),r:r2(4.500*p.pup)});set(e.s2,{cx:r2(px-4),cy:r2(py+5)});set(e.l,{d:lidPath(Math.max(p.lid,p.joy*1.6))})});
   n.arcs.forEach(a=>set(a,{display:happy?'inline':'none'}));
   n.brows.forEach((b,i)=>{const s=i?1:-1,y=-61-Math.max(0,p.brow)*9,inn=p.brow<0?p.brow*9:0,out=p.brow<0?-p.brow*4:0;set(b,{d:`M${s*42} ${r2(y+4+out)}Q${s*30} ${r2(y-4-Math.max(0,p.brow)*3)} ${s*17} ${r2(y+2+inn)}`,opacity:r2(clamp(.35+Math.abs(p.brow),0,1))})});
-  set(n.cheek,{transform:`translate(0 ${r2(-p.joy*4)}) scale(${r2(1+p.joy*.12)})`,opacity:r2(.85+p.joy*.15)});
+  set(n.cheek,{transform:`translate(0 ${r2(-p.joy*4)}) scale(${r3(1+p.joy*.12)})`,opacity:r2(.85+p.joy*.15)});
   // mouth
   const base=n.id==='alien'?.24:n.id==='monster'?.34:0,o=Math.max(p.open,p.smile>.2?base*Math.min(1,p.smile*1.4):0),w=n.id==='monster'?27-p.open*5:19+p.smile*3-p.open*3,y0=(n.id==='cat'||n.id==='bunny'?15:11)-Math.min(0,p.smile)*6,top=p.smile*(o>.1?5:15),bot=Math.max(top,p.smile*13)+o*54,cat=n.id==='cat'&&o<.1&&p.smile>0;
   set(n.m,o<.06?{d:cat?`M${r2(-w)} ${y0-2}Q${r2(-w*.5)} ${r2(y0+12*p.smile)} 0 ${y0-3}Q${r2(w*.5)} ${r2(y0+12*p.smile)} ${r2(w)} ${y0-2}`:`M${r2(-w)} ${r2(y0)}Q0 ${r2(y0+top*1.6)} ${r2(w)} ${r2(y0)}`,fill:'none'}:{d:`M${r2(-w)} ${r2(y0)}Q0 ${r2(y0+top)} ${r2(w)} ${r2(y0)}Q${r2(w*.9)} ${r2(y0+bot*.62)} 0 ${r2(y0+bot*.66)}Q${r2(-w*.9)} ${r2(y0+bot*.62)} ${r2(-w)} ${r2(y0)}Z`,fill:'#5a1436'});
