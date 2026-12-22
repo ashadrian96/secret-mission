@@ -4,7 +4,7 @@ An English story game for young learners (about 7 to 8 years old). The class pic
 
 **▶ [Play the game](https://ashadrian96.github.io/secret-mission/)**
 
-![The menu, with a cat character and the Start mission button](images/menu.png)
+![The title screen with the four characters](images/title.png)
 
 ## The six episodes
 
@@ -17,11 +17,17 @@ An English story game for young learners (about 7 to 8 years old). The class pic
 | 5. Lights Off | Search a dark room with a torch | *It is the cake.* |
 | 6. Time to Fly | Listen and pack the bag in order | *Pack the banana. Then the milk.* |
 
+Every episode ends with **Your turn**: a character asks the class one question about themselves (*What's your name? How old are you?*), and pupils answer in pairs.
+
+![Zip asks: What's your name?](images/turn.png)
+
 ![Choosing an episode](images/episodes.png)
 
-![Episode 6: packing in order](images/game.png)
+![The ending: everyone is home for dinner](images/ending.png)
 
 ## For teachers
+
+**[Teacher guide](https://ashadrian96.github.io/secret-mission/teacher-guide.html)**: KP2027 Tahun 1 learning standards for each episode, what to listen for (PL1 to PL3), and a class checklist to print.
 
 - Made for one big classroom screen. It works with a mouse or touch.
 - Open **Settings** to change the team name, the words (3 to 8) and the story lines.
@@ -34,7 +40,8 @@ An English story game for young learners (about 7 to 8 years old). The class pic
 | File | What it is |
 |---|---|
 | `index.html` | The whole game: design, characters and code |
-| `art/` | The six painted places and Zip's hand |
+| `teacher-guide.html` | Learning standards, how to run an episode, and a checklist to print |
+| `art/` | The logo, painted places, characters and story objects |
 | `voices.js` | The recorded voices (large, not made to be edited) |
 | `images/` | Pictures for this page |
 
@@ -51,7 +58,11 @@ Everything is plain HTML, CSS and JavaScript, with no build step and no librarie
 | Glowing lights and fireflies | `PLACE`, `setPlace` |
 | Characters | `CHARS`, `EYES`, `SMILE`, `heroArt` |
 | Clothes | `ITEMS`, `OFFERS` |
-| Robot, dragon, egg | `zip`, `DRAGON`, `egg` |
+| Robot, dragon, egg | `zip`, `DRAGON`, `egg`, and their pictures in `art/` |
+| Title screen | `title` |
+| The questions in Your turn | `TURN` |
+| The ending at home | `HOME`, `homecoming` |
+| Which words take *a*, *an* or nothing | `COUNT`, `NONE` |
 | Rocket | `PARTS`, `rocket` |
 | Dark room | `ROOM` |
 | Sound effects | `tone`, `ding`, `fanfare`, `SOUND` |
@@ -67,4 +78,4 @@ Everything is plain HTML, CSS and JavaScript, with no build step and no librarie
 
 ## Credits
 
-Voices made with [ElevenLabs](https://elevenlabs.io). Background paintings and Zip's hand made with Google Gemini.
+Voices made with [ElevenLabs](https://elevenlabs.io). The logo, painted places, Zip, the dragon, the egg, the rocket and the story objects were made with Google Gemini.
