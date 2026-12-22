@@ -131,12 +131,13 @@ small{font-weight:400;font-size:16px}input[type=checkbox]{width:26px;height:26px
 .titled .team,.titled .sub{visibility:hidden}
 /* Your turn */
 .ending.gone{opacity:0;transition:opacity .8s}
+.pack.many .pic{transition:transform .3s}.pack.many.hidewords .pic{transform:translateY(20px) scale(1.45)}
 .bubble.long{font-size:29px;line-height:1.2;padding:16px 30px}
 .bubble.ask .q{font-size:46px;font-weight:800;margin-top:4px}
 .asker{animation:sway2 2.4s ease-in-out infinite alternate;transform-origin:50% 100%}.asker:before{display:none}
-.frame{position:absolute;left:440px;top:322px;width:760px;height:204px;border-radius:30px;background:#c9f5dc;border:8px solid #5fd39b;color:#241d4f;display:flex;align-items:center;justify-content:center;gap:26px;font-size:58px;font-weight:800;opacity:.25;transition:opacity .4s}
+.frame{position:absolute;left:440px;top:322px;width:760px;height:204px;border-radius:30px;background:#c9f5dc;border:8px solid #5fd39b;color:#241d4f;display:flex;align-items:center;justify-content:center;gap:26px;font-size:58px;font-weight:800;opacity:0;transition:opacity .4s}
 .frame.on{opacity:1;animation:rise .45s ease-out}@keyframes rise{from{transform:scale(.93)}60%{transform:scale(1.02)}}
-.other .bubble.ask:before{left:-44px;top:50%;margin-top:-22px;border:22px solid transparent;border-right-color:#fff;width:0;height:0;background:none;clip-path:none}.frame svg{width:96px;height:96px;flex:none}.frame.pair svg{animation:shake .35s 3}.frame i{display:inline-block;width:210px;border-bottom:8px dashed #5644ad;height:52px;margin:0 6px}
+.other .bubble.ask:before{left:-44px;top:50%;margin-top:-22px;border:22px solid transparent;border-right-color:#fff;width:0;height:0;background:none;clip-path:none}.frame svg{width:96px;height:96px;flex:none}.frame.pair svg{animation:shake .35s 3}.frame i{display:inline-block;width:210px;border-bottom:8px dashed #5644ad;height:84px;margin:0 6px;font-style:normal;font-size:60px;line-height:76px;text-align:center}
 .turnbar{justify-content:center;color:#ffd34d;font-size:34px}
 .eps .art{width:150px!important;height:164px!important;border-radius:18px;background:#46398c center/cover;overflow:hidden;font-size:78px!important}.eps .art svg{width:96px!important;height:120px!important}.eps .card{padding:0 18px!important}
 /* Painted places (art/ep1 to ep6). The old hill stays underneath in case a picture is missing. */
@@ -160,7 +161,7 @@ small{font-weight:400;font-size:16px}input[type=checkbox]{width:26px;height:26px
 .zhand.on{animation:zhand 2.6s ease-in-out .9s both}.nut.on{animation:nut 2.6s ease-in .9s both}
 @keyframes zhand{0%{transform:none}30%{transform:translateX(120px)}38%{transform:translateX(96px)}58%,66%{transform:translateX(268px)}72%{transform:translateX(268px) rotate(-5deg)}82%,100%{transform:none}}
 @keyframes nut{0%,56%{opacity:0;transform:translate(-14px,-26px)}58%{opacity:1;transform:translate(-14px,-26px)}72%{opacity:1;transform:translate(0,0) rotate(80deg)}80%{transform:translate(10px,-8px) rotate(120deg)}88%,100%{opacity:1;transform:translate(14px,0) rotate(180deg)}}
-.puff{position:absolute;width:110px;height:110px;border-radius:50%;background:#fff3e2;opacity:0;animation:puff 2.6s ease-out both}
+.puff{position:absolute;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,#fff3e2 25%,rgba(255,243,226,.55) 50%,transparent 70%);opacity:0;animation:puff 2.6s ease-out both}
 @keyframes puff{0%{opacity:0;transform:scale(.2)}25%{opacity:.9}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1.9)}}
 /* Lined up with the painting behind it, so the room joins up when the lights come on */
 .room>img{position:absolute;left:-380px;top:-236px;width:1280px;height:720px;max-width:none}
@@ -180,7 +181,7 @@ small{font-weight:400;font-size:16px}input[type=checkbox]{width:26px;height:26px
 .prop .tail,.bag .tail{position:absolute;left:52%;top:-24%;width:50%;height:45%}.tail svg{overflow:visible}
 .prop .body img{width:100%;height:100%;object-fit:contain;object-position:50% 100%}.prop .face{display:block;position:relative;height:100%;transform-origin:50% 100%;transition:transform .4s}.prop .bagin{position:absolute;left:50px;bottom:0;width:210px;height:232px;transform-origin:50% 100%;animation:bagin .8s ease-in-out both}
 @keyframes bagin{from{transform:translate(var(--x),var(--y)) scale(.714)}}
-.out .tail{display:none}.out .face{transform:scale(.62)}.out .baby{position:absolute;left:-2px;top:-70px;width:214px;height:225px;animation:rise .6s ease-out both}
+.out .tail{display:none}.out .face{transform:scale(.86)}.out .baby{position:absolute;left:-2px;top:-74px;width:214px;height:225px;animation:rise .6s ease-out both}
 @keyframes rise{from{transform:translateY(110px) scale(.5)}60%{transform:translateY(-14px)}}
 .sign.trail{left:470px;top:350px;width:340px;height:240px}.sign.trail svg{width:340px;height:240px}.trail g g{animation:fade .35s both}.sign.dim svg{width:270px;height:222px}.sign.trail,.sign.dim{animation:none}
 .wink{animation:wink 4.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes wink{0%,42%,50%,90%,98%,100%{transform:none}46%,94%{transform:scaleY(.08)}}
@@ -408,7 +409,7 @@ const MUM='<path d="M-32 38L-66 18M32 38L66 18" stroke="#c94f7c" stroke-width="7
 const MITT='<g class="mitt"><g transform="translate(-102 0) rotate(-16)" stroke="#b52f27" stroke-width="4" stroke-linejoin="round"><path d="M-17 0V-32Q-17-54 0-54T17-32V-26Q22-37 30-33T31-15L16 2Z" fill="#ff6b5e"/><rect x="-20" y="-6" width="39" height="14" rx="6" fill="#fff"/></g></g>';
 const mum=more=>{const h=heroSvg(S.char,{}),i=h.lastIndexOf('</svg>');return h.slice(0,i)+MUM+(more||'')+'</svg>'};
 // Home at last. Each one: left, top, width, height. They stand behind the painted table, so the table is drawn again in front of them.
-const HOME={rocket:[450,340,190,289],mum:[617,201,215,258],hero:[788,263,170,204],zip:[938,308,125,156],dragon:[1040,336,120,126],lunch:[938,415,86,77],pet:[690,526,60,60]};
+const HOME={rocket:[450,340,190,289],mum:[617,201,215,258],hero:[788,263,170,204],zip:[938,308,125,156],dragon:[1040,336,120,126],lunch:[938,415,86,77],pet:[400,585,76,76]};
 function homecoming(){const put=(k,h)=>{const[x,y,w,t]=HOME[k];return `<div style="left:${x}px;top:${y}px;width:${w}px;height:${t}px">${h}</div>`},h=el('div','homecoming'),{pet:p,...worn}=S.worn;
  h.innerHTML=pic('home')+put('rocket',rocket(6,-1).replace(art(...PAINT[5]),''))+put('dragon',DRAGON)+put('zip',zip(5))+put('hero',heroSvg(S.char,worn))+put('mum',mum(MITT))+'<div class="table">'+pic('home')+'</div>'+put('lunch',pic('lunch-shut'))+(p?put('pet',itemArt(p)):'')+'<div class="big theend">The End</div>';
  view.querySelectorAll('.puff,.launch').forEach(x=>later(()=>x.remove(),1000));view.insertBefore(h,view.querySelector('.go'));view.querySelector('.ending')?.classList.add('gone')}
@@ -424,7 +425,7 @@ const name=()=>S.team.replace(/^\d+\s*\w?\s+/,'')||S.team;
 // The title. The first tap here also switches the sound on, so the first line is always heard.
 function title(){if(!S.char)setPlace(6);const ep=Math.min(S.episode,6);clear();placed=0;setPlace(6);mood_();$('team').textContent='';$('ep').textContent='';$('captain').hidden=true;['home','eps'].forEach(k=>$(k).hidden=true);$('stage').classList.add('titled');
  const g=(h,x,y,w,t,d)=>{el('div','under',null,`left:${x+w*.12}px;top:${y+t*.93}px;width:${w*.76}px;height:${w*.13}px`);el('div','cast',null,`left:${x}px;top:${y}px;width:${w}px;height:${t}px;animation-delay:${d}s`).innerHTML=h};
- if(S.char){g(rocket(S.parts,-1),532,262,216,330,0);g(heroSvg(),250,372,210,252,.3);if(S.done.includes(2))g(zip(5),800,398,176,219,.6);if(S.done.includes(3))g(DRAGON,985,440,180,189,.9)}
+ if(S.char){g(rocket(S.parts,-1),545,300,190,290,0);g(heroSvg(),250,372,210,252,.3);if(S.done.includes(2))g(zip(5),800,398,176,219,.6);if(S.done.includes(3))g(DRAGON,985,440,180,189,.9)}
  else Object.keys(CHARS).forEach((k,i)=>g(heroSvg(k,{}),[250,445,640,835][i],i%3?392:372,196,235,i*.25));
  const l=el('img','logo');l.src='art/logo.webp';l.alt='Secret Mission';l.onerror=()=>l.replaceWith(Object.assign(document.createElement('div'),{className:'big logo',textContent:'Secret Mission'}));
  const b=el('button','go play',null,'left:530px;top:632px;width:220px;height:72px;padding:0');b.setAttribute('aria-label','Play');b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.500V20.500L20 12Z"/></svg>Play';b.onclick=()=>{$('stage').classList.remove('titled');fanfare();hello()}}
@@ -479,9 +480,9 @@ const NEXT='left:671px;top:552px;height:60px;width:270px;padding:0;font-size:28p
 function rebar(label,n,total,pics){view.querySelector('.bar').remove();bar(label,n,total,pics)}
 
 // The first time a word is met, English uses a or an (an apple), or nothing (milk). A word that is not listed here keeps "the".
-const COUNT=' apple banana egg cake orange pear mango strawberry watermelon pineapple papaya lemon tomato potato carrot onion mushroom sandwich burger pizza sausage cookie biscuit sweet lollipop doughnut pancake cat dog bird fish cow duck hen chicken rabbit bunny horse goat sheep lion tiger elephant monkey bear snake frog turtle ant bee butterfly octopus crab whale dragon car bus van bike lorry train boat ship plane aeroplane rocket pen pencil book bag ruler eraser rubber desk table chair door window lamp bed sofa clock cup plate bowl spoon fork knife ball doll kite robot drum teddy hat cap shirt dress skirt sock shoe umbrella ring star tree flower leaf sun moon house ice-cream ',
- NONE=' milk bread rice water juice tea coffee butter cheese soup meat honey sugar salt jam chocolate corn garlic ';
-const naming=w=>{const k=' '+w.toLowerCase()+' ';return COUNT.includes(k)?`It is ${/^[aeiou]/i.test(w)?'an':'a'} ${w}!`:NONE.includes(k)?`It is ${w}!`:`It is the ${w}!`};
+const COUNT=' apple banana egg cake orange pear mango strawberry watermelon pineapple papaya lemon tomato potato carrot onion mushroom sandwich burger pizza sausage cookie biscuit sweet lollipop doughnut pancake cat dog bird fish cow duck hen chicken rabbit bunny horse goat sheep lion tiger elephant monkey bear snake frog turtle ant bee butterfly octopus crab whale dragon car bus van bike lorry train boat ship plane aeroplane rocket pen pencil book bag ruler eraser rubber desk table chair door window lamp bed sofa clock cup plate bowl spoon fork knife ball doll kite robot drum teddy hat cap shirt dress skirt sock shoe umbrella ring star tree flower leaf sun moon house ice-cream ice cream hot dog fishball grape kiwi cherry peach coconut guava durian rambutan cucumber chilli pumpkin pea bean owl parrot penguin zebra giraffe kangaroo deer mouse pig hamster fox spider snail shark unicorn taxi truck motorcycle helicopter crayon marker notebook pencil case pencil box school bag schoolbag computer fan phone box key toy teddy bear balloon football puzzle bottle mug glass pan pot basket brush comb toothbrush towel pillow blanket jacket coat tie uniform nose ear eye hand foot mouth head arm leg finger school shop park cloud rainbow igloo mat wig net pin jet ',
+ NONE=' milk bread rice water juice tea coffee butter cheese soup meat honey sugar salt jam chocolate corn garlic orange juice fried rice chicken rice nasi lemak roti canai satay toast yogurt popcorn fruit paper glue soap shampoo paint hair grass rain snow ';
+const naming=w=>{const k=' '+w.toLowerCase()+' ';return COUNT.includes(k)?`It is ${/^(?!uni)[aeiou]/i.test(w)?'an':'a'} ${w}!`:NONE.includes(k)?`It is ${w}!`:`It is the ${w}!`};
 // Speaking round: the class says the word before it is shown.
 function mystery(order,i){clear();const o=order[i],pics=order.map(x=>x.p);let line='What is it?';
  hero(()=>line,70,230,270);const b=el('div','bubble',line,'left:400px;top:130px;width:812px');
@@ -490,7 +491,7 @@ function mystery(order,i){clear();const o=order[i],pics=order.map(x=>x.p);let li
  r.onclick=()=>{p.classList.remove('blur');setWord(w,o.w);c.classList.add('right');ding();line=naming(o.w);b.textContent=line;later(()=>say(line),350);
   rebar(`Mystery: ${i+1} of ${order.length}`,i+1,order.length,pics);
   r.textContent='Next';r.onclick=()=>i+1<order.length?mystery(order,i+1):find(shuffle(words),0);auto(r)};
- bar(`Mystery: ${i} of ${order.length}`,i,order.length,pics);say(line)}
+ bar(`Mystery: ${i} of ${order.length}`,i,order.length,pics);say(line);sayFirst([r])}
 
 // Episode 1: find the picture.
 function find(order,i){clear();const o=order[i],pics=order.map(x=>x.p),ask=`Can you find the ${o.w}?`;let line=ask,done=false;
@@ -569,7 +570,7 @@ function boxes(i=0){const paint=shuffle(COLOURS);const last=i===3,X=[396,688,980
 // Episode 5: move the torch to look around. The light gets smaller. In the last round the class finds the light switch.
 const ROOM='<svg width="852" height="306" viewBox="0 0 852 374" preserveAspectRatio="none" aria-hidden="true"><rect width="852" height="374" fill="#8f7ce0"/><rect y="290" width="852" height="84" fill="#5b479f"/><rect x="60" y="34" width="150" height="120" rx="12" fill="#bfe3ff" stroke="#fff" stroke-width="10"/><path d="M135 34V154M60 94H210" stroke="#fff" stroke-width="8"/><rect x="330" y="150" width="190" height="14" rx="6" fill="#ffd34d"/><rect x="600" y="210" width="220" height="110" rx="18" fill="#ff9f8f"/><rect x="600" y="180" width="26" height="150" rx="10" fill="#c98238"/><ellipse cx="380" cy="336" rx="130" ry="22" fill="#5fd39b"/></svg>';
 const SWITCH='<svg width="70" height="96" viewBox="0 0 70 96"><rect x="3" y="3" width="64" height="90" rx="12" fill="#fff" stroke="#241d4f" stroke-width="5"/><rect x="22" y="22" width="26" height="52" rx="8" fill="#ffd34d"/></svg>';
-function torch(i=0){const last=i===2,set=deal([2,3,3][i]),R=[170,130,105][i],spots=shuffle([[110,80],[320,78],[530,82],[740,80],[110,226],[320,228],[530,224],[740,226]]),n=set.length+(last?1:0);
+function torch(i=0){const last=i===2,set=deal([2,3,3][i]),R=[170,130,105][i],spots=[...shuffle([[110,80],[530,82],[740,80],[110,226],[320,228],[740,226]]).slice(0,set.length),[320,78],[530,224]],n=set.length+(last?1:0);
  let left=[...set],hunt=false,lit=false;
  scene('It is dark! What can you find?');
  const room=el('div','room');room.innerHTML=ROOM+'<img src="art/ep5.webp" alt="" onerror="this.remove()">';mood_('night');const dark=document.createElement('div');dark.className='dark';room.append(dark);
@@ -604,7 +605,7 @@ function packing(i=0){const len=i+2,last=i===2,seq=deal(len);while(seq.length<le
   if(k<len){tone(660,0,.2);react('hop');tell(`Yes, the ${c.w}! What is next?`);return}
   again.remove();g.classList.remove('hidewords');win(`Good packing! ${len} things are in the bag!`);next('Next',()=>last?bag():packing(i+1))}});
  bar(`In the bag: 0 of ${len}`,0,len);numberSlots()}
-function numberSlots(){view.querySelectorAll('.slot').forEach((s,n)=>{if(!s.textContent)s.textContent=n+1})}
+function numberSlots(){view.querySelectorAll('.slot').forEach((s,n)=>{if(!s.textContent){s.textContent=n+1;s.style.cssText='font-family:inherit;color:#ffd34d'}})}
 function bag(){scene('The bag is moving! Who is inside?');const b=prop('<span class="body bagin" style="--x:'+(S.worn.pet?-718:-508)+'px;--y:81px">'+TAIL+'<span class="face">'+pic('bag')+'</span></span>',650,236,310,300,'Open the bag');b.classList.add('wiggle');
  b.onclick=()=>{b.onclick=null;b.classList.remove('wiggle');b.classList.add('out');const d=document.createElement('span');d.className='baby';d.innerHTML=DRAGON;b.firstChild.prepend(d);win('It is the dragon! Come with us!');next('We did it!',yourTurn)};bar('Everything is packed!',0,0)}
 
@@ -617,14 +618,14 @@ const NAMES=['the body','the nose','the window','a wing','a wing','the fire'];
 function rocket(n,fresh,pilot){const dash=(p)=>`<g opacity=".7">${p.replace(/fill="[^"]*"/,'fill="none"').replace(/ stroke="[^"]*"| stroke-width="[^"]*"/g,'').replace('/>',' stroke="#fff" stroke-width="3" stroke-dasharray="8 7"/>')}</g>`;
  return `<svg viewBox="-110 -155 220 335" width="100%" height="100%" role="img" aria-label="Rocket, ${n} of 6 parts">`+[5,3,4,0,1,2].map(i=>i<n?`<g class="${i===fresh?'pop':''}">${art(...PAINT[i])}</g>`:dash(PARTS[i])).join('')+(pilot?`<g transform="translate(0 12) scale(.13)">${heroArt()}</g>`+`<g transform="translate(78 40) rotate(12) scale(.42)">${zip(5).replace(/<\/?svg[^>]*>/g,'')}</g><g transform="translate(-74 52) rotate(-10) scale(.46)">${DRAGON.replace(/<\/?svg[^>]*>/g,'')}</g>`:'')+'</svg>'}
 // Your turn: before the prize, someone in the story asks the class one question about themselves. The teacher moves on, never a timer.
-const TURN=[['hero',"You are my friends! Who's your friend?",'My friend is ____.'],['zip',"Hello! I am Zip! What's your name?",'I am ____.'],['dragon','I am one! How old are you?','I am ____.'],
- ['dragon','I live in the rocket! Where do you live?','I live in ____.'],['zip','Sorry! How are you?','I am fine, thank you.'],['hero','I like cake! What do you like?','I like ____.']];
-function yourTurn(){clear();mood_('quiet');const[who,line,frame]=TURN[run.ep-1],pitch={zip:.55,dragon:2}[who],talk=()=>say(line,pitch);
+const TURN=[['hero',"You are my friends! Who's your friend?",'My friend is ____.','👫'],['zip',"Hello! I am Zip! What's your name?",'I am ____.','🧒'],['dragon','I am one! How old are you?','I am ____.','🎂'],
+ ['dragon','I live in the rocket! Where do you live?','I live in ____.','🏠'],['zip','Sorry! How are you?','I am fine, thank you.'],['hero','I like cake! What do you like?','I like ____.','👍']];
+function yourTurn(){clear();mood_('quiet');const[who,line,frame,cue='']=TURN[run.ep-1],pitch={zip:.55,dragon:2}[who],talk=()=>say(line,pitch);
  if(who==='hero')hero(()=>line,90,200,300);else{const p=prop(who==='zip'?zip(5):DRAGON,95,210,280,who==='zip'?348:294,'Hear the question again');p.classList.add('mascot','asker');p.onclick=talk}
  const b=el('div','bubble ask',null,'left:440px;top:124px;width:760px');line.match(/^(.*[.!?]) (.*)$/).slice(1).forEach((x,i,a)=>{const d=document.createElement('div');d.textContent=x;if(i===a.length-1)d.className='q';b.append(d)});
- const f=el('div','frame');f.innerHTML=SPEAK+'<span></span>';f.lastChild.innerHTML=frame.replace('____','<i></i>');
- const pal=el('button','go','Tell your friend!','left:440px;top:552px;width:330px;height:64px;padding:0;font-size:28px;background:#ffd34d');pal.hidden=true;pal.onclick=()=>{f.classList.add('pair');say('Tell your friend!',false)};
- const go=el('button','go','Next','left:930px;top:552px;width:270px;height:64px;padding:0;font-size:28px');go.onclick=reward;
+ const f=el('div','frame');f.innerHTML=SPEAK+'<span></span>';f.lastChild.innerHTML=frame.replace('____',`<i class="pic">${cue}</i>`);
+ const pal=el('button','go','Tell your friend!','left:440px;top:552px;width:330px;height:64px;padding:0;font-size:28px;background:#ffd34d');pal.hidden=true;pal.onclick=()=>{f.classList.add('pair');say('Tell your friend!',false);go.hidden=false};
+ const go=el('button','go','Next','left:930px;top:552px;width:270px;height:64px;padding:0;font-size:28px');go.hidden=true;go.onclick=reward;
  el('div','bar turnbar').innerHTML='<span>Your turn!</span>';
  talk();quiet(()=>{f.classList.add('on');say('Your turn!',false);pal.hidden=false},700,9000,()=>{})}
 // Each episode owns one rocket part. Replays and practice runs never add one.
@@ -632,10 +633,10 @@ function reward(){clear();inGame=false;mood_();const won=!run.practice&&!S.done.
  // Move the story on now, in case the lesson ends before anyone presses Finish.
  if(!run.practice){S.episode=nextEp(run.ep);save()}const n=S.parts;
  const line=run.practice?'Well done! That was a practice run.':won?`Thank you! You found ${NAMES[n-1]} for our rocket!`:'Well done! Our rocket has this part.';
- el('div',null,null,'position:absolute;left:800px;top:120px;width:330px;height:470px;background:radial-gradient(closest-side,rgba(23,18,51,.88) 45%,transparent)').innerHTML=rocket(n,won?n-1:-1);
+ el('div',null,null,'position:absolute;left:800px;top:120px;width:330px;height:470px;'+(run.ep===6?'':'background:radial-gradient(closest-side,rgba(23,18,51,.88) 45%,transparent)')).innerHTML=rocket(n,won?n-1:-1);
  hero(()=>line,60,230,270);if(run.ep===1)shutLunch(stand(60,el('div','lunch')));el('div','bubble',line,'left:390px;top:190px;width:400px');
  const gift=!run.practice&&!S.picks[run.ep];el('button','go',gift?'Choose an outfit!':run.ep===6?'Launch!':'What happens next?','left:390px;top:490px;height:76px;padding:0 34px;font-size:30px').onclick=gift?outfit:cliff;
- bar(`Our rocket: ${n} of 6 parts found`,n,6);fanfare();cheer(true);later(()=>say(line),800)}
+ bar(`Our rocket: ${n} of 6 parts found`,n,6);if(n<6)mood_('quiet');fanfare();cheer(true);later(()=>say(line),800)}
 
 const SOUND=[knock,()=>[0,.3,.45].forEach(t=>tone(900,t,.06,'square',.12)),()=>[0,.3,.6,.9].forEach(t=>tone(160,t,.1,'triangle',.4)),()=>[500,350,200].forEach((f,i)=>tone(f,i*.18,.3,'triangle')),()=>[0,.12,.24,.7,.82,.94].forEach(t=>tone(t%.24?1050:850,t,.1,'sine',.2)),()=>{for(let i=0;i<14;i++)later(()=>tone(60+i*6,0,.4,'sawtooth',.16),i*300)}];
 const NUT='<svg viewBox="-32 -32 64 64" width="62" height="62" aria-hidden="true"><path d="M-28 0L-14-25H14L28 0L14 25H-14Z" fill="#d8dfec" stroke="#241d4f" stroke-width="5" stroke-linejoin="round"/><circle r="11" fill="#46398c" stroke="#241d4f" stroke-width="5"/></svg>';
@@ -646,7 +647,7 @@ function cliff(){clear();inGame=false;const e=EP[run.ep-1],end=S.lines[run.ep-1]
   el('button','go','Watch again','right:48px;top:112px;height:60px;width:200px;padding:0;font-size:26px;background:#ffd34d').onclick=cliff;sound()}
  else{let extra=[];if(e.sign==='door'){const h=el('img','zhand');h.src='art/hand.webp';h.alt='';const n=el('div','nut');n.innerHTML=NUT;extra=[h,n]}
   const d=el('button','sign pic');d.setAttribute('aria-label','Hear the sound again');
-  if(e.sign==='door'){d.innerHTML=DOOR;el('div','big','Knock!','left:290px;top:240px;color:#ffd34d');el('div','big','Knock!','left:850px;top:330px;color:#ffd34d')}else if(e.sign==='egg')d.innerHTML=egg(0);
+  if(e.sign==='door'){d.innerHTML=DOOR;el('div','big','Knock!','left:290px;top:240px;color:#ffd34d');el('div','big','Knock!','left:850px;top:330px;color:#ffd34d')}else if(e.sign==='egg'){d.innerHTML=egg(0);d.style.top='176px';view.insertBefore(el('div','under',null,'left:520px;top:548px;width:240px;height:44px'),d)}
   else if(e.sign==='prints'){d.classList.add('trail');d.innerHTML=PRINTS}else if(e.sign==='eyes'){d.classList.add('dim');d.innerHTML=EYESHINE}
   else{d.innerHTML=pic('phone');d.classList.add('call');el('div','mum pop').innerHTML='<span>'+mum().replace(/viewBox="[^"]*"/,'viewBox="-125 -160 250 250"')+'</span>'}
   const calm=/trail|dim/.test(d.className);

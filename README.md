@@ -10,7 +10,7 @@ An English story game for young learners (about 7 to 8 years old). The class pic
 
 | Episode | What the class does | English practised |
 |---|---|---|
-| 1. Something Is Lost | Name the blurry picture, then find it | *What is it? It is the apple.* |
+| 1. Something Is Lost | Name the blurry picture, then find it | *What is it? It is an apple. Can you find the apple?* |
 | 2. Fix Zip | Tell a broken robot if it is right or wrong | *Yes, it is. No, it isn't.* |
 | 3. The Big Egg | Listen and choose to help the egg hatch | *Which one is the milk?* |
 | 4. Dragon Shuffle | Watch the boxes move and find the picture | *Where is the egg?* |
