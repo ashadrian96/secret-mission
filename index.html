@@ -66,7 +66,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:5px soli
 .mystery b{font-size:44px;margin-top:0;min-height:58px}
 .tag{position:absolute;left:275px;top:576px;transform:translateX(-50%);padding:2px 22px 4px;border-radius:20px;background:#241d4f;white-space:nowrap;font-size:26px;font-weight:800;color:#ffd34d}
 @keyframes wiggle{20%,60%{transform:rotate(-14deg)}40%,80%{transform:rotate(14deg)}}
-.yay{position:absolute;left:70px;top:134px;width:270px;text-align:center;font-size:46px;font-weight:800;color:#ffd34d;pointer-events:none!important;animation:pop .4s both}.yay.small{font-size:34px;top:112px}
+.yay{position:absolute;left:70px;top:104px;width:270px;text-align:center;font-size:38px;font-weight:800;color:#ffd34d;pointer-events:none!important;animation:pop .4s both}.yay.small{font-size:34px;top:112px}
 .chars{position:absolute;left:48px;top:176px;width:1184px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
 .chars .card{height:350px;background:#bfe3ff}.chars svg{width:220px;height:264px;overflow:visible}
 .card.on{outline:9px solid #ffd34d}
@@ -253,6 +253,7 @@ small{font-weight:400;font-size:16px}input[type=checkbox]{width:26px;height:26px
 .opstar{background:#ffd34d;clip-path:polygon(50% 0,63% 34%,98% 36%,71% 58%,80% 93%,50% 73%,20% 93%,29% 58%,2% 36%,37% 34%)}
 .opfly svg{display:block;width:100%;height:100%;overflow:visible}
 .optop{z-index:1;pointer-events:none!important}
+#stage:has(.homecoming) #ep{visibility:hidden}
 .lite .glow,.lite .fly,.lite .m6glow,.lite .m6steam{display:none}
 .lite .m6puff:nth-of-type(2n){display:none}
 </style></head><body>
@@ -393,7 +394,7 @@ const CHARS={
  bunny:{n:'Bibi',v:1.75,c:'#f1e8ff',d:'#cdbcf0',b:'#fff',back:'<g fill="#f1e8ff"><ellipse cx="-44" cy="-116" rx="19" ry="46" transform="rotate(-14 -44 -116)"/><ellipse cx="44" cy="-116" rx="19" ry="46" transform="rotate(14 44 -116)"/></g><g fill="#ffb3cd"><ellipse cx="-45" cy="-116" rx="9" ry="32" transform="rotate(-14 -45 -116)"/><ellipse cx="45" cy="-116" rx="9" ry="32" transform="rotate(14 45 -116)"/></g>',face:'<ellipse cy="4" rx="8" ry="6" fill="#ff7fa8"/><path d="M-18 13Q0 26 18 13" stroke="#241d4f" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M-9 19H9V32H-9Z" fill="#fff" stroke="#241d4f" stroke-width="3"/>'},
  monster:{n:'Momo',v:.8,c:'#4bb3f2',d:'#2683c4',b:'#c6e9ff',back:'<path d="M-58-66Q-84-96-70-130Q-52-108-28-90ZM58-66Q84-96 70-130Q52-108 28-90Z" fill="#ffd34d"/>',face:'<path d="M-28 8Q0 38 28 8Z" fill="#241d4f"/><path d="M-19 10L-13 20L-7 12ZM19 10L13 20L7 12Z" fill="#fff"/><g fill="#2683c4"><circle cx="-60" cy="44" r="7"/><circle cx="62" cy="34" r="6"/><circle cx="58" cy="60" r="8"/><circle cy="-76" r="7"/></g>'}};
 const star=(x,y,R)=>'M'+Array.from({length:10},(_,i)=>{const r=i%2?R*.5:R,a=Math.PI*(i/5-.5);return (x+r*Math.cos(a)).toFixed(1)+' '+(y+r*Math.sin(a)).toFixed(1)}).join('L')+'Z';
-const CAPE='<path d="M-60-10Q-130 60-112 136Q0 116 112 136Q130 60 60-10Z" fill="COL"/>', KNOT='<path d="M-66 40Q0 66 66 40" stroke="COL" stroke-width="10" fill="none" stroke-linecap="round"/><circle cy="54" r="9" fill="#ffd34d"/>';
+const CAPE='<path d="M-60-10Q-130 60-112 136Q0 116 112 136Q130 60 60-10Z" fill="COL"/>', KNOT='<path d="M-68 46Q0 73 68 46" stroke="COL" stroke-width="10" fill="none" stroke-linecap="round"/><circle cy="60" r="9" fill="#ffd34d"/>';
 const feet=s=>[-32,32].map(x=>`<g transform="translate(${x} 128)">${s}</g>`).join('');
 const SHOE='<path d="M-29 8Q-30-18 0-18Q30-18 29 8Z" fill="COL"/><rect x="-31" y="6" width="62" height="10" rx="5" fill="#fff"/>';
 const STRAPS='<path d="M-54 26V100M54 26V100" stroke="COL" stroke-width="13" stroke-linecap="round"/>';
@@ -431,7 +432,7 @@ function hero(line,x,y,w){el('div','under',null,`left:${x+w*.17}px;top:${y+w*1.1
 let mood=0;
 function react(m){RIG.act(view.querySelector('.mascot'),m)}
 // Small and gentle while a word is shown, so the word gets the attention. Big at the end of an episode.
-function cheer(big){const k=mood++%4;RIG.focus=false;react(big?['cheer','dance','clap','cheer'][k]:['yes','jump','clap','yes'][k]);RIG.mood(view.querySelector('.mascot'),'happy',2600);view.querySelectorAll('.yay').forEach(x=>x.remove());const y=el('div',big?'yay':'yay small',['Yes!','Wow!','Great!','Super!'][k]);setTimeout(()=>y.remove(),1500)}
+function cheer(big){const k=mood++%4;RIG.focus=false;react(big?['cheer','dance','clap','cheer'][k]:['yes','jump','clap','yes'][k]);RIG.mood(view.querySelector('.mascot'),'happy',2600);view.querySelectorAll('.yay').forEach(x=>x.remove());const y=el('div',big?'yay':'yay small',['Yes!','Wow!','Great!','Super!'][k]);const hm=view.querySelector('.mascot');if(hm)(hm.previousElementSibling&&hm.previousElementSibling.classList.contains('under')?hm.previousElementSibling:hm).before(y);setTimeout(()=>y.remove(),1500)}
 
 // Friends in the story
 const art=(f,x,y,w,h)=>`<image href="art/${f}.webp" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="none"/>`;
