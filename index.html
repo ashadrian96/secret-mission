@@ -296,12 +296,12 @@ small{font-weight:400;font-size:16px}input[type=checkbox]{width:26px;height:26px
 <script>
 const KEY='secret-mission-1A', $=id=>document.getElementById(id), view=$('view');
 const EP=[
- {t:'Something Is Lost',open:"I've lost my lunch. Can you help me?",end:'Oh no! Who is at the door? See you next lesson!',sign:'door'},
+ {t:'Where Is My Lunch?',open:'Oh no! Where is my lunch? Help me, please!',end:'Oh no! Who is at the door? See you next lesson!',sign:'door'},
  {t:'Fix Zip',open:'It is Zip, my robot friend! Zip is broken! Can you help?',end:'Look! A very big egg! What is inside?',sign:'egg'},
- {t:'The Big Egg',open:'Listen! A baby is in the egg! Help it come out!',end:'Oh no! Where did the baby dragon go?',sign:'prints'},
- {t:'Dragon Shuffle',open:'The dragon is in our rocket! It wants to play a game!',end:'Oh no! It is dark! Who did that?',sign:'eyes'},
- {t:'Lights Off',open:'Zip sat on the light switch! Silly Zip! Take the torch!',end:'Ring, ring! Who is calling us?',sign:'phone'},
- {t:'Time to Fly',open:'It is my mum! Dinner is ready! Help me pack for home.',end:'Blast off! We are flying home. Goodbye, everyone!',sign:'launch'}];
+ {t:'The Big Egg',open:'Listen! A baby is in the egg! Help it come out!',end:'Oh no! Where is the baby dragon?',sign:'prints'},
+ {t:'Dragon Shuffle',open:'The dragon is in our rocket! It wants to play a game!',end:'Oh no! It is dark! Who is it?',sign:'eyes'},
+ {t:'Lights Off',open:'Zip is on the light switch! Silly Zip! Take the torch!',end:'Ring, ring! Who is it?',sign:'phone'},
+ {t:'Time to Fly',open:'It is my mum! Dinner is ready! Help me pack for home.',end:'Blast off! We are in the rocket! Goodbye, everyone!',sign:'launch'}];
 // Opening lines from the last version. They are updated only if the teacher never changed them.
 const OLD=['','It is Zip, my robot friend! Zip lost some things. Can you help?','A baby dragon is in the egg! It wants some things. Listen!','The dragon is in our rocket! It hid our things. Can you look?','Zip sat on the light switch! Silly Zip! Now, what is missing?'];
 let S={team:'1A Space Explorers',captain:'',words:'apple 🍎\nbanana 🍌\negg 🥚\nbread 🍞\nmilk 🥛\ncake 🍰',parts:0,episode:0,practice:false,char:'',nick:'',owned:[],worn:{},picks:{},lines:EP.map(e=>[e.open,e.end])};
@@ -310,6 +310,8 @@ try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');S={...S,...d};
 // A save from an older version can miss some lines or be past the last episode.
 S.lines=EP.map((e,i)=>(S.lines||[])[i]||[e.open,e.end]);S.episode=Math.max(1,Math.min(6,+S.episode||1));
 OLD.forEach((o,i)=>{if(o&&S.lines[i][0]===o)S.lines[i][0]=EP[i].open});
+// December 2026: lines with past or -ing verbs became Year 1 sentences. A line the teacher wrote stays.
+[[0,0,"I've lost my lunch. Can you help me?"],[2,1,'Oh no! Where did the baby dragon go?'],[3,1,'Oh no! It is dark! Who did that?'],[4,0,'Zip sat on the light switch! Silly Zip! Take the torch!'],[4,1,'Ring, ring! Who is calling us?'],[5,1,'Blast off! We are flying home. Goodbye, everyone!']].forEach(([i,k,o])=>{if(S.lines[i][k]===o)S.lines[i][k]=k?EP[i].end:EP[i].open});
 // ---- Painted places. g = glowing lights [x, y, size], f = fireflies [x, y].
 const PLACE=[{g:[[80,415,230],[915,495,250]],f:[[300,560],[470,470],[700,520],[1010,360],[1180,520]]},
  {g:[[85,415,230],[974,296,210]],f:[[320,540],[520,430],[640,560],[1200,470]]},
@@ -1061,7 +1063,7 @@ function tada4(b){const p=b.querySelector('span'),x=X4[b.dataset.at]+125,m=A45.m
  later(()=>{RIG.mood(m,'happy',3000);RIG.act(m,'cheer');RIG.act(p,'dance');if(!p.querySelector('.rig'))A45.run(p,1900,t=>{const h=Math.abs(Math.sin(t/1900*Math.PI*4));return {transform:A45.at(0,-12,Math.sin(t/1900*Math.PI*4)*8*(1-t/1900),1.45*(1.05-.07*h),1.45*(.95+.08*h))}},{fill:'forwards'})},1500)}
 const X4=[396,688,980];
 function boxes(i=0){const paint=shuffle(COLOURS);const last=i===3,X=X4,set=last?deal(3).filter(x=>x.w.toLowerCase()!=='dragon').slice(0,2):deal(3);if(last)set.unshift({w:'dragon',svg:DRAGON});const o=set[0],ask=`Where is the ${o.w}?`;let ready=false,done=false;
- scene(last?'Look! The dragon is hiding too!':'Look and remember!');G.b.style.zIndex=5;RIG.focus=true;
+ scene(last?'Look! The dragon is in a box too!':'Look and remember!');G.b.style.zIndex=5;RIG.focus=true;
  X.forEach((x,n)=>el('div','num','Box '+(n+1),`left:${x}px`));
  const all=shuffle(set).map((c,n)=>{const[colour,c1,c2]=paint[n],b=el('button','card box',null,`left:${X[n]}px;--c:${c1};--d:${c2}`),p=document.createElement('span'),w=document.createElement('b');if(c.svg)p.innerHTML=c.svg;else{p.className='pic';p.textContent=c.p}setWord(w,c.w);b.append(p,w);b.dataset.at=n;b.dataset.colour=colour;b.setAttribute('aria-label',c.w);
   const top=document.createElement('i');top.className='lid';b.append(top);
@@ -1188,7 +1190,7 @@ function gulp(e,big){const k=big?1.5:1;tone(big?150:190,0,.12,'sine',.18);mv(e,[
 function stir(e,sack){if(!e.isConnected)return;mv(e,[0,-7,8,-6,5,-2,0].map((r,i)=>({transform:T6(0,i%2?-5:0,i%2?.97:1.05,i%2?1.05:.95,r)})),760);tone(210,0,.08,'triangle',.12);tone(170,.14,.08,'triangle',.12);RIG.lookAt(sack,1700,m6());RIG.mood(m6(),'wow',1500)}
 
 // The surprise. Waiting: something bumps about inside. Tap: the bag sinks, swells and trembles, then the dragon shoots out like a spring with a shower of lunch.
-function bag(){scene('The bag is moving! Who is inside?');G.b.classList.add('m6top');const b=prop('<span class="body bagin" style="--x:'+(S.worn.pet?-718:-508)+'px;--y:81px">'+TAIL+'<span class="face"><span class="body">'+pic('bag')+'</span></span></span>',650,236,310,300,'Open the bag');
+function bag(){scene('Look at the bag! Who is inside?');G.b.classList.add('m6top');const b=prop('<span class="body bagin" style="--x:'+(S.worn.pet?-718:-508)+'px;--y:81px">'+TAIL+'<span class="face"><span class="body">'+pic('bag')+'</span></span></span>',650,236,310,300,'Open the bag');
  const inn=b.querySelector('.face>.body'),tail=b.querySelector('.tail'),h=m6(),shade=el('div','under',null,'left:1052px;top:524px;width:126px;height:24px'),z=el('div','cast',null,'left:1040px;top:350px;width:150px;height:186px'),R6=[h,z];inn.style.transformOrigin='50% 100%';z.innerHTML=zip(5);let open=false;
  mv(z,[0,.25,.5,.75,1].flatMap((o,i)=>[{offset:o,transform:T6(260*(1-o),0,1.05,.95)},...(i<4?[{offset:o+.125,transform:T6(260*(1-o-.125),-26,.96,1.05,-4)}]:[])]),1100,{delay:250});mv(shade,[{opacity:0},{opacity:0,offset:.7},{opacity:1}],1350);
  RIG.lookAt(b,2600,h);RIG.mood(z,'wow',2600);
@@ -1249,7 +1251,7 @@ function yourTurn(){clear();mood_('quiet');const[who,line,frame,cue='']=TURN[run
 function reward(){clear();inGame=false;mood_();const won=!run.practice&&!S.done.includes(run.ep);if(won){S.done.push(run.ep);S.parts=S.done.length}
  // Move the story on now, in case the lesson ends before anyone presses Finish.
  if(!run.practice){S.episode=nextEp(run.ep);save()}const n=S.parts;
- const line=run.practice?'Well done! That was a practice run.':won?`Thank you! You found ${NAMES[n-1]} for our rocket!`:'Well done! Our rocket has this part.';
+ const line=run.practice?'Well done! Good practice!':won?`Thank you! It is ${NAMES[n-1]} for our rocket!`:'Well done! Our rocket has this part.';
  el('div',null,null,'position:absolute;left:800px;top:120px;width:330px;height:470px;'+(run.ep===6?'':'background:radial-gradient(closest-side,rgba(23,18,51,.88) 45%,transparent)'));const ship=view.lastChild;ship.classList.add('ep1-rocket');ship.innerHTML=rocket(n,won?n-1:-1);
  hero(()=>line,60,230,270);let box;if(run.ep===1)shutLunch(box=stand(60,el('div','lunch')));el('div','bubble',line,'left:390px;top:190px;width:400px');
  const gift=!run.practice&&!S.picks[run.ep];el('button','go',gift?'Choose an outfit!':run.ep===6?'Launch!':'What happens next?','left:390px;top:490px;height:76px;padding:0 34px;font-size:30px').onclick=gift?outfit:cliff;
