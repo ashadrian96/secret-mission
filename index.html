@@ -5,6 +5,10 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
+<script>
+// The browser's own "add this game" box, kept until someone presses the button
+var askAdd=null;addEventListener('beforeinstallprompt',function(e){e.preventDefault();askAdd=e});
+</script>
 <style>
 *{box-sizing:border-box;margin:0}
 html,body{position:fixed;inset:0;overflow:hidden;background:#171233}
@@ -110,7 +114,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:5px soli
 dialog{margin:auto;width:min(760px,94vw);max-height:94vh;overflow:auto;border:0;border-radius:24px;padding:28px 34px 0;color:#241d4f;background:#fff8ea}
 dialog::backdrop{background:rgba(10,6,30,.7)}
 dialog h2{font-size:30px;margin-bottom:6px}dialog h3{font-size:21px;margin-top:24px;padding-top:16px;border-top:2px solid #e6dfcc}
-#leave,#wipe{width:min(560px,94vw);padding-bottom:10px}#leave p,#wipe p{font-size:20px;margin-top:8px}
+#addhow ol{margin:12px 0 0;padding-left:28px;font-size:21px;line-height:1.4}#addhow li{margin-top:8px}
+#leave,#wipe,#addhow{width:min(560px,94vw);padding-bottom:10px}#leave p,#wipe p{font-size:20px;margin-top:8px}
 .reset{display:flex;align-items:center;gap:16px;margin-top:18px}.reset button{font-size:18px;font-weight:700;min-height:50px;padding:0 24px;border-radius:25px;background:#fff;color:#a81d1d;border:2px solid #a81d1d;flex:none}.acts .danger{background:#a81d1d;color:#fff}
 label{display:block;font-weight:600;font-size:18px;margin-top:14px}
 input,textarea,select{width:100%;font-family:inherit;font-size:19px;padding:10px 12px;border:2px solid #b9aee6;border-radius:9px;margin-top:3px;background:#fff;color:#241d4f}
@@ -129,6 +134,7 @@ small{font-weight:400;font-size:16px}input[type=checkbox]{width:26px;height:26px
 @keyframes sway2{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
 .play{font-size:36px!important;animation:beat 1.5s ease-in-out infinite alternate}@keyframes beat{to{transform:scale(1.06)}}
 .titled .team,.titled .sub{visibility:hidden}
+#stage:not(.titled) #add{display:none}
 /* Your turn */
 .ending.gone{opacity:0;transition:opacity .8s}
 .pack.many .pic{transition:transform .3s}.pack.many.hidewords .pic{transform:translateY(20px) scale(1.45)}
@@ -270,6 +276,7 @@ small{font-weight:400;font-size:16px}input[type=checkbox]{width:26px;height:26px
  <div class="tools">
  <button class="tool" id="home" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11L12 4L21 11M6 9.500V20H18V9.500M10 20V14H14V20"/></svg>Menu</button>
  <button class="tool" id="eps" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.500"/></svg>Episodes</button>
+ <button class="tool" id="add" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9M8 8.500l4 4 4-4M7 5H3v12h18V5h-4M8 21h8"/></svg><span></span></button>
  <button class="tool" id="gear" type="button" title="Teacher settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg>Settings</button>
  <button class="tool" id="full" type="button" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
  </div>
@@ -290,6 +297,8 @@ small{font-weight:400;font-size:16px}input[type=checkbox]{width:26px;height:26px
  <p id="err" role="alert"></p>
  <div class="acts"><button class="save" type="submit">Save and go to menu</button><button type="button" id="cancel">Cancel</button></div>
 </form></dialog>
+<dialog id="addhow" aria-labelledby="addh"><h2 id="addh"></h2><ol id="addsteps"></ol><p id="addnote" style="font-size:18px;margin-top:14px">Added it already? Look for the Secret Mission icon.</p>
+ <div class="acts"><button type="button" class="save" id="addok">OK</button></div></dialog>
 <dialog id="wipe" aria-labelledby="wipeh"><h2 id="wipeh">Reset all progress?</h2><p>This clears the finished episodes, rocket parts, character and outfits. You can't undo it.</p><p>Your team name, words and story lines stay.</p>
  <div class="acts"><button type="button" class="save" id="keep">Keep progress</button><button type="button" class="danger" id="wipeit">Reset everything</button></div></dialog>
 <dialog id="leave" aria-labelledby="leaveh"><h2 id="leaveh">Leave this game?</h2><p>This episode will start again from the beginning next time.</p>
@@ -1383,6 +1392,23 @@ $('form').onsubmit=e=>{e.preventDefault();const f=e.target.elements,w=parse(f.wo
  FIELDS.forEach(k=>S[k]=f[k].value.trim());S.parts=Number(S.parts);if(S.parts!==S.done.length){S.done=upTo(S.parts);S.episode=nextEp(0);Object.keys(S.picks).forEach(k=>{if(!S.done.includes(+k))delete S.picks[k]})}S.practice=f.practice.checked;
  S.lines=EP.map((d,i)=>[f['open'+i].value.trim()||d.open,f['end'+i].value.trim()||d.end]); // an empty line goes back to the original
   words=w;save();$('dlg').close();hello()};
+// Desktop shortcut (home screen on phones and tablets). The browser makes it if it can; if not, we show the steps.
+const UA = navigator.userAgent, APPLE = /iPad|iPhone|iPod/.test(UA) || (/Mac/.test(UA) && navigator.maxTouchPoints > 1), DROID = /Android/.test(UA), HOMEY = APPLE || DROID;
+const ADD_LABEL = HOMEY ? 'Add to home screen' : 'Add to desktop';
+const ADD_STEPS = APPLE ? ['Tap the <b>Share</b> button (a square with an arrow).', 'Tap <b>Add to Home Screen</b>.', 'Tap <b>Add</b>.']
+  : DROID ? ['Tap the <b>menu</b> (three dots) in the browser.', 'Tap <b>Add to Home screen</b>.', 'Tap <b>Install</b> or <b>Add</b>.']
+  : /Edg\//.test(UA) ? ['Click the <b>three dots</b> at the top right of Edge.', 'Click <b>More tools</b>, then <b>Apps</b>, then <b>Install this site as an app</b>.', 'Click <b>Install</b>. Tick <b>Create Desktop shortcut</b> if Edge asks.']
+  : /Chrome\//.test(UA) ? ['Click the <b>three dots</b> at the top right of Chrome.', 'Click <b>Cast, save and share</b>, then <b>Create shortcut</b>.', 'Click <b>Create</b>.']
+  : ['Make the browser window smaller, so you can see the desktop behind it.', 'Drag the <b>small icon next to the web address</b> onto the desktop.'];
+// Nothing to add when it already runs from its own icon, or from a file on the computer
+const canAdd = () => location.protocol !== 'file:' && !navigator.standalone && !matchMedia('(display-mode: standalone)').matches;
+async function addShortcut(showSteps) {
+  if (!askAdd) return showSteps();
+  const ask = askAdd; askAdd = null;
+  try { await ask.prompt(); } catch (e) { showSteps(); }
+}
+$('add').hidden=!canAdd();$('add').lastChild.textContent=$('addh').textContent=ADD_LABEL;$('addsteps').innerHTML=ADD_STEPS.map(s=>`<li>${s}</li>`).join('');
+$('add').onclick=()=>addShortcut(()=>$('addhow').showModal());$('addok').onclick=()=>$('addhow').close();addEventListener('appinstalled',()=>$('add').hidden=true);
 $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{});
 function fit(){const s=Math.min(innerWidth/1280,innerHeight/720);$('stage').style.transform=`translate(${(innerWidth-1280*s)/2}px,${(innerHeight-720*s)/2}px) scale(${s})`}
 addEventListener('resize',fit);fit();title();

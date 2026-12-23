@@ -33,6 +33,7 @@ Every episode ends with **Your turn**: a character asks the class one question a
 - Open **Settings** to change the team name, the words (3 to 8) and the story lines.
 - **Practice run** lets you try an episode without changing the class's progress.
 - Progress is saved only in the browser you play in. Nothing is sent anywhere.
+- **Add to desktop** on the title screen puts the game icon on the computer (or on the home screen of a phone or tablet). The shortcut still needs internet.
 - To play without internet, choose **Code → Download ZIP**, unzip it and open `index.html`. Keep all the other files and the `art` folder next to it.
 
 ## Files
