@@ -45,6 +45,7 @@ Every episode ends with **Your turn**: a character asks the class one question a
 | `act.js` | How the characters act: feelings, blinking, talking, jumping |
 | `dragon.js`, `zip.js` | The dragon and Zip as puppets with moving parts |
 | `voices.js` | The recorded voices (large, not made to be edited) |
+| `icons/`, `manifest.webmanifest` | The game icon for browser tabs and home screens |
 | `images/` | Pictures for this page |
 
 ## Guide for editing
